@@ -15,9 +15,16 @@
     grid-template-columns: auto 1fr; 
     min-height: 100vh;
     gap: 27px;
+    position: relative;
 }
 
 .main-content {
     min-width: 0; 
 }
 
+.signout
+{
+    position: absolute;
+    top: 24px;
+    right: 24px;
+}

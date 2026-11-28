@@ -2,11 +2,13 @@ import React from 'react'
 
 import "../stylesheets/Layout.css"
 
-import { Outlet } from 'react-router-dom'
+import { Outlet, useNavigate } from 'react-router-dom'
 
 import Navbar from '../../navbar/Navbar'
+import Button from '../../button/Button'
 
 export default function Layout() {
+    const navigate = useNavigate()
     return (
         <div className='layout-container'>
             <Navbar />
@@ -14,7 +16,10 @@ export default function Layout() {
             <main className='main-content'>
                 <Outlet />
             </main>
-
+            <div className='signout'>
+                <Button buttonContent={"Sign Out"}
+             actionOnClick={()=>navigate("/get-started")}/>
+             </div>
         </div>
     )
 }

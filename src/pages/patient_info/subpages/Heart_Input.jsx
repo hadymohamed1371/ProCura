@@ -35,9 +35,9 @@ export default function Heart_Input() {
 
                                     <select
                                         id="heart-cholesterol"
-                                        name="heart:cholesterol"
+                                        name="cardiovascular:cholesterol"
                                         className="input-field"
-                                        value={formValues['heart:cholesterol'] ?? ''}
+                                        value={formValues['cardiovascular:cholesterol'] ?? ''}
                                         onChange={handleInputChange}
                                     >
                                         <option value="">Select cholesterol level</option>
@@ -49,6 +49,34 @@ export default function Heart_Input() {
 
                                 <p className="description">
                                     Select: Normal, Above normal, or Well above normal.
+                                </p>
+                            </div>
+
+                            <div className="input-container">
+                                <div className="label-input">
+                                    <label
+                                        htmlFor="heart-glucose"
+                                        className="input-label"
+                                    >
+                                        Glucose category:
+                                    </label>
+
+                                    <select
+                                        id="heart-glucose"
+                                        name="cardiovascular:gluc"
+                                        className="input-field"
+                                        value={formValues['cardiovascular:gluc'] ?? ''}
+                                        onChange={handleInputChange}
+                                    >
+                                        <option value="">Select glucose level</option>
+                                        <option value="1">Normal</option>
+                                        <option value="2">Above normal</option>
+                                        <option value="3">Well above normal</option>
+                                    </select>
+                                </div>
+
+                                <p className="description">
+                                    Select the glucose test category used by the cardiovascular model.
                                 </p>
                             </div>
 

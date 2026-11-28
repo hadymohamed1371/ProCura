@@ -30,10 +30,10 @@ npm run lint
 
 ## Backend connection
 
-Start MongoDB and the backend API by following [the Backend README](../Backend/README.md). In this frontend folder, create `.env` or `.env.local` with the API base URL:
+Start MongoDB and the backend API by following [the Backend README](../Backend/README.md). During Vite development, API requests use the same origin and are proxied to `http://localhost:5000`, so no frontend environment file is required for a local backend. For a deployed frontend, set `VITE_API_BASE_URL` in the build environment to the API base URL (for example, `https://api.example.com/api`):
 
 ```env
-VITE_API_BASE_URL=http://localhost:5000/api
+VITE_API_BASE_URL=https://api.example.com/api
 ```
 
 Restart Vite after changing environment variables. Sign up or sign in to receive a token, then save profile changes or patient information using the existing forms. Patient-info values are sent to the backend only when **Save Data** is selected. Risk evaluations are currently an API capability; the dashboard does not yet call the evaluation endpoint.

@@ -4,6 +4,8 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout/components/Layout'
 import Sign_In from './pages/sign_in/components/Sign_In'
 import Sign_Up from './pages/sign_up/components/Sign_Up'
+import Forgot_Password from './pages/sign_in/components/Forgot_Password'
+import Reset_Password from './pages/sign_in/components/Reset_Password'
 
 import Landing_Page from './pages/landing/Landing_Page'
 import Auth_Layout from './components/Layout/components/Auth_Layout'
@@ -36,6 +38,8 @@ function App() {
                     <Route path="/get-started" element={<Landing_Page />} />
                     <Route path="/sign-in" element={<Sign_In />} />
                     <Route path="/sign-up" element={<Sign_Up />} />
+                    <Route path="/forgot-password" element={<Forgot_Password />} />
+                    <Route path="/reset-password" element={<Reset_Password />} />
                 </Route>
 
                 <Route element={<Layout />}>

@@ -49,6 +49,34 @@ export default function Cardiovascular_Input() {
                                 </p>
                             </div>
 
+                            <div className="input-container">
+                                <div className="label-input">
+                                    <label
+                                        htmlFor="cardiovascular-gluc"
+                                        className="input-label"
+                                    >
+                                        Glucose category:
+                                    </label>
+
+                                    <select
+                                        id="cardiovascular-gluc"
+                                        name="cardiovascular:gluc"
+                                        className="input-field"
+                                        value={formValues['cardiovascular:gluc'] ?? ''}
+                                        onChange={handleInputChange}
+                                    >
+                                        <option value="">Select Glucose Level</option>
+                                        <option value="1">Normal</option>
+                                        <option value="2">Above Normal</option>
+                                        <option value="3">Well Above Normal</option>
+                                    </select>
+                                </div>
+
+                                <p className="description">
+                                    Choose the category reported by the patient&apos;s glucose test.
+                                </p>
+                            </div>
+
                         </div>
                     </div>
 

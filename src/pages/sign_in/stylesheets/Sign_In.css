@@ -218,6 +218,36 @@
     background-color: #356fc4;
 }
 
+.signin-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.password-reset-card .signin-form {
+    gap: 12px;
+}
+
+.auth-form-label {
+    color: #344c9b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-feedback {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.auth-feedback.error {
+    color: #b91c1c;
+}
+
+.auth-feedback.success {
+    color: #166534;
+}
+
 /* Divider */
 .signin-divider {
     display: flex;

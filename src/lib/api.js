@@ -1,4 +1,4 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5000/api').replace(/\/$/, '')
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '/api').replace(/\/$/, '')
 
 export async function apiRequest(path, {token, ...options} = {}) {
     const headers = new Headers(options.headers)
@@ -10,17 +10,37 @@ export async function apiRequest(path, {token, ...options} = {}) {
     }
 
     const response = await fetch(`${API_BASE_URL}${path}`, {...options, headers})
-    const body = response.status === 204 ? null : await response.json()
+    const responseText = response.status === 204 ? '' : await response.text()
+    let body = null
+    if (responseText) {
+        try {
+            body = JSON.parse(responseText)
+        } catch {
+            if (response.ok) {
+                throw new Error(`The API returned an invalid JSON response (HTTP ${response.status}).`)
+            }
+        }
+    }
+
     if (!response.ok) {
         const detail = body?.error ?? body?.detail
         const issues = Array.isArray(body?.details) ? body.details : Array.isArray(detail) ? detail : []
         const issueMessages = issues
             .map((issue) => typeof issue === 'string' ? issue : issue.message)
             .filter(Boolean)
+        const status = `${response.status} ${response.statusText || 'Request failed'}`
+        const fallbackMessage = response.status === 502 || response.status === 503
+            ? `The API gateway could not reach the backend (${status}). Check that the backend and Vite proxy are running.`
+            : `The API request failed (${status}).`
         const message = typeof detail === 'string'
             ? `${detail}${issueMessages.length ? `: ${issueMessages.join('; ')}` : ''}`
-            : issueMessages.join('; ') || 'The request could not be completed.'
+            : issueMessages.join('; ') || fallbackMessage
         throw new Error(message)
     }
+
+    if (response.status !== 204 && !responseText) {
+        throw new Error(`The API returned an empty response (HTTP ${response.status}).`)
+    }
+
     return body
 }

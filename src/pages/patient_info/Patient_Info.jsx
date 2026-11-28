@@ -67,19 +67,15 @@ export default function Patient_Info({ onSave }) {
                 },
             }
 
-            let existingId = localStorage.getItem('procuraPatientId')
-            if (!/^[a-f\d]{24}$/i.test(existingId ?? '')) {
-                if (existingId) {
-                    localStorage.removeItem('procuraPatientId')
-                }
-                const { patients } = await apiRequest('/patients', { token })
-                const latestPatientId = patients[0]?._id ?? patients[0]?.id
-                if (typeof latestPatientId === 'string' && /^[a-f\d]{24}$/i.test(latestPatientId)) {
-                    existingId = latestPatientId
-                } else {
-                    existingId = null
-                }
-            }
+            const cachedId = localStorage.getItem('procuraPatientId')
+            const { patients } = await apiRequest('/patients', { token })
+            const existingPatient = patients.find((patient) =>
+                (patient._id ?? patient.id) === cachedId
+            ) ?? patients[0]
+            const candidateId = existingPatient?._id ?? existingPatient?.id
+            const existingId = typeof candidateId === 'string' && /^[a-f\d]{24}$/i.test(candidateId)
+                ? candidateId
+                : null
             if (!existingId) {
                 localStorage.removeItem('procuraPatientId')
             }

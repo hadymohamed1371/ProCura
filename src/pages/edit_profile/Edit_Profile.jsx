@@ -23,10 +23,84 @@ import { apiRequest } from '../../lib/api'
 
 const MIN_HEIGHT_CM = 50
 const MIN_WEIGHT_KG = 5
+const MAX_UPLOAD_FILE_SIZE = 8 * 1024 * 1024
+const MAX_PROFILE_IMAGE_BYTES = 512 * 1024
+const SUPPORTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
+
+function loadImage(imageUrl) {
+    return new Promise((resolve, reject) => {
+        const image = new Image()
+        image.onload = () => resolve(image)
+        image.onerror = () => reject(new Error('Could not read this image. Please choose another file.'))
+        image.src = imageUrl
+    })
+}
+
+function canvasToBlob(canvas, quality) {
+    return new Promise((resolve, reject) => {
+        canvas.toBlob(
+            (blob) => blob
+                ? resolve(blob)
+                : reject(new Error('Could not process this image. Please try another file.')),
+            'image/jpeg',
+            quality,
+        )
+    })
+}
+
+function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(reader.result)
+        reader.onerror = () => reject(new Error('Could not prepare this image for upload.'))
+        reader.readAsDataURL(blob)
+    })
+}
+
+async function prepareProfileImage(file) {
+    if (!SUPPORTED_IMAGE_TYPES.has(file.type)) {
+        throw new Error('Choose a JPEG, PNG, or WebP image.')
+    }
+    if (file.size > MAX_UPLOAD_FILE_SIZE) {
+        throw new Error('Choose an image smaller than 8 MB.')
+    }
+
+    const imageUrl = URL.createObjectURL(file)
+    try {
+        const image = await loadImage(imageUrl)
+        const canvas = document.createElement('canvas')
+        let targetDimension = 512
+
+        while (targetDimension >= 256) {
+            const scale = Math.min(1, targetDimension / Math.max(image.naturalWidth, image.naturalHeight))
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale))
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale))
+            const context = canvas.getContext('2d')
+            if (!context) throw new Error('Your browser could not process this image.')
+            context.drawImage(image, 0, 0, canvas.width, canvas.height)
+
+            for (const quality of [0.86, 0.76, 0.66, 0.56]) {
+                const blob = await canvasToBlob(canvas, quality)
+                if (blob.type !== 'image/jpeg') {
+                    throw new Error('Your browser could not convert this image to JPEG.')
+                }
+                if (blob.size <= MAX_PROFILE_IMAGE_BYTES) {
+                    return await blobToDataUrl(blob)
+                }
+            }
+            targetDimension = Math.floor(targetDimension * 0.75)
+        }
+    } finally {
+        URL.revokeObjectURL(imageUrl)
+    }
+
+    throw new Error('This image is too large to upload. Choose a smaller image.')
+}
+
 export default function Edit_Profile() {
     
     const navigate = useNavigate()
-    const [profileImage, setProfileImage] = useState(Profile_Page_Title_logo)
+    const [profileImage, setProfileImage] = useState('')
     const [profile, setProfile] = useState({
         name: 'name', email: 'email', city: 'Alexandria', country: 'Egypt',
         dateOfBirth: '', gender: 'Female', height: '', weight: '',
@@ -34,6 +108,7 @@ export default function Edit_Profile() {
         medicalCondition: 'None',
     })
     const [submitting, setSubmitting] = useState(false)
+    const [uploading, setUploading] = useState(false)
     const [error, setError] = useState('')
 
     useEffect(() => {
@@ -42,6 +117,7 @@ export default function Edit_Profile() {
         apiRequest('/auth/me', { token })
             .then(({ user }) => {
                 const p = user.profile ?? {}
+                setProfileImage(p.image ?? '')
                 setProfile({
                     name: user.name ?? '',
                     email: user.email ?? '',
@@ -83,6 +159,7 @@ export default function Edit_Profile() {
                         smokingStatus: profile.smokingStatus,
                         alcoholStatus: profile.alcoholStatus,
                         medicalCondition: profile.medicalCondition,
+                        image: profileImage || undefined,
                     },
                 }),
             })
@@ -95,13 +172,22 @@ export default function Edit_Profile() {
         }
     }
 
-const handleImageUpload = (event) => {
-    const file = event.target.files[0]
+    const handleImageUpload = async (event) => {
+        const input = event.currentTarget
+        const file = input.files?.[0]
+        if (!file) return
 
-    if (file) {
-        setProfileImage(URL.createObjectURL(file))
+        setError('')
+        setUploading(true)
+        try {
+            setProfileImage(await prepareProfileImage(file))
+        } catch (uploadError) {
+            setError(uploadError.message)
+        } finally {
+            input.value = ''
+            setUploading(false)
+        }
     }
-}
 
     const openDatePicker = (event) => {
         try {
@@ -131,7 +217,7 @@ const handleImageUpload = (event) => {
                             <div className='profile-photo'>
     <img
         className='profile-photo-image'
-        src={profileImage}
+    src={profileImage || Profile_Page_Title_logo}
         alt='Profile photo'
     />
 
@@ -139,13 +225,13 @@ const handleImageUpload = (event) => {
         type='file'
         id='profile-photo'
         name='profile-photo'
-        accept='image/*'
+        accept='image/jpeg,image/png,image/webp'
         className='visually-hidden'
         onChange={handleImageUpload}
     />
 
     <label htmlFor='profile-photo' className='upload-photo-label'>
-        Upload
+        {uploading ? 'Processing...' : 'Upload'}
     </label>
 </div>
 
@@ -206,7 +292,7 @@ const handleImageUpload = (event) => {
         buttonContent='Save'
         appearance='default'
         type='submit'
-        disabled={submitting}
+        disabled={submitting || uploading}
     />
 
     <Button

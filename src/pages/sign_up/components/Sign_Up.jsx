@@ -26,9 +26,9 @@ export default function Sign_Up() {
         const fullName = formData.get('fullName')
         const email = formData.get('email')
         const dateOfBirth = formData.get('dateOfBirth')
-        const gender = formData.get('gender') 
+        const gender = formData.get('gender')
         if (password !== confirmPassword) {
-            alert('Passwords do not match!')
+            setError('Passwords do not match.')
             return
         }
 
@@ -36,7 +36,15 @@ export default function Sign_Up() {
         try {
             const result = await apiRequest('/auth/register', {
                 method: 'POST',
-               body: JSON.stringify({ name: fullName,  email, password,dateOfBirth, gender}),
+                body: JSON.stringify({
+                    name: fullName,
+                    email,
+                    password,
+                    profile: {
+                        dateOfBirth,
+                        gender: gender === 'male' ? 'Male' : 'Female',
+                    },
+                }),
             })
             localStorage.setItem('authToken', result.token)
             localStorage.setItem('authUser', JSON.stringify(result.user))

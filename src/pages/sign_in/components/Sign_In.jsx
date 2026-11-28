@@ -130,7 +130,11 @@ export default function Sign_In() {
                                     Remember Me
                                 </label>
         
-                                <button type="button" className="signin-forgot">
+                                <button
+                                    type="button"
+                                    className="signin-forgot"
+                                    onClick={() => navigate('/forgot-password')}
+                                >
                                     Forgot password?
                                 </button>
         
