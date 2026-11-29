@@ -45,9 +45,15 @@
     margin-bottom: -12px;
 }
 
-.banner-container img {
-    height: 45px;
+.landing-navbar .banner-container {
+    position: static;
     width: auto;
+    padding: 0;
+    flex: 0 0 auto;
+}
+
+.banner-container img {
+    max-width: 130;
     cursor: pointer;
     transform: none;
 }
@@ -97,7 +103,7 @@
     transform: translateY(-20px) scale(1.04) rotate(-1deg);
     filter: drop-shadow(0 25px 25px rgba(52, 120, 201, 0.18));
 }
-.title-subtitle-button-contianer {
+.get-started-title-subtitle-button-contianer {
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -108,7 +114,7 @@
     transform: none;
 }
 
-.title-subtitle-container {
+.get-started-title-subtitle-container {
     display: flex;
     flex-direction: column;
     align-items: center;

@@ -1,9 +1,9 @@
 import React from 'react'
 
-import "./stylesheets/Section.css"
+import "../stylesheets/Section.css"
 
-import Head_Title from '../head_title/Head_Title'
-import Badge from '../badge/components/Badge'
+import Head_Title from '../../head_title/components/Head_Title'
+import Badge from '../../badge/components/Badge'
 
 export default function Section({title, subtitle, logo, positiveBadgeContent, negativeBadgeContent, curve, children}) {
     return (

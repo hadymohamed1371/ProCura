@@ -1,4 +1,4 @@
-import Section from "../../../../components/section/Section";
+import Section from "../../../../components/section/components/Section";
 import Language_icon from "../../../../assets/icons/Language_icon.svg";
 import Icon_sun from "../../../../assets/icons/Icon_sun.svg";
 import { useSettings } from "../../../../context/SettingsContext";

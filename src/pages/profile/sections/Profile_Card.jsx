@@ -1,7 +1,7 @@
 import React from 'react'
 import "./Profile_Card.css";
 
-import Button from "../../../components/button/Button.jsx"
+import Button from "../../../components/button/components/Button.jsx"
 import { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import Pen from '../../../assets/icons/Pen.svg'

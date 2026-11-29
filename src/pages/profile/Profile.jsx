@@ -1,7 +1,7 @@
 import React from 'react'
 
 import './Profile.css';
-import Head_Title from '../../components/head_title/Head_Title'
+import Head_Title from '../../components/head_title/components/Head_Title'
 import Profile_Page_Title_logo from '../../assets/icons/Profile_Page_Title_logo.svg'
 import Profile_Card from './sections/Profile_Card'
 import Personal_info from './sections/Personal_info'

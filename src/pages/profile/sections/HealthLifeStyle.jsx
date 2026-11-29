@@ -1,7 +1,7 @@
 import React from 'react'
 import './HealthLifeStyle.css';
 import { useState, useEffect } from "react";
-import Section from '../../../components/section/Section';
+import Section from '../../../components/section/components/Section';
 import Profile_ActivityLevel from "../../../assets/icons/Profile_ActivityLevel.svg";
 import Profile_Smoking_Health from "../../../assets/icons/Profile_Smoking_Health.svg";
 import Profile_Alcohol_Health from "../../../assets/icons/Profile_Alcohol_Health.svg";

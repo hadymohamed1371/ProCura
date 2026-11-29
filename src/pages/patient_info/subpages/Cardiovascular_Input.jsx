@@ -1,7 +1,7 @@
 
 import React from 'react'
 import { useOutletContext, useNavigate } from 'react-router-dom'
-import Section from '../../../components/section/Section'
+import Section from '../../../components/section/components/Section'
 import General_Health_Input from '../sections/General_Health_Input'
 import './Cardiovascular_Input.css'
 

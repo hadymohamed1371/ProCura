@@ -2,8 +2,8 @@ import React from 'react'
 
 import './stylesheets/Overall_Health.css'
 
-import Section from '../../../../../../components/section/Section'
-import Head_Title from '../../../../../../components/head_title/Head_Title'
+import Section from '../../../../../../components/section/components/Section'
+import Head_Title from '../../../../../../components/head_title/components/Head_Title'
 import Badge from '../../../../../../components/badge/components/Badge'
 
 export default function Overall_Health() {

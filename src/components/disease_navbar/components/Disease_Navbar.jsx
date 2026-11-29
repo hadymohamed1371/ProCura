@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 
-import './Disease_Navbar.css'
+import '../stylesheets/Disease_Navbar.css'
 
-import Head_Title from '../head_title/Head_Title';
-import Dashboard_Page_Title_logo from '../../assets/icons/Dashboard_Page_Title_logo.svg'
-import Patient_Info_Page_Title_logo from '../../assets/icons/Patient_Info_Page_Title_logo.svg'
+import Head_Title from '../../head_title/components/Head_Title';
+import Dashboard_Page_Title_logo from '../../../assets/icons/Dashboard_Page_Title_logo.svg'
+import Patient_Info_Page_Title_logo from '../../../assets/icons/Patient_Info_Page_Title_logo.svg'
 
-import { apiRequest } from '../../lib/api'
+import { apiRequest } from '../../../lib/api'
 export default function Disease_Navbar({routeStart}) {
     const [userName, setUserName] = useState(' ')
     const { pathname } = useLocation()

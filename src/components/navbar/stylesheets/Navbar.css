@@ -1,4 +1,4 @@
-@import '../../App.css';
+@import '../../../App.css';
 
 .navbar-container {
     position: sticky;
@@ -16,7 +16,7 @@
     border-radius: 20px;
     padding: 19px;
 
-    background-image: url(../../assets/images/Navbar_Background.svg);
+    background-image: url(../../../assets/images/Navbar_Background.svg);
     background-repeat: no-repeat;
     background-position: bottom center;
     background-size: 100% auto;

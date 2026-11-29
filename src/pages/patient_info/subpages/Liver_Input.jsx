@@ -1,6 +1,6 @@
 
 import React from 'react'
-import Section from '../../../components/section/Section';
+import Section from '../../../components/section/components/Section';
 import { useOutletContext } from 'react-router-dom';
 import General_Health_Input from '../sections/General_Health_Input';
 import './Liver_Input.css';

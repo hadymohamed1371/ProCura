@@ -1,4 +1,4 @@
-import Section from "../../../../components/section/Section";
+import Section from "../../../../components/section/components/Section";
 import { useSettings } from "../../../../context/SettingsContext";
 import "../stylesheets/Units.css";
 

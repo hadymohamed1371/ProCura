@@ -2,7 +2,7 @@ import React from 'react'
 
 import '../../../../Dashboard.css'
 
-import Section from '../../../../../../components/section/Section'
+import Section from '../../../../../../components/section/components/Section'
 import Vital from '../../../../../../components/vital/components/Vital'
 
 import Blood_Glucose_icon from '../../../../../../assets/icons/Blood_Glucose_icon.svg'

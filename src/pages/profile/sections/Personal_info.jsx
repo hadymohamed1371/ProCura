@@ -1,7 +1,7 @@
 import React from 'react'
 import './Personal_info.css'
 import { useState, useEffect } from "react";
-import Section from '../../../components/section/Section'
+import Section from '../../../components/section/components/Section'
 import Profile_Gender from "../../../assets/icons/Profile_Gender.svg"
 import Profile_Date from "../../../assets/icons/Profile_Date.svg"
 import Profile_Height from "../../../assets/icons/Profile_Height.svg"

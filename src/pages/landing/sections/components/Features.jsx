@@ -2,7 +2,7 @@ import React from 'react'
 
 import '../stylesheets/Features.css'
 
-import Section from '../../../../components/section/Section'
+import Section from '../../../../components/section/components/Section'
 
 import Dashboard_Nav_logo from '../../../../assets/icons/Dashboard_Nav_logo.svg'
 import Heart_Rate_icon from '../../../../assets/icons/Heart_Rate_icon.svg'

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 
 import '../stylesheets/Get_Started.css'
 
-import Button from '../../../../components/button/Button'
+import Button from '../../../../components/button/components/Button'
 
 import Arrow_Right from '../../../../assets/icons/Arrow_Right.svg'
 import Get_Started_photo from "../../../../assets/images/Get_Started_photo.png"
@@ -64,8 +64,8 @@ const scrollToSection = (id) => {
         
 //     </div>
 //         <div className='get-started-container'>
-//             <div className="title-subtitle-button-contianer">
-//                 <div className="title-subtitle-container">
+//             <div className="get-started-title-subtitle-button-contianer">
+//                 <div className="get-started-title-subtitle-container">
 //                     <p className="title">YOUR HEALTH,</p>
 //                     <p className="title priority">OUR PRIORITY.</p>
 //                     <p className="subtitle">Monitor your health easily and stay on track.</p>
@@ -130,7 +130,7 @@ const scrollToSection = (id) => {
 
        
            <div className="buttons-container">
-               <div className="reference-buttons">
+               {/* <div className="reference-buttons"> */}
                    <Button
                        buttonContent={'About'}
                        actionOnClick={() => scrollToSection('about')}
@@ -140,7 +140,7 @@ const scrollToSection = (id) => {
                        buttonContent={'Features'}
                        actionOnClick={() => scrollToSection('features')}
                    />
-               </div>
+               {/* </div> */}
            </div>
         
    </div>
@@ -148,9 +148,9 @@ const scrollToSection = (id) => {
     {/* Hero Section */}
 <div className="get-started-container">
 
-    <div className="title-subtitle-button-contianer">
+    <div className="get-started-title-subtitle-button-contianer">
 
-        <div className="title-subtitle-container">
+        <div className="get-started-title-subtitle-container">
             <p className="title">Your Journey to Better Health </p>
             <p className="title priority">Starts Here.</p>
 

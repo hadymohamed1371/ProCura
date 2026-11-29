@@ -2,7 +2,7 @@ import React from 'react'
 
 import '../../../Dashboard.css'
 
-import Section from '../../../../../components/section/Section'
+import Section from '../../../../../components/section/components/Section'
 
 export default function Liver() {
     return (

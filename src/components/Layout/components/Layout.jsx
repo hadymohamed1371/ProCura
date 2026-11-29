@@ -4,8 +4,8 @@ import "../stylesheets/Layout.css"
 
 import { Outlet, useNavigate } from 'react-router-dom'
 
-import Navbar from '../../navbar/Navbar'
-import Button from '../../button/Button'
+import Navbar from '../../navbar/components/Navbar'
+import Button from '../../button/components/Button'
 
 export default function Layout() {
     const navigate = useNavigate()

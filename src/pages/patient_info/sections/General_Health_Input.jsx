@@ -1,5 +1,5 @@
 import React from 'react'
-import Section from '../../../components/section/Section';
+import Section from '../../../components/section/components/Section';
 import './General_Health_Input.css';
 
 export default function General_Health_Input({formValues, onInputChange, className=''}) {

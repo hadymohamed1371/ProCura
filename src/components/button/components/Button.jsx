@@ -1,6 +1,6 @@
 import React from 'react'
 
-import './stylesheets/Button.css'
+import '../stylesheets/Button.css'
 
 export default function Button({buttonContent, logoRight, logoLeft, appearance='default', disabled, type='button', actionOnClick}) {
   return (

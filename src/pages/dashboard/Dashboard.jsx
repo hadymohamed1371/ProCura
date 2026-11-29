@@ -3,7 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 
 import './Dashboard.css'
 
-import Disease_Navbar from '../../components/disease_navbar/Disease_Navbar'
+import Disease_Navbar from '../../components/disease_navbar/components/Disease_Navbar'
 
 import General from './subpages/general/components/General'
 

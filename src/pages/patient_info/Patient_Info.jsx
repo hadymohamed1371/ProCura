@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 
 import './Patient_Info.css'
-import Disease_Navbar from '../../components/disease_navbar/Disease_Navbar'
-import Section from '../../components/section/Section'
-import Button from '../../components/button/Button'
+import Disease_Navbar from '../../components/disease_navbar/components/Disease_Navbar'
+import Section from '../../components/section/components/Section'
+import Button from '../../components/button/components/Button'
 import General_Health_Input from './sections/General_Health_Input'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { apiRequest } from '../../lib/api'

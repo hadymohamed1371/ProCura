@@ -1,5 +1,5 @@
 import React from 'react'
-import Head_Title from '../../components/head_title/Head_Title'
+import Head_Title from '../../components/head_title/components/Head_Title'
 import Settings_Page_Title_logo from '../../assets/icons/Settings_Page_Title_logo.svg'
 import Preferences from './sections/components/Preferences'
 import Units from './sections/components/Units'

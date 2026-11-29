@@ -5,10 +5,10 @@ import React, { useEffect, useState } from 'react'
 import './Edit_Profile.css'
 import { useNavigate } from 'react-router-dom'
 
-import Head_Title from '../../components/head_title/Head_Title'
+import Head_Title from '../../components/head_title/components/Head_Title'
 import Profile_Page_Title_logo from '../../assets/icons/Profile_Page_Title_logo.svg'
-import Section from '../../components/section/Section'
-import Button from '../../components/button/Button'
+import Section from '../../components/section/components/Section'
+import Button from '../../components/button/components/Button'
 // Icons
 import Date_Icon from '../../assets/icons/Profile_Date.svg'
 import Gender_Icon from '../../assets/icons/Profile_Gender.svg'

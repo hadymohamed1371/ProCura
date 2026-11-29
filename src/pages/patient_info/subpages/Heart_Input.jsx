@@ -3,7 +3,7 @@
 
 
 import React from 'react'
-import Section from '../../../components/section/Section'
+import Section from '../../../components/section/components/Section'
 import { useOutletContext, useNavigate } from 'react-router-dom'
 import General_Health_Input from '../sections/General_Health_Input'
 import './Heart_Input.css'

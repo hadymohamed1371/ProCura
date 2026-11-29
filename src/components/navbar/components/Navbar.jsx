@@ -1,14 +1,14 @@
 import React from 'react'
 
-import './Navbar.css'
+import '../stylesheets/Navbar.css'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 
-import ProCura_logo_name from '../../assets/logos/ProCura_logo_name.svg'
-import Dashboard_Nav_logo from '../../assets/icons/Dashboard_Nav_logo.svg'
-import Patient_Info_Nav_logo from '../../assets/icons/Patient_Info_Nav_logo.svg'
-import Settings_Nav_logo from '../../assets/icons/Settings_Nav_logo.svg'
-import Profile_Nav_logo from '../../assets/icons/Profile_Nav_logo.svg'
-import ProCura_logo from '../../assets/logos/ProCura_logo.svg'
+import ProCura_logo_name from '../../../assets/logos/ProCura_logo_name.svg'
+import Dashboard_Nav_logo from '../../../assets/icons/Dashboard_Nav_logo.svg'
+import Patient_Info_Nav_logo from '../../../assets/icons/Patient_Info_Nav_logo.svg'
+import Settings_Nav_logo from '../../../assets/icons/Settings_Nav_logo.svg'
+import Profile_Nav_logo from '../../../assets/icons/Profile_Nav_logo.svg'
+import ProCura_logo from '../../../assets/logos/ProCura_logo.svg'
 
 export default function Navbar() {
     const { pathname } = useLocation()

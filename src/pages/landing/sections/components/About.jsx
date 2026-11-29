@@ -2,7 +2,7 @@ import React from 'react'
 
 import '../stylesheets/About.css'
 
-import Section from '../../../../components/section/Section'
+import Section from '../../../../components/section/components/Section'
 import About_image from "../../../../assets/images/About_image.png"
 export default function About({id}) {
     return (
