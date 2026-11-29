@@ -31,17 +31,16 @@
     z-index: 1;
 
     width: 100%;
-    min-height: 85vh;
+    min-height: 100vh;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    padding: 6
-    0px 20px 110px;
-    overflow: hidden;
-}
+    padding: 100px 30px 100px;
 
+    overflow: visible;
+}
 
 /* Background Shapes */
 .signup-shapes {
@@ -55,14 +54,14 @@
 }
 
 
-/* Card */
 .signup-card {
     position: relative;
     z-index: 1;
 
-    width: 500px;
+    width: 100%;
+    max-width: 500px;
 
-    padding: 25px 55px 35px;
+    padding: 25px 45px 35px;
 
     background-color: #e0eaff;
 
@@ -297,39 +296,37 @@
     line-height: 1.2;
 }
 
-
-/* Responsive */
-@media (max-width: 768px) {
-
-    .signup-branding {
-        display: none;
-    }
+/* Tablets and smaller laptops */
+@media (max-width: 900px) {
 
     .signup-page {
-        padding-bottom: 30px;
+        padding: 100px 25px 100px;
+    }
+
+    .signup-card {
+        max-width: 460px;
+        padding: 25px 35px;
     }
 
 }
 
-
+/* Mobile */
 @media (max-width: 600px) {
 
     .signup-page {
-        min-height: 70vh;
-
-        padding: 20px 15px 30px;
+        min-height: 100vh;
+        padding: 100px 15px 40px;
     }
 
     .signup-card {
         width: 100%;
-
         max-width: 450px;
-
         padding: 25px;
+        border-radius: 25px;
     }
 
-    .signup-form {
-        gap: 18px;
+    .signup-branding {
+        display: none;
     }
 
 }

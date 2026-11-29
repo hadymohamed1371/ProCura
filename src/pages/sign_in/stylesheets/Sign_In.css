@@ -5,14 +5,15 @@
     z-index: 1;
 
     width: 100%;
-    min-height: 85vh;
+    min-height: 100vh;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    padding: 30px 20px 110px;
-    overflow: hidden;
+    padding: 100px 30px;
+
+    overflow: visible;
 }
 
 /* Background shapes */
@@ -65,11 +66,14 @@
     position: relative;
     z-index: 1;
 
-    width: 500px;
-    padding: 25px 55px 35px;
+    width: 100%;
+    max-width: 500px;
+
+    padding: 25px 45px 35px;
 
     background-color: #e0eaff;
     border-radius: 35px;
+
     box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.15);
 }
 
@@ -313,27 +317,36 @@
     line-height: 1.2;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .signin-branding {
-        display: none;
-    }
+/* Tablets and smaller laptops */
+@media (max-width: 900px) {
 
     .signin-page {
-        padding-bottom: 30px;
+        padding: 100px 25px;
+    }
+
+    .signin-card {
+        max-width: 460px;
+        padding: 25px 35px;
     }
 }
 
+/* Mobile */
 @media (max-width: 600px) {
+
     .signin-page {
-        min-height: 70vh;
-        padding: 20px 15px 30px;
+        min-height: 100vh;
+        padding: 100px 15px 40px;
     }
 
     .signin-card {
         width: 100%;
         max-width: 450px;
         padding: 25px;
+        border-radius: 25px;
+    }
+
+    .signin-branding {
+        display: none;
     }
 }
 /* Required fields */
