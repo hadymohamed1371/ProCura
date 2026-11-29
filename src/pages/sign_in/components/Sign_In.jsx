@@ -10,6 +10,8 @@ import Features from '../../landing/sections/components/Features'
 import Footer from '../../../components/footer/components/Footer'
 import ProCura_banner from "../../../assets/logos/ProCura_banner.svg"
 import { apiRequest } from '../../../lib/api'
+import Eye_Closed from "../../../assets/icons/eye-slash.svg"
+import Eye_Open from "../../../assets/icons/eye.svg"
 export default function Sign_In() {
 
     const navigate = useNavigate()
@@ -18,6 +20,7 @@ export default function Sign_In() {
 
     const [error, setError] = useState('')
     const [submitting, setSubmitting] = useState(false)
+    const [showPassword, setShowPassword] = useState(false)
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -103,21 +106,48 @@ export default function Sign_In() {
         
                         <form className="signin-form" method="POST" onSubmit={handleSubmit}>
         
-                            <input
-                                type="email"
-                                name="email"
-                                placeholder="Email Address"
-                                autoComplete="email"
-                                required
-                            />
+                            <div className="signin-field">
+    <label htmlFor="email">
+        Email Address <span className="required-star">*</span>
+    </label>
+
+    <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Email Address"
+        autoComplete="email"
+        required
+    />
+</div>
         
-                            <input
-                                type="password"
-                                name="password"
-                                placeholder="Password"
-                                autoComplete="current-password"
-                                required
-                            />
+                         <div className="signin-field">
+    <label htmlFor="password">
+        Password <span className="required-star">*</span>
+    </label>
+
+    <div className="signin-password-wrapper">
+        <input
+            type={showPassword ? "text" : "password"}
+            id="password"
+            name="password"
+            placeholder="Password"
+            autoComplete="current-password"
+            required
+        />
+
+        <button
+            type="button"
+            className="password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
+        >
+            <img
+                src={showPassword ? Eye_Open : Eye_Closed}
+                alt={showPassword ? "Hide password" : "Show password"}
+            />
+        </button>
+    </div>
+</div>
         
                             <div className="signin-options">
         

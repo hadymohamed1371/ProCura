@@ -7,13 +7,16 @@ import ProCura_logo from '../../../assets/logos/Procura_Logo.svg'
 import ProCura_banner from "../../../assets/logos/ProCura_banner.svg"
 
 import { apiRequest } from '../../../lib/api'
-
+import Eye_Closed from "../../../assets/icons/eye-slash.svg"
+import Eye_Open from "../../../assets/icons/eye.svg"
 export default function Sign_Up() {
 
     const navigate = useNavigate()
 
     const [error, setError] = React.useState('')
     const [submitting, setSubmitting] = React.useState(false)
+    const [showPassword, setShowPassword] = React.useState(false)
+const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -118,56 +121,125 @@ export default function Sign_Up() {
                             onSubmit={handleSubmit}
                         >
 
-                            <input
-                                type="text"
-                                name="fullName"
-                                placeholder="Full Name"
-                                autoComplete="name"
-                                required
-                            />
+                           <div className="signup-field">
+                             <label htmlFor="fullName">
+                                Full Name <span className="required-star">*</span>
+                             </label>
+
+                                    <input
+                                        type="text"
+                                        id="fullName"
+                                        name="fullName"
+                                        placeholder="Full Name"
+                                        autoComplete="name"
+                                        required
+                                    />
+                                </div>
+
+                    <div className="signup-field">
+                        <label htmlFor="email">
+                            Email Address <span className="required-star">*</span>
+                        </label>
 
                             <input
                                 type="email"
+                                id="email"
                                 name="email"
                                 placeholder="Email Address"
                                 autoComplete="email"
                                 required
                             />
-                            <input
-    type="date"
-    name="dateOfBirth"
-    autoComplete="bday"
-    required
-/>
+                     </div>
+                    <div className="signup-field">
+                        <label htmlFor="dateOfBirth">
+                            Date of Birth <span className="required-star">*</span>
+                        </label>
 
-<select
-    name="gender"
-    defaultValue=""
-    required
->
-    <option value="" disabled>Select Gender</option>
-    <option value="male">Male</option>
-    <option value="female">Female</option>
-    
-</select>
+                        <input
+                            type="date"
+                            id="dateOfBirth"
+                            name="dateOfBirth"
+                            autoComplete="bday"
+                            required
+                        />
+                    </div>
 
-                            <input
-                                type="password"
-                                name="password"
-                                placeholder="Password"
-                                autoComplete="new-password"
-                                minLength="12"
-                                required
-                            />
+<div className="signup-field">
+    <label htmlFor="gender">
+        Gender <span className="required-star">*</span>
+    </label>
 
-                            <input
-                                type="password"
-                                name="confirmPassword"
-                                placeholder="Confirm Password"
-                                autoComplete="new-password"
-                                minLength="12"
-                                required
-                            />
+    <select
+        id="gender"
+        name="gender"
+        defaultValue=""
+        required
+    >
+        <option value="" disabled>Select Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+</div>
+{/* Password */}
+<div className="signup-field">
+    <label htmlFor="password">
+        Password <span className="required-star">*</span>
+    </label>
+
+    <div className="password-wrapper">
+        <input
+            type={showPassword ? "text" : "password"}
+            id="password"
+            name="password"
+            placeholder="Password"
+            autoComplete="new-password"
+            minLength="12"
+            required
+        />
+
+        <button
+            type="button"
+            className="password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
+        >
+            <img
+                src={showPassword ? Eye_Open : Eye_Closed}
+                alt={showPassword ? "Hide password" : "Show password"}
+            />
+        </button>
+    </div>
+</div>
+
+
+{/* Confirm Password */}
+<div className="signup-field">
+    <label htmlFor="confirmPassword">
+        Confirm Password <span className="required-star">*</span>
+    </label>
+
+    <div className="password-wrapper">
+        <input
+            type={showConfirmPassword ? "text" : "password"}
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Confirm Password"
+            autoComplete="new-password"
+            minLength="12"
+            required
+        />
+
+        <button
+            type="button"
+            className="password-toggle"
+            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+        >
+            <img
+                src={showConfirmPassword ? Eye_Open : Eye_Closed}
+                alt={showConfirmPassword ? "Hide password" : "Show password"}
+            />
+        </button>
+    </div>
+</div>
 
                             {error && <p role="alert" style={{ color: '#b91c1c', margin: 0 }}>{error}</p>}
                             <button
