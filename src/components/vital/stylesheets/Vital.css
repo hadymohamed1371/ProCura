@@ -37,3 +37,13 @@
     flex-direction: column;
     gap: 4px;
 }
+
+.safe {
+    color: green;
+}
+.moderate {
+    color: yellow;
+}
+.danger {
+    color: red;
+}

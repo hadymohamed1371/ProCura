@@ -2,13 +2,17 @@ import React from 'react'
 
 import '../stylesheets/Vital.css'
 
-export default function Vital({value, unit, normalMin, normalMax}) {
+export default function Vital({value, unit, normalMin, normalMax, warning}) {
   return (
     <div className='vital-content'>
 
         <div className="vital-value">
-            <p className="value">{value}</p>
-            <p className="unit">{unit}</p>
+            <p 
+            className={`value ${warning}`}
+            >
+                {value}
+            </p>
+            {unit && <p className="unit">{unit}</p>}
         </div>
 
         {normalMin && normalMax &&
