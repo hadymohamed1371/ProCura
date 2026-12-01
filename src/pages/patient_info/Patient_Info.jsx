@@ -7,8 +7,11 @@ import Button from '../../components/button/components/Button'
 import General_Health_Input from './sections/General_Health_Input'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { apiRequest } from '../../lib/api'
+import { useSettings } from '../../context/SettingsContext'
+import { convertMeasurement, unitForSystem } from '../../utils/measurements'
 
 export default function Patient_Info({ onSave }) {
+    const { units } = useSettings()
     const navigate = useNavigate()
     const [formValues, setFormValues] = useState({})
     const [saving, setSaving] = useState(false)
@@ -32,14 +35,24 @@ export default function Patient_Info({ onSave }) {
             const labValues = {}
             Object.entries(formValues).forEach(([key, value]) => {
                 if (key.includes(':') && value !== '') {
-                    labValues[key] = Number.isNaN(Number(value)) ? value : Number(value)
+                    let numericValue = Number(value)
+                    if (Number.isFinite(numericValue)) {
+                        if (key.endsWith(':height')) {
+                            numericValue = convertMeasurement(numericValue, 'height', unitForSystem('height', units.unitSystem), 'cm')
+                        } else if (key.endsWith(':weight')) {
+                            numericValue = convertMeasurement(numericValue, 'weight', unitForSystem('weight', units.unitSystem), 'kg')
+                        } else if (key.endsWith(':ap_hi') || key.endsWith(':ap_lo')) {
+                            numericValue = convertMeasurement(numericValue, 'bloodPressure', units.bloodPressureUnit, 'mmHg')
+                        }
+                    }
+                    labValues[key] = Number.isNaN(numericValue) ? value : numericValue
                 }
             })
 
-            const systolic = Number(formValues['blood-pressure-systolic'])
-            const diastolic = Number(formValues['blood-pressure-diastolic'])
+            const systolic = convertMeasurement(formValues['blood-pressure-systolic'], 'bloodPressure', units.bloodPressureUnit, 'mmHg')
+            const diastolic = convertMeasurement(formValues['blood-pressure-diastolic'], 'bloodPressure', units.bloodPressureUnit, 'mmHg')
             const heartRate = Number(formValues['heart-rate-bpm'])
-            const bloodGlucose = Number(formValues['blood-glucose-mmg/dl'])
+            const bloodGlucose = convertMeasurement(formValues['blood-glucose-mmg/dl'], 'bloodGlucose', units.bloodGlucoseUnit, 'mg/dL')
             const profile = user.profile ?? {}
             const dob = profile.dateOfBirth ? new Date(profile.dateOfBirth) : null
             const payload = {

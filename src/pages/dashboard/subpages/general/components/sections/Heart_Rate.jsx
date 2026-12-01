@@ -6,8 +6,10 @@ import Section from '../../../../../../components/section/components/Section'
 import Vital from '../../../../../../components/vital/components/Vital'
 import Heart_Rate_icon from '../../../../../../assets/icons/Heart_Rate_icon.svg'
 import Heart_Rate_Card_Curve from '../../../../../../assets/images/Heart_Rate_Card_Curve.svg'
+import { useSettings } from '../../../../../../context/SettingsContext'
 
 export default function Heart_Rate() {
+    const { units } = useSettings()
     return (
         <Section
         title="Heart Rate"
@@ -17,7 +19,7 @@ export default function Heart_Rate() {
         >
             <Vital 
             value={"50"}
-            unit={"bpm"}
+            unit={units.heartRateUnit}
             normalMin={"60"}
             normalMax={"100"}
             />

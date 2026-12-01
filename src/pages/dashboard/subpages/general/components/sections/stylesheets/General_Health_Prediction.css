@@ -28,6 +28,6 @@
     text-align: center;
     padding: 4px 12px;
 
-    background-color: #EEF0FF;
+    background-color: var(--color-soft-surface);
     border-radius: 20px;
 }

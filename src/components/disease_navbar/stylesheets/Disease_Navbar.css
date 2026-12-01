@@ -1,7 +1,7 @@
 @import '../../../App.css';
 
 .disease-navbar-container {
-    background-color: white;
+    background-color: var(--color-surface);
     width: 100%;
     display: flex;
     justify-content: space-between;

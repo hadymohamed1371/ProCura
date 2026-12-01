@@ -47,18 +47,18 @@
 .patient-name {
     margin: 0;
     font-size: 40px;
-    color: #383573;
+    color: var(--color-head-subtitle);
     font-weight: 500;
 }
 
 .patient-email {
-    color: #383573;
+    color: var(--color-head-subtitle);
     font-weight: 300;
     margin: 0;
 }
 
 .patient-location {
-    color: #383573;
+    color: var(--color-head-subtitle);
     font-weight: 300;
     margin: 0;  
 }

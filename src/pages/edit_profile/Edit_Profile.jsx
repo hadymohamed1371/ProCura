@@ -20,6 +20,8 @@ import Smoking_Icon from '../../assets/icons/Profile_Smoking_Health.svg'
 import Alcohol_Icon from '../../assets/icons/Profile_Alcohol_Health.svg'
 import Medical_Condition_Icon from '../../assets/icons/Profile_Medical_Health.svg'
 import { apiRequest } from '../../lib/api'
+import { useSettings } from '../../context/SettingsContext'
+import { convertMeasurement, unitForSystem } from '../../utils/measurements'
 
 const MIN_HEIGHT_CM = 50
 const MIN_WEIGHT_KG = 5
@@ -98,7 +100,7 @@ async function prepareProfileImage(file) {
 }
 
 export default function Edit_Profile() {
-    
+    const { units } = useSettings()
     const navigate = useNavigate()
     const [profileImage, setProfileImage] = useState('')
     const [profile, setProfile] = useState({
@@ -347,7 +349,7 @@ export default function Edit_Profile() {
 
 
                         <div className='form-group'>
-                            <label htmlFor='height'>Height (cm)</label>
+                            <label htmlFor='height'>Height ({unitForSystem('height', units.unitSystem)})</label>
 
                             <div className='input-with-icon'>
                                 <img src={Height_Icon} alt='' aria-hidden='true' className='field-icon' />
@@ -356,18 +358,27 @@ export default function Edit_Profile() {
                                     type='number'
                                     id='height'
                                     name='height'
-                                    placeholder='165 cm'
-                                    min={MIN_HEIGHT_CM}
+                                    placeholder={units.unitSystem === 'Imperial' ? '65 in' : '165 cm'}
+                                    min={units.unitSystem === 'Imperial'
+                                        ? convertMeasurement(MIN_HEIGHT_CM, 'height', 'cm', 'in')
+                                        : MIN_HEIGHT_CM}
                                     step='0.1'
-                                    value={profile.height}
-                                    onChange={(event) => setProfile((current) => ({ ...current, height: event.target.value }))}
+                                    value={profile.height === '' ? '' : units.unitSystem === 'Imperial'
+                                        ? convertMeasurement(profile.height, 'height', 'cm', 'in').toFixed(1)
+                                        : profile.height}
+                                    onChange={(event) => {
+                                        const height = event.target.value === '' ? '' : units.unitSystem === 'Imperial'
+                                            ? convertMeasurement(event.target.value, 'height', 'in', 'cm')
+                                            : event.target.value
+                                        setProfile((current) => ({ ...current, height: String(height) }))
+                                    }}
                                 />
                             </div>
                         </div>
 
 
                         <div className='form-group'>
-                            <label htmlFor='weight'>Weight (Kg)</label>
+                            <label htmlFor='weight'>Weight ({unitForSystem('weight', units.unitSystem)})</label>
 
                             <div className='input-with-icon'>
                                 <img src={Weight_Icon} alt='' aria-hidden='true' className='field-icon' />
@@ -376,11 +387,20 @@ export default function Edit_Profile() {
                                     type='number'
                                     id='weight'
                                     name='weight'
-                                    placeholder='60 kg'
-                                    min={MIN_WEIGHT_KG}
+                                    placeholder={units.unitSystem === 'Imperial' ? '132 lbs' : '60 kg'}
+                                    min={units.unitSystem === 'Imperial'
+                                        ? convertMeasurement(MIN_WEIGHT_KG, 'weight', 'kg', 'lbs')
+                                        : MIN_WEIGHT_KG}
                                     step='0.1'
-                                    value={profile.weight}
-                                    onChange={(event) => setProfile((current) => ({ ...current, weight: event.target.value }))}
+                                    value={profile.weight === '' ? '' : units.unitSystem === 'Imperial'
+                                        ? convertMeasurement(profile.weight, 'weight', 'kg', 'lbs').toFixed(1)
+                                        : profile.weight}
+                                    onChange={(event) => {
+                                        const weight = event.target.value === '' ? '' : units.unitSystem === 'Imperial'
+                                            ? convertMeasurement(event.target.value, 'weight', 'lbs', 'kg')
+                                            : event.target.value
+                                        setProfile((current) => ({ ...current, weight: String(weight) }))
+                                    }}
                                 />
                             </div>
                         </div>

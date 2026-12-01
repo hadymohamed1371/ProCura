@@ -7,7 +7,10 @@ import Profile_Date from "../../../assets/icons/Profile_Date.svg"
 import Profile_Height from "../../../assets/icons/Profile_Height.svg"
 import Profile_Weight from "../../../assets/icons/Profile_Weight.svg"
 import { apiRequest } from '../../../lib/api'
+import { useSettings } from '../../../context/SettingsContext'
+import { formatHeight, formatWeight } from '../../../utils/measurements'
 export default function Personal_info() {
+  const { units } = useSettings()
   const [profile, setProfile] = useState({
   dateOfBirth: " ",
   gender: " ",
@@ -57,7 +60,7 @@ useEffect(() => {
         <span>Height</span>
          <div className="info-value">
             <img src={Profile_Height} alt="Height" className='info-icon' />
-            <p>{profile.height} cm</p>
+            <p>{formatHeight(profile.height, units.unitSystem)}</p>
         </div>
         </div>
 
@@ -65,7 +68,7 @@ useEffect(() => {
         <span>Weight</span>
          <div className="info-value">
             <img src={Profile_Weight} alt="Weight" className='info-icon' />
-            <p>{profile.weight} kg</p>
+            <p>{formatWeight(profile.weight, units.unitSystem)}</p>
         </div>
         </div>
  </div>

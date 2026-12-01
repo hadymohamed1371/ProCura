@@ -7,8 +7,12 @@ import Vital from '../../../../../../components/vital/components/Vital'
 
 import Blood_Glucose_icon from '../../../../../../assets/icons/Blood_Glucose_icon.svg'
 import Blood_Glucose_Card_Curve from '../../../../../../assets/images/Blood_Glucose_Card_Curve.svg'
+import { useSettings } from '../../../../../../context/SettingsContext'
+import { convertMeasurement, formatNumber } from '../../../../../../utils/measurements'
 
 export default function Blood_Glucose() {
+    const { units } = useSettings()
+    const glucose = (value) => formatNumber(convertMeasurement(value, 'bloodGlucose', 'mg/dL', units.bloodGlucoseUnit))
     return (
         
         <Section
@@ -18,10 +22,10 @@ export default function Blood_Glucose() {
         curve={Blood_Glucose_Card_Curve}
         >
             <Vital 
-            value={"100"}
-            unit={"mg/dL"}
-            normalMin={"80"}
-            normalMax={"140"}
+            unit={units.bloodGlucoseUnit}
+            value={glucose(100)}
+            normalMin={glucose(80)}
+            normalMax={glucose(140)}
             />
         </Section>
 

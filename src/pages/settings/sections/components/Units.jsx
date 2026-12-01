@@ -36,7 +36,8 @@ function Units() {
         <p className="units-description">
           The metric system uses centimeters for height and kilograms for weight.
           <br />
-          The imperial system uses feet and inches for height and pounds for weight.
+          The imperial system displays height in feet and inches and weight in pounds.
+          Blood pressure and glucose values convert automatically when their units change.
         </p>
 
         {/* Current System Units Summary */}
