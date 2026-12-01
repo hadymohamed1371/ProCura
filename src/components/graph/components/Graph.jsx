@@ -13,50 +13,64 @@ import {
   Legend,
 } from 'recharts';
 
-export default function Graph({data, xKey = 'label', yKey1 = 'value', yKey2 = 'value', yKey3 = 'value', color1, color2, color3}) {
-    
-
-    
+export default function Graph({
+  data,
+  xKey = 'label',
+  yKey1 = 'value',
+  yKey2,
+  yKey3,
+  color1,
+  color2,
+  color3,
+  yDomain,
+  valueFormatter,
+  showLegend = true,
+}) {
     return (
-    
         <div className='graph-container'>
-            {/* Responsive Chart Area */}
-            <ResponsiveContainer>
+            <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
                     <XAxis dataKey={xKey} />
-                    <YAxis />
-                    <Tooltip />
-                    <Legend />
-
-                    <Line 
-                    type="monotone" 
-                    dataKey={yKey1} 
-                    stroke={color1} 
-                    strokeWidth={3} 
-                    activeDot={{ r: 8 }} 
+                    <YAxis
+                        domain={yDomain}
+                        tickFormatter={valueFormatter}
                     />
-
-                    <Line 
-                    type="monotone" 
-                    dataKey={yKey2} 
-                    stroke={color2} 
-                    strokeWidth={3} 
-                    activeDot={{ r: 8 }} 
+                    <Tooltip
+                        formatter={valueFormatter
+                            ? (value) => [valueFormatter(value), 'Prediction score']
+                            : undefined}
                     />
-
-                    <Line 
-                    type="monotone" 
-                    dataKey={yKey3} 
-                    stroke={color3} 
-                    strokeWidth={3} 
-                    activeDot={{ r: 8 }} 
-                    />
-                    
+                    {showLegend && <Legend />}
+                    {yKey1 && (
+                        <Line
+                            type="monotone"
+                            dataKey={yKey1}
+                            stroke={color1}
+                            strokeWidth={3}
+                            activeDot={{ r: 8 }}
+                        />
+                    )}
+                    {yKey2 && (
+                        <Line
+                            type="monotone"
+                            dataKey={yKey2}
+                            stroke={color2}
+                            strokeWidth={3}
+                            activeDot={{ r: 8 }}
+                        />
+                    )}
+                    {yKey3 && (
+                        <Line
+                            type="monotone"
+                            dataKey={yKey3}
+                            stroke={color3}
+                            strokeWidth={3}
+                            activeDot={{ r: 8 }}
+                        />
+                    )}
                 </LineChart>
             </ResponsiveContainer>
         </div>
-      
     );
-    
 }

@@ -88,6 +88,24 @@ export default function Patient_Info({ onSave }) {
             }
             localStorage.setItem('procuraPatientId', patientId)
             onSave?.(formValues)
+
+            try {
+                const predictionResult = await apiRequest(`/patients/${patientId}/evaluate`, {
+                    method: 'POST',
+                    token,
+                    body: JSON.stringify({
+                        type: ['general', 'cardiovascular', 'heart', 'copd', 'diabetes', 'liver'],
+                    }),
+                })
+                if (predictionResult.errors?.length) {
+                    const unavailableTypes = predictionResult.errors
+                        .map(({ type }) => type)
+                        .join(', ')
+                    setError(`Patient data was saved, but predictions are unavailable for: ${unavailableTypes}.`)
+                }
+            } catch (predictionError) {
+                setError(`Patient data was saved, but prediction refresh failed: ${predictionError.message}`)
+            }
         } catch (requestError) {
             setError(requestError.message)
             setSaving(false)

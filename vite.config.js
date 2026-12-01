@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    allowedHosts: ['instance-voluntary-economic-conduct.trycloudflare.com'],
+    allowedHosts: ['civil-yarn-wholesale-halloween.trycloudflare.com'],
     proxy: {
       '/api': {
         target: 'http://localhost:5000',

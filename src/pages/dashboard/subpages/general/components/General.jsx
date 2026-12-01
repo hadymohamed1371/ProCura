@@ -5,8 +5,7 @@ import '../../../Dashboard.css'
 import Blood_Pressure from './sections/Blood_Pressure'
 import Heart_Rate from './sections/Heart_Rate'
 import Blood_Glucose from './sections/Blood_Glucose'
-import Health_Trends from './sections/Health_Trends'
-import General_Health_Prediction from './sections/General_Health_Presiction'
+import Disease_Prediction_Dashboard from '../../../components/Disease_Prediction_Dashboard'
 
 export default function General() {
     return (
@@ -14,8 +13,12 @@ export default function General() {
             <Blood_Pressure />
             <Heart_Rate />
             <Blood_Glucose />
-            <Health_Trends />
-            <General_Health_Prediction />
+            <Disease_Prediction_Dashboard
+                diseaseType="general"
+                title="General Health"
+                trendTitle="General Health Trends"
+                predictionTitle="General Health Prediction"
+            />
         </div>
     )
 }

@@ -1,15 +1,15 @@
 import React from 'react'
 
 import '../../../Dashboard.css'
-
-import Section from '../../../../../components/section/components/Section'
+import Disease_Prediction_Dashboard from '../../../components/Disease_Prediction_Dashboard'
 
 export default function Heart() {
     return (
-        <div className='dashboard-grid'>
-            <Section title="Heart">
-                
-            </Section>
+        <div className='dashboard-grid disease-prediction-grid'>
+            <Disease_Prediction_Dashboard
+                diseaseType="heart"
+                title="Heart"
+            />
         </div>
     )
 }
