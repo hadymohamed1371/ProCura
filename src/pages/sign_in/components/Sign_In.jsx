@@ -10,11 +10,13 @@ import Features from '../../landing/sections/components/Features'
 import Footer from '../../../components/footer/components/Footer'
 import ProCura_banner from "../../../assets/logos/ProCura_banner.svg"
 import { apiRequest, clearAuth } from '../../../lib/api'
+import { useTranslation } from '../../../i18n'
 import Eye_Closed from "../../../assets/icons/eye-slash.svg"
 import Eye_Open from "../../../assets/icons/eye.svg"
 export default function Sign_In() {
 
     const navigate = useNavigate()
+    const { t } = useTranslation()
 
     const [rememberMe, setRememberMe] = useState(false)
 
@@ -91,21 +93,20 @@ export default function Sign_In() {
                                 type="button"
                                 onClick={() => navigate('/sign-up')}
                             >
-                                Sign Up
+                                {t('auth.signUp')}
                             </button>
         
                             <button className="active" type="button">
-                                Sign In
+                                {t('auth.signIn')}
                             </button>
         
                         </div>
         
                         <div className="signin-heading">
-                            <h2>Welcome Back</h2>
+                            <h2>{t('auth.welcomeBack')}</h2>
         
                             <p>
-                                Sign in to continue tracking
-                                your health with Procura
+                                {t('auth.signInSubtitle')}
                             </p>
                         </div>
         
@@ -113,14 +114,14 @@ export default function Sign_In() {
         
                             <div className="signin-field">
     <label htmlFor="email">
-        Email Address <span className="required-star">*</span>
+        {t('auth.email')} <span className="required-star">*</span>
     </label>
 
     <input
         type="email"
         id="email"
         name="email"
-        placeholder="Email Address"
+        placeholder={t('auth.emailPlaceholder')}
         autoComplete="email"
         required
     />
@@ -128,7 +129,7 @@ export default function Sign_In() {
         
                          <div className="signin-field">
     <label htmlFor="password">
-        Password <span className="required-star">*</span>
+        {t('auth.password')} <span className="required-star">*</span>
     </label>
 
     <div className="signin-password-wrapper">
@@ -136,7 +137,7 @@ export default function Sign_In() {
             type={showPassword ? "text" : "password"}
             id="password"
             name="password"
-            placeholder="Password"
+            placeholder={t('auth.passwordPlaceholder')}
             autoComplete="current-password"
             required
         />
@@ -148,7 +149,7 @@ export default function Sign_In() {
         >
             <img
                 src={showPassword ? Eye_Open : Eye_Closed}
-                alt={showPassword ? "Hide password" : "Show password"}
+                alt={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
             />
         </button>
     </div>
@@ -162,7 +163,7 @@ export default function Sign_In() {
                                         checked={rememberMe}
                                         onChange={(e) => setRememberMe(e.target.checked)}
                                     />
-                                    Remember Me
+                                    {t('auth.rememberMe')}
                                 </label>
         
                                 <button
@@ -170,32 +171,32 @@ export default function Sign_In() {
                                     className="signin-forgot"
                                     onClick={() => navigate('/forgot-password')}
                                 >
-                                    Forgot password?
+                                    {t('auth.forgotPassword')}
                                 </button>
         
                             </div>
         
                             {error && <p role="alert" style={{ color: '#b91c1c', margin: 0 }}>{error}</p>}
                             <button type="submit" className="signin-submit" disabled={submitting}>
-                                {submitting ? 'Signing In...' : 'Sign In'}
+                                {submitting ? t('auth.signingIn') : t('auth.signIn')}
                             </button>
         
                         </form>
         
                         <div className="signin-divider">
                             <span></span>
-                            <p>or</p>
+                            <p>{t('common.or')}</p>
                             <span></span>
                         </div>
         
                         <div className="signin-footer">
-                            Don't have an account?
+                            {t('auth.noAccount')}
         
                             <button
                                 type="button"
                                 onClick={() => navigate('/sign-up')}
                             >
-                                Sign Up
+                                {t('auth.signUp')}
                             </button>
                         </div>
         
@@ -205,9 +206,9 @@ export default function Sign_In() {
                     <div className="signin-branding">
                         <img src={ProCura_logo} alt="ProCura" />
                         <p>
-                            Better Health.
+                            {t('nav.slogan1')}
                             <br />
-                            Brighter Tomorrow.
+                            {t('nav.slogan2')}
                         </p>
                     </div>
         
