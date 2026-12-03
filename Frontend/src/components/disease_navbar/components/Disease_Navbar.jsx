@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 
 import '../stylesheets/Disease_Navbar.css'
 
@@ -13,11 +13,33 @@ import { useTranslation } from '../../../i18n'
 export default function Disease_Navbar({routeStart}) {
     const [userName, setUserName] = useState(' ')
     const { pathname } = useLocation()
+    const navigate = useNavigate()
     const { t } = useTranslation()
     const navLinkClass = ({ isActive }) =>
         `disease-nav-item ${isActive ? 'nav-link-active' : ''}`
     const generalNavLinkClass = ({ isActive }) =>
         `disease-nav-item ${isActive || pathname === '/' ? 'nav-link-active' : ''}`
+    const diseaseNavItems = [
+        { path: 'cardiovascular', label: t('dashboard.cardiovascular') },
+        { path: 'chronic-obstructive-pulmonary', label: t('dashboard.copd') },
+        { path: 'diabetes', label: t('dashboard.diabetes') },
+        { path: 'heart', label: t('dashboard.heart') },
+        { path: 'liver', label: t('dashboard.liver') },
+    ]
+    const navItems = routeStart === '/dashboard'
+        ? [{ path: '', label: t('dashboard.general'), isGeneral: true }, ...diseaseNavItems]
+        : diseaseNavItems
+    const activeNavIndex = Math.max(0, navItems.findIndex(({ path, isGeneral }) =>
+        isGeneral
+            ? pathname === '/' || pathname === '/dashboard'
+            : pathname === `${routeStart}/${path}`
+    ))
+
+    const moveToNavItem = (direction) => {
+        const nextIndex = (activeNavIndex + direction + navItems.length) % navItems.length
+        const nextItem = navItems[nextIndex]
+        navigate(nextItem.isGeneral ? routeStart : `${routeStart}/${nextItem.path}`)
+    }
 
     useEffect(() => {
         if (routeStart !== '/dashboard') return
@@ -56,56 +78,48 @@ export default function Disease_Navbar({routeStart}) {
             logo={Patient_Info_Page_Title_logo}
             />}
             <div className='disease-navbar-container'>
-
-                {routeStart === '/dashboard' && <NavLink
-                to={`${routeStart}`}
-                end
-                className={generalNavLinkClass}
+                <button
+                    className="disease-navbar-arrow disease-navbar-arrow-previous"
+                    type="button"
+                    aria-label="Previous navigation item"
+                    onClick={() => moveToNavItem(-1)}
                 >
-                    <p className="disease-nav-link-dashboard">
-                        {t('dashboard.general')}
-                    </p>
-                </NavLink>}
-                <NavLink
-                to={`${routeStart}/cardiovascular`}
-                className={navLinkClass}
+                    ‹
+                </button>
+                <div className="disease-navbar-links">
+                    {navItems.map(({ path, label, isGeneral }, index) => (
+                        <NavLink
+                            key={path || 'general'}
+                            to={isGeneral ? routeStart : `${routeStart}/${path}`}
+                            end={isGeneral}
+                            className={({ isActive }) =>
+                                `${isGeneral ? generalNavLinkClass({ isActive }) : navLinkClass({ isActive })} ${index === activeNavIndex ? 'disease-nav-mobile-active' : ''}`
+                            }
+                        >
+                            <p className={routeStart === '/dashboard' ? 'disease-nav-link-dashboard' : 'disease-nav-link'}>
+                                {label}
+                            </p>
+                        </NavLink>
+                    ))}
+                </div>
+                <button
+                    className="disease-navbar-arrow disease-navbar-arrow-next"
+                    type="button"
+                    aria-label="Next navigation item"
+                    onClick={() => moveToNavItem(1)}
                 >
-                    <p className={routeStart === '/dashboard' ? 'disease-nav-link-dashboard' : 'disease-nav-link'}>
-                        {t('dashboard.cardiovascular')}
-                    </p>
-                </NavLink>
-                <NavLink
-                to={`${routeStart}/chronic-obstructive-pulmonary`}
-                className={navLinkClass}
-                >
-                    <p className={routeStart === '/dashboard' ? 'disease-nav-link-dashboard' : 'disease-nav-link'}>
-                        {t('dashboard.copd')}
-                    </p>
-                </NavLink>
-                <NavLink
-                to={`${routeStart}/diabetes`}
-                className={navLinkClass}
-                >
-                    <p className={routeStart === '/dashboard' ? 'disease-nav-link-dashboard' : 'disease-nav-link'}>
-                        {t('dashboard.diabetes')}
-                    </p>
-                </NavLink>
-                <NavLink
-                to={`${routeStart}/heart`}
-                className={navLinkClass}
-                >
-                    <p className={routeStart === '/dashboard' ? 'disease-nav-link-dashboard' : 'disease-nav-link'}>
-                        {t('dashboard.heart')}
-                    </p>
-                </NavLink>
-                <NavLink
-                to={`${routeStart}/liver`}
-                className={navLinkClass}
-                >
-                    <p className={routeStart === '/dashboard' ? 'disease-nav-link-dashboard' : 'disease-nav-link'}>
-                        {t('dashboard.liver')}
-                    </p>
-                </NavLink>
+                    ›
+                </button>
+                <div className="disease-navbar-dots" role="group" aria-label="Disease navigation position">
+                    {navItems.map(({ path }, index) => (
+                        <span
+                            key={path || 'general'}
+                            className={`disease-navbar-dot ${index === activeNavIndex ? 'disease-navbar-dot-active' : ''}`}
+                            aria-label={`Navigation item ${index + 1} of ${navItems.length}`}
+                            aria-current={index === activeNavIndex ? 'true' : undefined}
+                        />
+                    ))}
+                </div>
             </div>
         </div>
     )

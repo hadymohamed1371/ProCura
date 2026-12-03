@@ -39,7 +39,8 @@ export default function Profile_Card() {
         <div className="photo-details-container">
             <div className="photo-container">
 
-<img src={profile.image || Profile_Page_Title_logo} alt={profile.name} />            </div>
+                <img src={profile.image || Profile_Page_Title_logo} alt={profile.name} />            
+            </div>
 
             <div className="patient-details-container">
                 <p className="patient-name">{profile.name}</p>

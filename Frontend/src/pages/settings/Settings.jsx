@@ -18,10 +18,6 @@ export default function Settings() {
             logo={Settings_Page_Title_logo}
         />
 
-        <div className="responsive-navbar">
-            <Navbar />
-        </div>
-
         <form method='POST' className="settings-sections-wrapper">
 
             <Preferences />

@@ -25,14 +25,14 @@ export default function General_Health_Input({formValues, onInputChange, classNa
                     <div className="input-container">
                         <div className="label-input">
                             <label htmlFor="heart-rate-bpm" className='input-label'>Heart Rate &#40;{units.heartRateUnit}&#41;:</label>
-                            <input type="number" id="heart-rate-bpm" name="heart-rate-bpm" placeholder='Enter your heart rate' className='input-field' value={formValues['heart-rate-bpm'] ?? ''} onChange={onInputChange} />
+                            <input type="number" id="heart-rate-bpm" name="heart-rate-bpm" min="20" max="250" step="1" placeholder='Enter your heart rate' className='input-field' value={formValues['heart-rate-bpm'] ?? ''} onChange={onInputChange} />
                         </div>
                         
                     </div>
                     <div className="input-container">
                         <div className="label-input">
                             <label htmlFor="blood-glucose-mmg/dl" className='input-label'>Blood Glucose &#40;{units.bloodGlucoseUnit}&#41;:</label>
-                            <input type="number" id="blood-glucose-mmg/dl" name="blood-glucose-mmg/dl" placeholder='Enter your blood glucose' className='input-field' value={formValues['blood-glucose-mmg/dl'] ?? ''} onChange={onInputChange} />
+                            <input type="number" id="blood-glucose-mmg/dl" name="blood-glucose-mmg/dl" min="20" max="2000" step="any" placeholder='Enter your blood glucose' className='input-field' value={formValues['blood-glucose-mmg/dl'] ?? ''} onChange={onInputChange} />
                         </div>
                         
                     </div>

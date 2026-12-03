@@ -21,6 +21,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="0.05"
+                                max="100"
+                                step="0.01"
                                 id="liver-total-bilirubin"
                                 name="liver:total_bilirubin"
                                 placeholder="Enter Total Bilirubin"
@@ -29,9 +32,10 @@ export default function Liver_Input() {
                                 onChange={handleInputChange}
                             />
                         </div>
-                        <p className="description">
-                            Total bilirubin level in the blood, measured in mg/dL.
-                        </p>
+                      <p className="description">
+    Waste from red blood cell breakdown; high levels suggest the liver isn't clearing it well.
+    Normal: <span className="normal-range">0.1 to 1.2 mg/dL</span>
+</p>
                     </div>
 
                     <div className="input-container">
@@ -41,6 +45,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="0"
+                                max="50"
+                                step="0.01"
                                 id="liver-direct-bilirubin"
                                 name="liver:direct_bilirubin"
                                 placeholder="Enter Direct Bilirubin"
@@ -49,9 +56,10 @@ export default function Liver_Input() {
                                 onChange={handleInputChange}
                             />
                         </div>
-                        <p className="description">
-                            Direct bilirubin level in the blood, measured in mg/dL.
-                        </p>
+                      <p className="description">
+    The part of bilirubin the liver has processed; a rise points to bile flow problems.
+    Normal: <span className="normal-range">0 to 0.3 mg/dL</span>
+</p>
                     </div>
 
                     <div className="input-container">
@@ -61,6 +69,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="10"
+                                max="5000"
+                                step="1"
                                 id="liver-alkaline-phosphotase"
                                 name="liver:alkaline_phosphotase"
                                 placeholder="Enter Alkaline Phosphotase"
@@ -69,9 +80,10 @@ export default function Liver_Input() {
                                 onChange={handleInputChange}
                             />
                         </div>
-                        <p className="description">
-                            Alkaline phosphatase (ALP) enzyme level, measured in IU/L.
-                        </p>
+                      <p className="description">
+    An enzyme in the liver and bile ducts; high levels may signal bile duct blockage or liver injury.
+    Normal: <span className="normal-range">44 to 147 IU/L</span>
+</p>
                     </div>
 
                     <div className="input-container">
@@ -81,6 +93,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="1"
+                                max="5000"
+                                step="1"
                                 id="liver-alamine-aminotransferase"
                                 name="liver:alamine_aminotransferase"
                                 placeholder="Enter ALT Level"
@@ -89,9 +104,10 @@ export default function Liver_Input() {
                                 onChange={handleInputChange}
                             />
                         </div>
-                        <p className="description">
-                            Alanine aminotransferase (ALT/SGPT) enzyme level, measured in IU/L.
-                        </p>
+                      <p className="description">
+    An enzyme found mainly in the liver that leaks into the blood when liver cells are damaged.
+    Normal: <span className="normal-range">7 to 56 IU/L</span>
+</p>
                     </div>
 
                     <div className="input-container">
@@ -101,6 +117,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="1"
+                                max="10000"
+                                step="1"
                                 id="liver-aspartate-aminotransferase"
                                 name="liver:aspartate_aminotransferase"
                                 placeholder="Enter AST Level"
@@ -109,9 +128,10 @@ export default function Liver_Input() {
                                 onChange={handleInputChange}
                             />
                         </div>
-                        <p className="description">
-                            Aspartate aminotransferase (AST/SGOT) enzyme level, measured in IU/L.
-                        </p>
+                      <p className="description">
+    An enzyme in the liver, heart, and muscles; high levels along with ALT suggest liver damage.
+    Normal: <span className="normal-range">10 to 40 IU/L</span>
+</p>
                     </div>
 
                     <div className="input-container">
@@ -121,6 +141,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="1"
+                                max="20"
+                                step="0.1"
                                 id="liver-total-proteins"
                                 name="liver:total_proteins"
                                 placeholder="Enter Total Proteins"
@@ -129,9 +152,10 @@ export default function Liver_Input() {
                                 onChange={handleInputChange}
                             />
                         </div>
-                        <p className="description">
-                            Total protein level in the blood, measured in g/dL.
-                        </p>
+                      <p className="description">
+    Total albumin and globulin in the blood; low levels may mean the liver isn't making enough protein.
+    Normal: <span className="normal-range">6.0 to 8.3 g/dL</span>
+</p>
                     </div>
 
                     <div className="input-container">
@@ -141,6 +165,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="0.5"
+                                max="12"
+                                step="0.1"
                                 id="liver-albumin"
                                 name="liver:albumin"
                                 placeholder="Enter Albumin Level"
@@ -149,9 +176,10 @@ export default function Liver_Input() {
                                 onChange={handleInputChange}
                             />
                         </div>
-                        <p className="description">
-                            Albumin level in the blood, measured in g/dL.
-                        </p>
+                    <p className="description">
+    The main protein made by the liver; low levels indicate reduced liver function.
+    Normal: <span className="normal-range">3.5 to 5.0 g/dL</span>
+</p>
                     </div>
 
                     <div className="input-container">
@@ -161,6 +189,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="0.1"
+                                max="10"
+                                step="0.01"
                                 id="liver-albumin-and-globulin-ratio"
                                 name="liver:albumin_and_globulin_ratio"
                                 placeholder="Enter Albumin and Globulin Ratio"
@@ -169,9 +200,10 @@ export default function Liver_Input() {
                                 onChange={handleInputChange}
                             />
                         </div>
-                        <p className="description">
-                            Ratio of albumin to globulin in the blood.
-                        </p>
+                      <p className="description">
+    Compares albumin to globulin; a low ratio can indicate liver or immune problems.
+    Normal: <span className="normal-range">1.1 to 2.5</span>
+</p>
                     </div>
 
                 </div>
