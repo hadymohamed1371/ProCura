@@ -15,12 +15,6 @@ html[dir="rtl"] .badge {
   left: 17px;
 }
 
-/* زر Sign Out في Layout.css مثبّت بـ right: 24px لنفس السبب */
-html[dir="rtl"] .signout {
-  right: auto;
-  left: 24px;
-}
-
 /* 2) الأرقام والوحدات والنطاقات.
    عزل كل قيمة رقمية في اتجاه LTR عشان "80 - 140 mg/dL" ما تبقاش "140 - 80 mg/dL"،
    و"90/60 - 120/80" ما تتلخبطش. text-align: end مع direction: ltr = محاذاة يمين في العربي. */

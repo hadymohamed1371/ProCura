@@ -27,7 +27,9 @@ export default function Diabetes_Input() {
                                     <option value="1">Yes</option>
                                 </select>
                             </div>
-                            <p className="description">Indicates whether the patient has been diagnosed with high blood pressure.</p>
+                          <p className="description">
+    High blood pressure increases the risk of heart disease and stroke.
+</p>
                         </div>
 
                        
@@ -40,7 +42,14 @@ export default function Diabetes_Input() {
                                     <option value="1">Yes</option>
                                 </select>
                             </div>
-                            <p className="description">Indicates whether the patient has been diagnosed with high cholesterol.</p>
+                 <p className="description">
+    A fatty substance essential for cell function. High levels
+    may increase the risk of heart disease.
+    <br />
+    <span className="normal-range">
+        Desirable level: Below 200 mg/dL
+    </span>
+</p>
                         </div>
 
                        
@@ -53,7 +62,9 @@ export default function Diabetes_Input() {
                                     <option value="1">Yes</option>
                                 </select>
                             </div>
-                            <p className="description">Indicates whether the patient had their cholesterol checked within the past five years.</p>
+                            <p className="description">
+    Regular cholesterol screening helps detect unhealthy blood lipid levels early.
+</p>
                         </div>
 
                        
@@ -69,7 +80,9 @@ export default function Diabetes_Input() {
                                     <option value="1">Yes</option>
                                 </select>
                             </div>
-                            <p className="description">Indicates whether the patient has ever been diagnosed with a stroke.</p>
+                            <p className="description">
+    A previous stroke may indicate increased risk of future cardiovascular events.
+</p>
                         </div>
 
                        
@@ -82,7 +95,9 @@ export default function Diabetes_Input() {
                                     <option value="1">Yes</option>
                                 </select>
                             </div>
-                            <p className="description">Indicates whether the patient has a history of coronary heart disease or heart attack.</p>
+                           <p className="description">
+    A history of heart disease or heart attack indicates existing cardiovascular problems.
+</p>
                         </div>
 
                     </div>
@@ -102,7 +117,13 @@ export default function Diabetes_Input() {
                                     <option value="1">Yes</option>
                                 </select>
                             </div>
-                            <p className="description">Indicates whether the patient participates in physical activities outside their regular job.</p>
+                           <p className="description">
+    Regular exercise improves insulin sensitivity and helps control blood sugar.
+    <br />
+    <span className="normal-range">
+        Recommended: At least 150 minutes weekly.
+    </span>
+</p>
                         </div>
 
                        
@@ -115,7 +136,9 @@ export default function Diabetes_Input() {
                                     <option value="1">Yes</option>
                                 </select>
                             </div>
-                            <p className="description">Indicates whether the patient consumes fruit at least once per day.</p>
+                            <p className="description">
+    Fruits provide vitamins, minerals, and fiber that support metabolic health.
+</p>
                         </div>
 
                        
@@ -141,7 +164,9 @@ export default function Diabetes_Input() {
                                     <option value="1">Yes</option>
                                 </select>
                             </div>
-                            <p className="description">Indicates whether the patient meets the model's definition of heavy alcohol consumption.</p>
+                           <p className="description">
+    Vegetables provide fiber and nutrients that support blood sugar control.
+</p>
                         </div>
 
                        
@@ -154,7 +179,9 @@ export default function Diabetes_Input() {
                                     <option value="1">Yes</option>
                                 </select>
                             </div>
-                            <p className="description">Indicates whether the patient has any form of healthcare coverage.</p>
+                          <p className="description">
+    Healthcare access supports regular screening and management of chronic diseases.
+</p>
                         </div>
 
                        
@@ -167,7 +194,9 @@ export default function Diabetes_Input() {
                                     <option value="1">Yes</option>
                                 </select>
                             </div>
-                            <p className="description">Indicates whether the patient was unable to visit a doctor because of cost during the past 12 months.</p>
+                           <p className="description">
+    Measures whether healthcare costs prevented the patient from receiving medical care.
+</p>
                         </div>
 
                     </div>
@@ -183,7 +212,13 @@ export default function Diabetes_Input() {
                                 <label htmlFor="diabetes-bmi" className="input-label">BMI:</label>
                                 <input type="number" id="diabetes-bmi" name="diabetes:BMI" placeholder="Enter BMI" className="input-field" value={formValues['diabetes:BMI'] ?? ''} onChange={handleInputChange} />
                             </div>
-                            <p className="description">Body Mass Index (BMI), calculated using the patient's height and weight.</p>
+                            <p className="description">
+    Measures body fat based on height and weight.
+    <br />
+    <span className="normal-range">
+        Normal BMI: 18.5–24.9 kg/m²
+    </span>
+</p>
                         </div>
 
                        
@@ -195,8 +230,9 @@ export default function Diabetes_Input() {
                                 <label htmlFor="diabetes-menthlth" className="input-label">Poor Mental Health Days:</label>
                                 <input type="number" min="0" max="30" id="diabetes-menthlth" name="diabetes:MentHlth" placeholder="Enter Number of Days (0-30)" className="input-field" value={formValues['diabetes:MentHlth'] ?? ''} onChange={handleInputChange} />
                             </div>
-                            <p className="description">Number of days during the past 30 days when the patient's mental health was not good.</p>
-                        </div>
+<p className="description">
+    Tracks days of poor mental health, including stress and emotional difficulties, over the past 30 days.
+</p>                        </div>
 
                       
                         <div className="input-container">
@@ -204,7 +240,9 @@ export default function Diabetes_Input() {
                                 <label htmlFor="diabetes-physhlth" className="input-label">Poor Physical Health Days:</label>
                                 <input type="number" min="0" max="30" id="diabetes-physhlth" name="diabetes:PhysHlth" placeholder="Enter Number of Days (0-30)" className="input-field" value={formValues['diabetes:PhysHlth'] ?? ''} onChange={handleInputChange} />
                             </div>
-                            <p className="description">Number of days during the past 30 days when the patient's physical health was not good.</p>
+                           <p className="description">
+    Tracks days of poor mental health, including stress and emotional difficulties, over the past 30 days.
+</p>
                         </div>
 
                         
@@ -217,8 +255,9 @@ export default function Diabetes_Input() {
                                     <option value="1">Yes</option>
                                 </select>
                             </div>
-                            <p className="description">Indicates whether the patient has serious difficulty walking or climbing stairs.</p>
-                        </div>
+<p className="description">
+    Difficulty walking or climbing stairs may indicate reduced physical mobility.
+</p>                        </div>
 
                     </div>
                 </Section>
@@ -250,8 +289,9 @@ export default function Diabetes_Input() {
                                     <option value="13">80 or older</option>
                                 </select>
                             </div>
-                            <p className="description">Select the patient's age group used by the model.</p>
-                        </div>
+<p className="description">
+    Age is an important factor in assessing the risk of developing diabetes.
+</p>                        </div>
 
                        
                         <div className="input-container">
@@ -267,8 +307,9 @@ export default function Diabetes_Input() {
                                     <option value="6">College 4 years or more</option>
                                 </select>
                             </div>
-                            <p className="description">Highest level of education completed by the patient.</p>
-                        </div>
+<p className="description">
+    Represents the patient's highest completed education level.
+</p>                        </div>
 
                         
                         <div className="input-container">
@@ -286,8 +327,9 @@ export default function Diabetes_Input() {
                                     <option value="8">$75,000 or more</option>
                                 </select>
                             </div>
-                            <p className="description">Select the patient's annual household income category.</p>
-                        </div>
+<p className="description">
+    Socioeconomic status can influence access to healthcare and healthy lifestyle choices.
+</p>                        </div>
 
                     </div>
                 </Section>
