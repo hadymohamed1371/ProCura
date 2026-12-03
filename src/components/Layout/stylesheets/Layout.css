@@ -12,19 +12,47 @@
     padding: 24px;
 
     display: grid;
-    grid-template-columns: auto 1fr; 
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "navbar main";
     min-height: 100vh;
     gap: 27px;
     position: relative;
 }
 
+.navbar {
+    grid-area: navbar;
+    max-width: fit-content;
+}
+
 .main-content {
+    grid-area: main;
     min-width: 0; 
 }
 
-.signout
-{
+.signout {
     position: absolute;
     top: 24px;
     right: 24px;
+}
+
+@media (max-width: 768px) {
+    .layout-container {
+        padding: 24px 12px;
+        
+        display: grid;
+        grid-template-rows: 1fr auto;
+        grid-template-areas: 
+            "main"
+            "navbar";
+        min-width: 100vw;
+        gap: 24px;
+
+        background-image: 
+        url(../../../assets/images/Phone_Tablet_Layout_Background_Dark.svg),
+        var(--color-app-background);
+        background-position: bottom center, center;
+        background-repeat: no-repeat, no-repeat;
+        background-size: contain, cover;
+        background-attachment: fixed, fixed;
+    }
 }

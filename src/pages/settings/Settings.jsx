@@ -4,6 +4,7 @@ import Settings_Page_Title_logo from '../../assets/icons/Settings_Page_Title_log
 import Preferences from './sections/components/Preferences'
 import Units from './sections/components/Units'
 import './Settings.css'
+import Navbar from '../../components/navbar/components/Navbar'
 
 export default function Settings() {
   return (
@@ -14,6 +15,10 @@ export default function Settings() {
             subtitle={'Customize your app experience.'}
             logo={Settings_Page_Title_logo}
         />
+
+        <div className="responsive-navbar">
+            <Navbar />
+        </div>
 
         <form method='POST' className="settings-sections-wrapper">
 

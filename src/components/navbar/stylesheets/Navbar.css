@@ -5,7 +5,7 @@
     top: 24px;
     height: calc(100vh - 48px);
 
-    background-color: white;
+    background-color: var(--color-soft-surface);
     width: 220px;
     max-height: 100vh;
 
@@ -48,7 +48,7 @@
 }
 
 .nav-item-active {
-    background-color: #DCE8FC;
+    background-color: white;
     border-radius: 25px;
 }
 
@@ -85,8 +85,12 @@
 }
 
 @media (max-width: 768px) {
-    .navbar {
+    .navbar-container {
         position: relative;
-        height: auto;
+        height: 70px;
+        width: 100%;
+
+        background-image: none;
     }
+
 }
