@@ -1,0 +1,69 @@
+@import '../../../App.css';
+@import '../Profile.css';
+
+.profile-card-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 18px 20px;
+}
+
+.photo-container {
+    margin-left: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-details-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+.photo-container img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.patient-details-container {
+    display: flex;
+    flex-direction: column;
+    margin-left: 10px;
+    gap: 15px;
+}
+
+.email-location {
+    display: flex;
+    gap: 20px;
+}
+.location{
+    display: flex;
+    gap: 20px;
+}
+.patient-name {
+    margin: 0;
+    font-size: 40px;
+    color: var(--color-head-subtitle);
+    font-weight: 500;
+}
+
+.patient-email {
+    color: var(--color-head-subtitle);
+    font-weight: 300;
+    margin: 0;
+}
+
+.patient-location {
+    color: var(--color-head-subtitle);
+    font-weight: 300;
+    margin: 0;  
+}
+
+.profile-button {
+    margin: 0 20px 0 auto;
+}
+
