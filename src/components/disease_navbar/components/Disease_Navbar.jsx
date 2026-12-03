@@ -8,9 +8,12 @@ import Dashboard_Page_Title_logo from '../../../assets/icons/Dashboard_Page_Titl
 import Patient_Info_Page_Title_logo from '../../../assets/icons/Patient_Info_Page_Title_logo.svg'
 
 import { apiRequest } from '../../../lib/api'
+import { useTranslation } from '../../../i18n'
+
 export default function Disease_Navbar({routeStart}) {
     const [userName, setUserName] = useState(' ')
     const { pathname } = useLocation()
+    const { t } = useTranslation()
     const navLinkClass = ({ isActive }) =>
         `disease-nav-item ${isActive ? 'nav-link-active' : ''}`
     const generalNavLinkClass = ({ isActive }) =>
@@ -23,7 +26,7 @@ export default function Disease_Navbar({routeStart}) {
         let isMounted = true
         apiRequest('/auth/me', { token })
             .then(({ user }) => {
-                if (isMounted) setUserName(user.name?.trim() || 'User')
+                if (isMounted) setUserName(user.name?.trim() || t('dashboard.guest'))
             })
             .catch((error) => {
                 console.error('Failed to load the dashboard user:', error)
@@ -31,25 +34,25 @@ export default function Disease_Navbar({routeStart}) {
         return () => {
             isMounted = false
         }
-    }, [routeStart])
-    
+    }, [routeStart, t])
+
     return (
         <div className="">
             {routeStart === '/dashboard'
             &&
             <Head_Title 
-            title={`Welcome, ${userName}`}
+            title={t('dashboard.welcome', { name: userName })}
             pageTitle={true}
-            subtitle={"Here is your health summary so far."}
+            subtitle={t('dashboard.summary')}
             logo={Dashboard_Page_Title_logo}
             />}
 
             {routeStart === '/patient-info'
             &&
             <Head_Title 
-            title="Patient Info"
+            title={t('patientInfo.title')}
             pageTitle={true}
-            subtitle="Enter your health data."
+            subtitle={t('patientInfo.subtitle')}
             logo={Patient_Info_Page_Title_logo}
             />}
             <div className='disease-navbar-container'>
@@ -60,7 +63,7 @@ export default function Disease_Navbar({routeStart}) {
                 className={generalNavLinkClass}
                 >
                     <p className="disease-nav-link-dashboard">
-                        General
+                        {t('dashboard.general')}
                     </p>
                 </NavLink>}
                 <NavLink
@@ -68,7 +71,7 @@ export default function Disease_Navbar({routeStart}) {
                 className={navLinkClass}
                 >
                     <p className={routeStart === '/dashboard' ? 'disease-nav-link-dashboard' : 'disease-nav-link'}>
-                        Cardiovascular
+                        {t('dashboard.cardiovascular')}
                     </p>
                 </NavLink>
                 <NavLink
@@ -76,7 +79,7 @@ export default function Disease_Navbar({routeStart}) {
                 className={navLinkClass}
                 >
                     <p className={routeStart === '/dashboard' ? 'disease-nav-link-dashboard' : 'disease-nav-link'}>
-                        Chronic Obstructive Pulmonary
+                        {t('dashboard.copd')}
                     </p>
                 </NavLink>
                 <NavLink
@@ -84,7 +87,7 @@ export default function Disease_Navbar({routeStart}) {
                 className={navLinkClass}
                 >
                     <p className={routeStart === '/dashboard' ? 'disease-nav-link-dashboard' : 'disease-nav-link'}>
-                        Diabetes
+                        {t('dashboard.diabetes')}
                     </p>
                 </NavLink>
                 <NavLink
@@ -92,7 +95,7 @@ export default function Disease_Navbar({routeStart}) {
                 className={navLinkClass}
                 >
                     <p className={routeStart === '/dashboard' ? 'disease-nav-link-dashboard' : 'disease-nav-link'}>
-                        Heart
+                        {t('dashboard.heart')}
                     </p>
                 </NavLink>
                 <NavLink
@@ -100,7 +103,7 @@ export default function Disease_Navbar({routeStart}) {
                 className={navLinkClass}
                 >
                     <p className={routeStart === '/dashboard' ? 'disease-nav-link-dashboard' : 'disease-nav-link'}>
-                        Liver
+                        {t('dashboard.liver')}
                     </p>
                 </NavLink>
             </div>

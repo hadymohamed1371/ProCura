@@ -1,5 +1,4 @@
 
-
 import React, { useEffect, useState } from 'react'
 
 import './Edit_Profile.css'
@@ -21,6 +20,7 @@ import Alcohol_Icon from '../../assets/icons/Profile_Alcohol_Health.svg'
 import Medical_Condition_Icon from '../../assets/icons/Profile_Medical_Health.svg'
 import { apiRequest } from '../../lib/api'
 import { useSettings } from '../../context/SettingsContext'
+import { useTranslation } from '../../i18n'
 import { convertMeasurement, unitForSystem } from '../../utils/measurements'
 
 const MIN_HEIGHT_CM = 50
@@ -29,47 +29,47 @@ const MAX_UPLOAD_FILE_SIZE = 8 * 1024 * 1024
 const MAX_PROFILE_IMAGE_BYTES = 512 * 1024
 const SUPPORTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
 
-function loadImage(imageUrl) {
+function loadImage(imageUrl, t) {
     return new Promise((resolve, reject) => {
         const image = new Image()
         image.onload = () => resolve(image)
-        image.onerror = () => reject(new Error('Could not read this image. Please choose another file.'))
+        image.onerror = () => reject(new Error(t('editProfile.errorReadImage')))
         image.src = imageUrl
     })
 }
 
-function canvasToBlob(canvas, quality) {
+function canvasToBlob(canvas, quality, t) {
     return new Promise((resolve, reject) => {
         canvas.toBlob(
             (blob) => blob
                 ? resolve(blob)
-                : reject(new Error('Could not process this image. Please try another file.')),
+                : reject(new Error(t('editProfile.errorProcessImage'))),
             'image/jpeg',
             quality,
         )
     })
 }
 
-function blobToDataUrl(blob) {
+function blobToDataUrl(blob, t) {
     return new Promise((resolve, reject) => {
         const reader = new FileReader()
         reader.onload = () => resolve(reader.result)
-        reader.onerror = () => reject(new Error('Could not prepare this image for upload.'))
+        reader.onerror = () => reject(new Error(t('editProfile.errorPrepareImage')))
         reader.readAsDataURL(blob)
     })
 }
 
-async function prepareProfileImage(file) {
+async function prepareProfileImage(file, t) {
     if (!SUPPORTED_IMAGE_TYPES.has(file.type)) {
-        throw new Error('Choose a JPEG, PNG, or WebP image.')
+        throw new Error(t('editProfile.errorImageType'))
     }
     if (file.size > MAX_UPLOAD_FILE_SIZE) {
-        throw new Error('Choose an image smaller than 8 MB.')
+        throw new Error(t('editProfile.errorImageSize'))
     }
 
     const imageUrl = URL.createObjectURL(file)
     try {
-        const image = await loadImage(imageUrl)
+        const image = await loadImage(imageUrl, t)
         const canvas = document.createElement('canvas')
         let targetDimension = 512
 
@@ -78,16 +78,16 @@ async function prepareProfileImage(file) {
             canvas.width = Math.max(1, Math.round(image.naturalWidth * scale))
             canvas.height = Math.max(1, Math.round(image.naturalHeight * scale))
             const context = canvas.getContext('2d')
-            if (!context) throw new Error('Your browser could not process this image.')
+            if (!context) throw new Error(t('editProfile.errorBrowserProcess'))
             context.drawImage(image, 0, 0, canvas.width, canvas.height)
 
             for (const quality of [0.86, 0.76, 0.66, 0.56]) {
-                const blob = await canvasToBlob(canvas, quality)
+                const blob = await canvasToBlob(canvas, quality, t)
                 if (blob.type !== 'image/jpeg') {
-                    throw new Error('Your browser could not convert this image to JPEG.')
+                    throw new Error(t('editProfile.errorBrowserConvert'))
                 }
                 if (blob.size <= MAX_PROFILE_IMAGE_BYTES) {
-                    return await blobToDataUrl(blob)
+                    return await blobToDataUrl(blob, t)
                 }
             }
             targetDimension = Math.floor(targetDimension * 0.75)
@@ -96,11 +96,12 @@ async function prepareProfileImage(file) {
         URL.revokeObjectURL(imageUrl)
     }
 
-    throw new Error('This image is too large to upload. Choose a smaller image.')
+    throw new Error(t('editProfile.errorImageTooLarge'))
 }
 
 export default function Edit_Profile() {
     const { units } = useSettings()
+    const { t, unitLabel } = useTranslation()
     const navigate = useNavigate()
     const [profileImage, setProfileImage] = useState('')
     const [profile, setProfile] = useState({
@@ -112,6 +113,9 @@ export default function Edit_Profile() {
     const [submitting, setSubmitting] = useState(false)
     const [uploading, setUploading] = useState(false)
     const [error, setError] = useState('')
+
+    const heightUnit = unitLabel(unitForSystem('height', units.unitSystem))
+    const weightUnit = unitLabel(unitForSystem('weight', units.unitSystem))
 
     useEffect(() => {
         const token = localStorage.getItem('authToken')
@@ -182,7 +186,7 @@ export default function Edit_Profile() {
         setError('')
         setUploading(true)
         try {
-            setProfileImage(await prepareProfileImage(file))
+            setProfileImage(await prepareProfileImage(file, t))
         } catch (uploadError) {
             setError(uploadError.message)
         } finally {
@@ -202,9 +206,9 @@ export default function Edit_Profile() {
         <div className='edit-profile-page'>
 
             <Head_Title
-                title={'Edit Profile'}
+                title={t('editProfile.title')}
                 pageTitle={true}
-                subtitle={'Update your personal information and health details.'}
+                subtitle={t('editProfile.subtitle')}
                 logo={Profile_Page_Title_logo}
             />
 
@@ -220,7 +224,7 @@ export default function Edit_Profile() {
     <img
         className='profile-photo-image'
     src={profileImage || Profile_Page_Title_logo}
-        alt='Profile photo'
+        alt={t('editProfile.photoAlt')}
     />
 
     <input
@@ -233,38 +237,38 @@ export default function Edit_Profile() {
     />
 
     <label htmlFor='profile-photo' className='upload-photo-label'>
-        {uploading ? 'Processing...' : 'Upload'}
+        {uploading ? t('editProfile.processing') : t('editProfile.upload')}
     </label>
 </div>
 
                             <div className='profile-fields'>
 
                                 <div className='form-group'>
-                                    <label htmlFor='full-name'>Full Name</label>
+                                    <label htmlFor='full-name'>{t('auth.fullName')}</label>
                                     <input
                                         type='text'
                                         id='full-name'
                                         name='full-name'
-                                        placeholder='Enter your name'
+                                        placeholder={t('editProfile.namePlaceholder')}
                                         value={profile.name}
                                         onChange={(event) => setProfile((current) => ({ ...current, name: event.target.value }))}
                                     />
                                 </div>
 
                                 <div className='form-group'>
-                                    <label htmlFor='email'>Email</label>
+                                    <label htmlFor='email'>{t('editProfile.email')}</label>
                                     <input
                                         type='email'
                                         id='email'
                                         name='email'
-                                        placeholder='Enter your Email'
+                                        placeholder={t('editProfile.emailPlaceholder')}
                                         value={profile.email}
                                         onChange={(event) => setProfile((current) => ({ ...current, email: event.target.value }))}
                                     />
                                 </div>
 
                                 <div className='form-group'>
-                                    <label htmlFor='city'>City</label>
+                                    <label htmlFor='city'>{t('editProfile.city')}</label>
                                     <input
                                         type='text'
                                         id='city'
@@ -276,7 +280,7 @@ export default function Edit_Profile() {
                                 </div>
 
                                 <div className='form-group'>
-                                    <label htmlFor='country'>Country</label>
+                                    <label htmlFor='country'>{t('editProfile.country')}</label>
                                     <input
                                         type='text'
                                         id='country'
@@ -291,14 +295,14 @@ export default function Edit_Profile() {
 
                             <div className='profile-buttons'>
     <Button
-        buttonContent='Save'
+        buttonContent={t('common.save')}
         appearance='default'
         type='submit'
         disabled={submitting || uploading}
     />
 
     <Button
-        buttonContent='Cancel'
+        buttonContent={t('common.cancel')}
         appearance='cancel'
         type='button'
         actionOnClick={() => navigate('/profile')}
@@ -312,12 +316,12 @@ export default function Edit_Profile() {
 
 
                 {/* Personal Information */}
-                <Section title={'Personal Information'}>
+                <Section title={t('profile.personalInformation')}>
 
                     <div className='details-fields'>
 
                         <div className='form-group'>
-                            <label htmlFor='date-of-birth'>Date of birth</label>
+                            <label htmlFor='date-of-birth'>{t('profile.dateOfBirth')}</label>
 
                             <div className='input-with-icon'>
                                 <img src={Date_Icon} alt='' aria-hidden='true' className='field-icon' />
@@ -335,21 +339,21 @@ export default function Edit_Profile() {
 
 
                         <div className='form-group'>
-                            <label htmlFor='gender'>Gender</label>
+                            <label htmlFor='gender'>{t('profile.gender')}</label>
 
                             <div className='input-with-icon'>
                                 <img src={Gender_Icon} alt='' aria-hidden='true' className='field-icon' />
 
                                 <select id='gender' name='gender' value={profile.gender} onChange={(event) => setProfile((current) => ({ ...current, gender: event.target.value }))}>
-                                    <option value='Female'>Female</option>
-                                    <option value='Male'>Male</option>
+                                    <option value='Female'>{t('options.female')}</option>
+                                    <option value='Male'>{t('options.male')}</option>
                                 </select>
                             </div>
                         </div>
 
 
                         <div className='form-group'>
-                            <label htmlFor='height'>Height ({unitForSystem('height', units.unitSystem)})</label>
+                            <label htmlFor='height'>{t('editProfile.heightWithUnit', { unit: heightUnit })}</label>
 
                             <div className='input-with-icon'>
                                 <img src={Height_Icon} alt='' aria-hidden='true' className='field-icon' />
@@ -358,7 +362,9 @@ export default function Edit_Profile() {
                                     type='number'
                                     id='height'
                                     name='height'
-                                    placeholder={units.unitSystem === 'Imperial' ? '65 in' : '165 cm'}
+                                    placeholder={units.unitSystem === 'Imperial'
+                                        ? `65 ${t('unit.in')}`
+                                        : `165 ${t('unit.cm')}`}
                                     min={units.unitSystem === 'Imperial'
                                         ? convertMeasurement(MIN_HEIGHT_CM, 'height', 'cm', 'in')
                                         : MIN_HEIGHT_CM}
@@ -378,7 +384,7 @@ export default function Edit_Profile() {
 
 
                         <div className='form-group'>
-                            <label htmlFor='weight'>Weight ({unitForSystem('weight', units.unitSystem)})</label>
+                            <label htmlFor='weight'>{t('editProfile.weightWithUnit', { unit: weightUnit })}</label>
 
                             <div className='input-with-icon'>
                                 <img src={Weight_Icon} alt='' aria-hidden='true' className='field-icon' />
@@ -387,7 +393,9 @@ export default function Edit_Profile() {
                                     type='number'
                                     id='weight'
                                     name='weight'
-                                    placeholder={units.unitSystem === 'Imperial' ? '132 lbs' : '60 kg'}
+                                    placeholder={units.unitSystem === 'Imperial'
+                                        ? `132 ${t('unit.lbs')}`
+                                        : `60 ${t('unit.kg')}`}
                                     min={units.unitSystem === 'Imperial'
                                         ? convertMeasurement(MIN_WEIGHT_KG, 'weight', 'kg', 'lbs')
                                         : MIN_WEIGHT_KG}
@@ -411,65 +419,65 @@ export default function Edit_Profile() {
 
 
                 {/* Health & Lifestyle */}
-                <Section title={'Health & Lifestyle'}>
+                <Section title={t('profile.healthLifestyle')}>
 
                     <div className='details-fields'>
 
                         <div className='form-group'>
-                            <label htmlFor='activity-level'>Activity Level</label>
+                            <label htmlFor='activity-level'>{t('profile.activityLevel')}</label>
 
                             <div className='input-with-icon'>
                                 <img src={Activity_Icon} alt='' aria-hidden='true' className='field-icon' />
 
                                 <select id='activity-level' name='activity-level' value={profile.activityLevel} onChange={(event) => setProfile((current) => ({ ...current, activityLevel: event.target.value }))}>
-                                    <option value='Low'>Low</option>
-                                    <option value='Moderate'>Moderate</option>
-                                    <option value='High'>High</option>
+                                    <option value='Low'>{t('editProfile.activityLow')}</option>
+                                    <option value='Moderate'>{t('editProfile.activityModerate')}</option>
+                                    <option value='High'>{t('editProfile.activityHigh')}</option>
                                 </select>
                             </div>
                         </div>
 
 
                         <div className='form-group'>
-                            <label htmlFor='smoking'>Smoking</label>
+                            <label htmlFor='smoking'>{t('profile.smoking')}</label>
 
                             <div className='input-with-icon'>
                                 <img src={Smoking_Icon} alt='' aria-hidden='true' className='field-icon' />
 
                                 <select id='smoking' name='smoking' value={profile.smokingStatus} onChange={(event) => setProfile((current) => ({ ...current, smokingStatus: event.target.value }))}>
-                                    <option value='No'>No</option>
-                                    <option value='Yes'>Yes</option>
+                                    <option value='No'>{t('common.no')}</option>
+                                    <option value='Yes'>{t('common.yes')}</option>
                                 </select>
                             </div>
                         </div>
 
 
                         <div className='form-group'>
-                            <label htmlFor='alcohol'>Alcohol</label>
+                            <label htmlFor='alcohol'>{t('profile.alcohol')}</label>
 
                             <div className='input-with-icon'>
                                 <img src={Alcohol_Icon} alt='' aria-hidden='true' className='field-icon' />
 
                                 <select id='alcohol' name='alcohol' value={profile.alcoholStatus} onChange={(event) => setProfile((current) => ({ ...current, alcoholStatus: event.target.value }))}>
-                                    <option value='No'>No</option>
-                                    <option value='Yes'>Yes</option>
+                                    <option value='No'>{t('common.no')}</option>
+                                    <option value='Yes'>{t('common.yes')}</option>
                                 </select>
                             </div>
                         </div>
 
 
                         <div className='form-group'>
-                            <label htmlFor='medical-condition'>Medical Condition</label>
+                            <label htmlFor='medical-condition'>{t('editProfile.medicalCondition')}</label>
 
                             <div className='input-with-icon'>
                                 <img src={Medical_Condition_Icon} alt='' aria-hidden='true' className='field-icon' />
 
                                 <select id='medical-condition' name='medical-condition' value={profile.medicalCondition} onChange={(event) => setProfile((current) => ({ ...current, medicalCondition: event.target.value }))}>
-                                    <option value='None'>None</option>
-                                    <option value='Diabetes'>Diabetes</option>
-                                    <option value='Heart Disease'>Heart Disease</option>
-                                    <option value='Hypertension'>Hypertension</option>
-                                    <option value='Other'>Other</option>
+                                    <option value='None'>{t('common.none')}</option>
+                                    <option value='Diabetes'>{t('editProfile.conditionDiabetes')}</option>
+                                    <option value='Heart Disease'>{t('editProfile.conditionHeartDisease')}</option>
+                                    <option value='Hypertension'>{t('editProfile.conditionHypertension')}</option>
+                                    <option value='Other'>{t('editProfile.conditionOther')}</option>
                                 </select>
                             </div>
                         </div>

@@ -6,16 +6,17 @@ import Profile_Page_Title_logo from '../../assets/icons/Profile_Page_Title_logo.
 import Profile_Card from './sections/Profile_Card'
 import Personal_info from './sections/Personal_info'
 import HealthLifeStyle from './sections/HealthLifeStyle'
+import { useTranslation } from '../../i18n'
 
 export default function Profile() {
-    
+    const { t } = useTranslation()
 
     return (
         <div>
             <Head_Title 
-            title={'Profile'}
+            title={t('profile.title')}
             pageTitle={true}
-            subtitle={'Your personal information and health details.'}
+            subtitle={t('profile.subtitle')}
             logo={Profile_Page_Title_logo}
             />
             <div className="profile-grid">

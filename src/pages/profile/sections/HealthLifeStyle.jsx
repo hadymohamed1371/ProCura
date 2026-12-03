@@ -7,8 +7,11 @@ import Profile_Smoking_Health from "../../../assets/icons/Profile_Smoking_Health
 import Profile_Alcohol_Health from "../../../assets/icons/Profile_Alcohol_Health.svg";
 import Profile_Medical_Health from "../../../assets/icons/Profile_Medical_Health.svg"
 import { apiRequest } from '../../../lib/api'
+import { useTranslation } from '../../../i18n'
+import { enumLabel } from '../../../i18n/enums'
 
 export default function HealthLifeStyle() {
+    const { t } = useTranslation()
     const [profile, setProfile] = useState({
         activityLevel: "Moderate",
         smokingStatus: "No",
@@ -33,37 +36,37 @@ useEffect(() => {
 }, []);
     return (
          <div className='health-section'>
-            <Section title="Health & LifeSyle">
+            <Section title={t('profile.healthLifestyle')}>
                 <div className='health-info-container'>
                     <div className="info-item">
-                        <span>Activity Level</span>
+                        <span>{t('profile.activityLevel')}</span>
                         <div className="info-value">
-                                <img src={Profile_ActivityLevel} alt="ActivityLevel" className='info-icon' />
-                                <p>{profile.activityLevel}</p>
+                                <img src={Profile_ActivityLevel} alt={t('profile.activityLevel')} className='info-icon' />
+                                <p>{enumLabel('activityLevel', profile.activityLevel, t)}</p>
                             </div>
                         </div>
                 
                         <div className="info-item">
-                        <span>Smoking</span>
+                        <span>{t('profile.smoking')}</span>
                             <div className="info-value">
-                                <img src={Profile_Smoking_Health} alt="Smoking" className='info-icon' />
-                                <p>{profile.smokingStatus}</p>
+                                <img src={Profile_Smoking_Health} alt={t('profile.smoking')} className='info-icon' />
+                                <p>{enumLabel('yesNo', profile.smokingStatus, t)}</p>
                             </div>
                         </div>
                 
                         <div className="info-item">
-                        <span>Alcohol</span>
+                        <span>{t('profile.alcohol')}</span>
                             <div className="info-value">
-                                <img src={Profile_Alcohol_Health} alt="Alcohol" className='info-icon' />
-                                <p>{profile.alcoholStatus}</p>
+                                <img src={Profile_Alcohol_Health} alt={t('profile.alcohol')} className='info-icon' />
+                                <p>{enumLabel('yesNo', profile.alcoholStatus, t)}</p>
                             </div>
                         </div>
                 
                         <div className="info-item">
-                        <span>Medical Conditions </span>
+                        <span>{t('profile.medicalConditions')}</span>
                             <div className="info-value">
-                                <img src={Profile_Medical_Health} alt="Medical Conditions" className='info-icon' />
-                                <p>{profile.medicalCondition}</p>
+                                <img src={Profile_Medical_Health} alt={t('profile.medicalConditions')} className='info-icon' />
+                                <p>{enumLabel('medicalCondition', profile.medicalCondition, t)}</p>
                             </div>
                         </div>
                 </div>

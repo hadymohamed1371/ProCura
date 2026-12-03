@@ -7,14 +7,16 @@ import Vital from '../../../../../../components/vital/components/Vital'
 import Heart_Rate_icon from '../../../../../../assets/icons/Heart_Rate_icon.svg'
 import Heart_Rate_Card_Curve from '../../../../../../assets/images/Heart_Rate_Card_Curve.svg'
 import { useSettings } from '../../../../../../context/SettingsContext'
+import { useTranslation } from '../../../../../../i18n'
 
 export default function Heart_Rate() {
     const { units } = useSettings()
+    const { t } = useTranslation()
     return (
         <Section
-        title="Heart Rate"
+        title={t('dashboard.heartRate')}
         logo={Heart_Rate_icon}
-        negativeBadgeContent="Abnormal"
+        negativeBadgeContent={t('dashboard.abnormal')}
         curve={Heart_Rate_Card_Curve}
         >
             <Vital 

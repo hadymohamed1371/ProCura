@@ -2,12 +2,15 @@ import Section from "../../../../components/section/components/Section";
 import Language_icon from "../../../../assets/icons/Language_icon.svg";
 import Icon_sun from "../../../../assets/icons/Icon_sun.svg";
 import { useSettings } from "../../../../context/SettingsContext";
+import { useTranslation } from "../../../../i18n";
 import "../stylesheets/Preferences.css";
+
 function Preferences() {
   const { language, setLanguage, theme, setTheme } = useSettings();
+  const { t } = useTranslation();
 
   return (
-    <Section title="Preferences">
+    <Section title={t('settings.preferences')}>
       <div className="preferences-list">
         {/* Language Row */}
         <div className="preferences-row">
@@ -22,7 +25,7 @@ function Preferences() {
               htmlFor="preferences-language-select"
               className="preferences-label"
             >
-              Language
+              {t('settings.language')}
             </label>
           </div>
 
@@ -33,8 +36,8 @@ function Preferences() {
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
             >
-              <option value="English">English</option>
-              <option value="Arabic">العربية</option>
+              <option value="English">{t('settings.languageEnglish')}</option>
+              <option value="Arabic">{t('settings.languageArabic')}</option>
             </select>
           </div>
         </div>
@@ -52,7 +55,7 @@ function Preferences() {
               htmlFor="preferences-theme-select"
               className="preferences-label"
             >
-              Theme
+              {t('settings.theme')}
             </label>
           </div>
 
@@ -63,8 +66,8 @@ function Preferences() {
               value={theme}
               onChange={(e) => setTheme(e.target.value)}
             >
-              <option value="Light">Light</option>
-              <option value="Dark">Dark</option>
+              <option value="Light">{t('settings.themeLight')}</option>
+              <option value="Dark">{t('settings.themeDark')}</option>
             </select>
           </div>
         </div>

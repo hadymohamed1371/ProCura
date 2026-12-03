@@ -4,6 +4,7 @@ import Section from '../../../components/section/components/Section'
 import Graph from '../../../components/graph/components/Graph'
 import Vital from '../../../components/vital/components/Vital'
 import { apiRequest } from '../../../lib/api'
+import { useTranslation } from '../../../i18n'
 
 const riskWarnings = {
     low: 'safe',
@@ -11,15 +12,26 @@ const riskWarnings = {
     high: 'danger',
 }
 
+const riskLabelKeys = {
+    low: 'dashboard.riskLow',
+    moderate: 'dashboard.riskModerate',
+    high: 'dashboard.riskHigh',
+}
+
 export default function Disease_Prediction_Dashboard({
     diseaseType,
     title,
-    trendTitle = `${title} Risk Trend`,
-    predictionTitle = `${title} Prediction Score`,
+    trendTitle,
+    predictionTitle,
 }) {
+    const { t, isRtl } = useTranslation()
     const [history, setHistory] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState('')
+
+    const dateLocale = isRtl ? 'ar-EG-u-nu-latn' : undefined
+    const resolvedTrendTitle = trendTitle ?? t('dashboard.riskTrend', { title })
+    const resolvedPredictionTitle = predictionTitle ?? t('dashboard.predictionScore', { title })
 
     useEffect(() => {
         let isMounted = true
@@ -30,7 +42,7 @@ export default function Disease_Prediction_Dashboard({
             const token = localStorage.getItem('authToken') ?? sessionStorage.getItem('authToken')
             if (!token) {
                 if (isMounted) {
-                    setError('Sign in to view prediction history.')
+                    setError(t('dashboard.signInRequired'))
                     setLoading(false)
                 }
                 return
@@ -39,7 +51,7 @@ export default function Disease_Prediction_Dashboard({
             try {
                 const { patients } = await apiRequest('/patients', { token })
                 if (!Array.isArray(patients)) {
-                    throw new Error('The API response did not include patient records.')
+                    throw new Error(t('dashboard.noPatientRecords'))
                 }
 
                 const savedPatientId = localStorage.getItem('procuraPatientId')
@@ -62,7 +74,7 @@ export default function Disease_Prediction_Dashboard({
                         }
 
                         return {
-                            date: evaluatedAt.toLocaleString(undefined, {
+                            date: evaluatedAt.toLocaleString(dateLocale, {
                                 month: 'short',
                                 day: 'numeric',
                                 hour: 'numeric',
@@ -89,17 +101,24 @@ export default function Disease_Prediction_Dashboard({
         return () => {
             isMounted = false
         }
-    }, [diseaseType])
+    }, [diseaseType, dateLocale, t])
 
     const latestPrediction = history.at(-1)
     const valueFormatter = (value) => `${Number(value).toFixed(1)}%`
     const emptyMessage = loading
-        ? 'Loading prediction history...'
-        : error || 'No prediction yet. Save patient data to generate a score.'
+        ? t('dashboard.loadingHistory')
+        : error || t('dashboard.noPrediction')
+
+    const categoryKey = latestPrediction
+        ? riskLabelKeys[String(latestPrediction.category).toLowerCase()]
+        : undefined
+    const categoryLabel = latestPrediction
+        ? (categoryKey ? t(categoryKey) : latestPrediction.category)
+        : ''
 
     return (
         <>
-            <Section title={trendTitle}>
+            <Section title={resolvedTrendTitle}>
                 {history.length > 0 ? (
                     <Graph
                         data={history}
@@ -116,15 +135,15 @@ export default function Disease_Prediction_Dashboard({
                     </p>
                 )}
             </Section>
-            <Section title={predictionTitle}>
+            <Section title={resolvedPredictionTitle}>
                 {latestPrediction ? (
                     <div className="disease-prediction-score">
                         <Vital
                             value={valueFormatter(latestPrediction.score)}
-                            warning={riskWarnings[latestPrediction.category]}
+                            warning={riskWarnings[String(latestPrediction.category).toLowerCase()]}
                         />
                         <p className="disease-prediction-category">
-                            {latestPrediction.category} risk
+                            {t('dashboard.categoryRisk', { category: categoryLabel })}
                         </p>
                     </div>
                 ) : (

@@ -8,9 +8,12 @@ import Profile_Height from "../../../assets/icons/Profile_Height.svg"
 import Profile_Weight from "../../../assets/icons/Profile_Weight.svg"
 import { apiRequest } from '../../../lib/api'
 import { useSettings } from '../../../context/SettingsContext'
-import { formatHeight, formatWeight } from '../../../utils/measurements'
+import { useTranslation } from '../../../i18n'
+import { enumLabel } from '../../../i18n/enums'
+
 export default function Personal_info() {
   const { units } = useSettings()
+  const { t, isRtl, formatHeight, formatWeight } = useTranslation()
   const [profile, setProfile] = useState({
   dateOfBirth: " ",
   gender: " ",
@@ -25,7 +28,7 @@ useEffect(() => {
     .then(({ user }) => {
       const p = user.profile ?? {}
       const dob = p.dateOfBirth
-        ? new Date(p.dateOfBirth).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })
+        ? new Date(p.dateOfBirth).toLocaleDateString(isRtl ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'long', year: 'numeric' })
         : '12 March, 2002'
       setProfile({
         dateOfBirth: dob,
@@ -35,39 +38,39 @@ useEffect(() => {
       })
     })
     .catch(() => {})
-}, []);
+}, [isRtl]);
   return (
    <div className='personal-section'>
-<Section title="Personal Information">
+<Section title={t('profile.personalInformation')}>
  <div className='personal-info-container'>
     <div className="info-item">
-        <span>Date of Birth</span>
+        <span>{t('profile.dateOfBirth')}</span>
         <div className="info-value">
-            <img src={Profile_Date} alt="Date" className='info-icon' />
+            <img src={Profile_Date} alt={t('profile.dateOfBirth')} className='info-icon' />
             <p>{profile.dateOfBirth}</p>
         </div>
         </div>
 
         <div className="info-item">
-        <span>Gender</span>
+        <span>{t('profile.gender')}</span>
          <div className="info-value">
-            <img src={Profile_Gender} alt="Gender" className='info-icon' />
-            <p>{profile.gender}</p>
+            <img src={Profile_Gender} alt={t('profile.gender')} className='info-icon' />
+            <p>{enumLabel('gender', profile.gender, t)}</p>
         </div>
         </div>
 
         <div className="info-item">
-        <span>Height</span>
+        <span>{t('profile.height')}</span>
          <div className="info-value">
-            <img src={Profile_Height} alt="Height" className='info-icon' />
+            <img src={Profile_Height} alt={t('profile.height')} className='info-icon' />
             <p>{formatHeight(profile.height, units.unitSystem)}</p>
         </div>
         </div>
 
         <div className="info-item">
-        <span>Weight</span>
+        <span>{t('profile.weight')}</span>
          <div className="info-value">
-            <img src={Profile_Weight} alt="Weight" className='info-icon' />
+            <img src={Profile_Weight} alt={t('profile.weight')} className='info-icon' />
             <p>{formatWeight(profile.weight, units.unitSystem)}</p>
         </div>
         </div>

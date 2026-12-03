@@ -1,8 +1,11 @@
 import React from 'react'
 
 import '../stylesheets/Vital.css'
+import { useTranslation } from '../../../i18n'
 
 export default function Vital({value, unit, normalMin, normalMax, warning}) {
+  const { t } = useTranslation()
+
   return (
     <div className='vital-content'>
 
@@ -18,7 +21,7 @@ export default function Vital({value, unit, normalMin, normalMax, warning}) {
         {normalMin && normalMax &&
             <div className="normal-range">
             <p className="">
-                Normal range:
+                {t('vital.normalRange')}
             </p>
             <p className="">
                 {normalMin} - {normalMax} {unit}
@@ -28,7 +31,7 @@ export default function Vital({value, unit, normalMin, normalMax, warning}) {
         {normalMin && !normalMax &&
             <div className="normal-range">
             <p className="">
-                Normal minimum:
+                {t('vital.normalMinimum')}
             </p>
             <p className="">
                 {normalMin} {unit}
@@ -38,7 +41,7 @@ export default function Vital({value, unit, normalMin, normalMax, warning}) {
         {!normalMin && normalMax &&
             <div className="normal-range">
             <p className="">
-                Normal maximum:
+                {t('vital.normalMaximum')}
             </p>
             <p className="">
                 {normalMax} {unit}

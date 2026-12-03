@@ -1,22 +1,24 @@
 import Section from "../../../../components/section/components/Section";
 import { useSettings } from "../../../../context/SettingsContext";
+import { useTranslation } from "../../../../i18n";
 import "../stylesheets/Units.css";
 
 function Units() {
   const { units, updateUnit } = useSettings();
+  const { t, unitLabel } = useTranslation();
   const { unitSystem, heartRateUnit, bloodPressureUnit, bloodGlucoseUnit } = units;
 
   const isMetric = unitSystem === "Metric";
-  const heightUnit = isMetric ? "cm" : "ft / in";
-  const weightUnit = isMetric ? "kg" : "lbs";
+  const heightUnit = isMetric ? t('unit.cm') : t('unit.ftIn');
+  const weightUnit = isMetric ? t('unit.kg') : t('unit.lbs');
 
   return (
-    <Section title="Units">
+    <Section title={t('settings.units')}>
       <div className="units-body">
         {/* Unit System Row */}
         <div className="units-system-header">
           <label htmlFor="units-system-select" className="units-label">
-            Unit System:
+            {t('settings.unitSystem')}
           </label>
 
           <div className="units-system-control">
@@ -26,30 +28,30 @@ function Units() {
               value={unitSystem}
               onChange={(e) => updateUnit("unitSystem", e.target.value)}
             >
-              <option value="Metric">Metric</option>
-              <option value="Imperial">Imperial</option>
+              <option value="Metric">{t('common.metric')}</option>
+              <option value="Imperial">{t('common.imperial')}</option>
             </select>
           </div>
         </div>
 
         {/* Helper Description */}
         <p className="units-description">
-          The metric system uses centimeters for height and kilograms for weight.
+          {t('settings.unitsDescription1')}
           <br />
-          The imperial system displays height in feet and inches and weight in pounds.
-          Blood pressure and glucose values convert automatically when their units change.
+          {t('settings.unitsDescription2')}{' '}
+          {t('settings.unitsDescription3')}
         </p>
 
         {/* Current System Units Summary */}
         <div className="units-current-summary">
-          <span className="units-current-heading">Current system units:</span>
+          <span className="units-current-heading">{t('settings.currentUnits')}</span>
           <div className="units-current-values">
             <div className="units-current-item">
-              <span className="units-current-key">Height unit:</span>{" "}
+              <span className="units-current-key">{t('settings.heightUnit')}</span>{" "}
               <span className="units-current-val">{heightUnit}</span>
             </div>
             <div className="units-current-item">
-              <span className="units-current-key">Weight unit:</span>{" "}
+              <span className="units-current-key">{t('settings.weightUnit')}</span>{" "}
               <span className="units-current-val">{weightUnit}</span>
             </div>
           </div>
@@ -59,7 +61,7 @@ function Units() {
         <div className="units-vitals-list">
           <div className="units-vital-row">
             <label htmlFor="units-heart-rate-select" className="units-label">
-              Heart rate unit:
+              {t('settings.heartRateUnit')}
             </label>
             <select
               id="units-heart-rate-select"
@@ -67,14 +69,14 @@ function Units() {
               value={heartRateUnit}
               onChange={(e) => updateUnit("heartRateUnit", e.target.value)}
             >
-              <option value="bpm">bpm</option>
+              <option value="bpm">{unitLabel('bpm')}</option>
               <option value="npm">npm</option>
             </select>
           </div>
 
           <div className="units-vital-row">
             <label htmlFor="units-blood-pressure-select" className="units-label">
-              Blood pressure unit:
+              {t('settings.bloodPressureUnit')}
             </label>
             <select
               id="units-blood-pressure-select"
@@ -82,14 +84,14 @@ function Units() {
               value={bloodPressureUnit}
               onChange={(e) => updateUnit("bloodPressureUnit", e.target.value)}
             >
-              <option value="mmHg">mmHg</option>
-              <option value="kPa">kPa</option>
+              <option value="mmHg">{unitLabel('mmHg')}</option>
+              <option value="kPa">{unitLabel('kPa')}</option>
             </select>
           </div>
 
           <div className="units-vital-row">
             <label htmlFor="units-blood-glucose-select" className="units-label">
-              Blood glucose unit:
+              {t('settings.bloodGlucoseUnit')}
             </label>
             <select
               id="units-blood-glucose-select"
@@ -97,8 +99,8 @@ function Units() {
               value={bloodGlucoseUnit}
               onChange={(e) => updateUnit("bloodGlucoseUnit", e.target.value)}
             >
-              <option value="mg/dL">mg/dL</option>
-              <option value="mmol/L">mmol/L</option>
+              <option value="mg/dL">{unitLabel('mg/dL')}</option>
+              <option value="mmol/L">{unitLabel('mmol/L')}</option>
             </select>
           </div>
         </div>

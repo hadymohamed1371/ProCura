@@ -9,9 +9,11 @@ import Patient_Info_Nav_logo from '../../../assets/icons/Patient_Info_Nav_logo.s
 import Settings_Nav_logo from '../../../assets/icons/Settings_Nav_logo.svg'
 import Profile_Nav_logo from '../../../assets/icons/Profile_Nav_logo.svg'
 import ProCura_logo from '../../../assets/logos/ProCura_logo.svg'
+import { useTranslation } from '../../../i18n'
 
 export default function Navbar() {
     const { pathname } = useLocation()
+    const { t } = useTranslation()
 
     const navLinkClass = ({ isActive }) => `nav-item ${isActive ? 'nav-item-active' : ''}`;
     const dashboardNavLinkClass = ({ isActive }) =>
@@ -21,42 +23,42 @@ export default function Navbar() {
         <nav className='navbar-container'>
 
             <Link to='/'>
-                <img src={ProCura_logo_name} alt="ProCura" className='logo' />
+                <img src={ProCura_logo_name} alt={t('app.name')} className='logo' />
             </Link>
 
             <NavLink
             to='/dashboard'
             className={dashboardNavLinkClass}
             >
-                <img src={Dashboard_Nav_logo} className="nav-icon" />
+                <img src={Dashboard_Nav_logo} className="nav-icon" alt="" />
                 <p className="nav-link">
-                    Dashboard
+                    {t('nav.dashboard')}
                 </p>
             </NavLink>
             <NavLink to='/patient-info' className={navLinkClass}>
-                <img src={Patient_Info_Nav_logo} className="nav-icon" />
+                <img src={Patient_Info_Nav_logo} className="nav-icon" alt="" />
                 <p className="nav-link">
-                    Patient Info
+                    {t('nav.patientInfo')}
                 </p>
             </NavLink>
             <NavLink to='/settings' className={navLinkClass}>
-                <img src={Settings_Nav_logo} className="nav-icon" />
+                <img src={Settings_Nav_logo} className="nav-icon" alt="" />
                 <p className="nav-link">
-                    Settings
+                    {t('nav.settings')}
                 </p>
             </NavLink>
             <NavLink to='/profile' className={navLinkClass}>
-                <img src={Profile_Nav_logo} className="nav-icon" />
+                <img src={Profile_Nav_logo} className="nav-icon" alt="" />
                 <p className="nav-link">
-                    Profile
+                    {t('nav.profile')}
                 </p>
             </NavLink>
 
             <div className="slogan-container">
-                <img src={ProCura_logo} className="slogan-logo" />
+                <img src={ProCura_logo} className="slogan-logo" alt="" />
                 <div className="slogan-text">
-                    <p className="">Better Health.</p>
-                    <p className="">Brighter Tomorrow.</p>
+                    <p className="">{t('nav.slogan1')}</p>
+                    <p className="">{t('nav.slogan2')}</p>
                 </div>
             </div>
         </nav>

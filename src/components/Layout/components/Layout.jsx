@@ -6,9 +6,10 @@ import { Outlet, useNavigate } from 'react-router-dom'
 
 import Navbar from '../../navbar/components/Navbar'
 import Button from '../../button/components/Button'
-
+import { useTranslation } from '../../../i18n'
 export default function Layout() {
     const navigate = useNavigate()
+    const { t } = useTranslation()
     return (
         <div className='layout-container'>
             
@@ -22,7 +23,7 @@ export default function Layout() {
             
             <div className='signout'>
                 <Button 
-                buttonContent={"Sign Out"}
+                buttonContent={t('common.signOut')}
                 actionOnClick={()=>navigate("/get-started")}
                 />
              </div>

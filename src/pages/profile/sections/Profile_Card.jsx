@@ -7,10 +7,12 @@ import { useNavigate } from 'react-router-dom';
 import Pen from '../../../assets/icons/Pen.svg'
 import { apiRequest } from '../../../lib/api'
 import Profile_Page_Title_logo from '../../../assets/icons/Profile_Page_Title_logo.svg'
+import { useTranslation } from '../../../i18n'
 
 export default function Profile_Card() {
 
     const navigate = useNavigate()
+    const { t } = useTranslation()
 
     const [profile, setProfile] = useState({
         name: "",
@@ -36,8 +38,8 @@ export default function Profile_Card() {
     <div className="profile-card-container">
         <div className="photo-details-container">
             <div className="photo-container">
-                <img src={profile.image} alt={profile.name} />
-            </div>
+
+<img src={profile.image || Profile_Page_Title_logo} alt={profile.name} />            </div>
 
             <div className="patient-details-container">
                 <p className="patient-name">{profile.name}</p>
@@ -54,12 +56,11 @@ export default function Profile_Card() {
 
         <div className="profile-button">
             <Button 
-            buttonContent={"Edit Profile"}
-            logo={Pen}
+            buttonContent={t('profile.editProfile')}
+            logoLeft={Pen}
             actionOnClick={() => navigate('/profile/edit')}
             />
         </div>
     </div>
   );
 }
-

@@ -1,6 +1,7 @@
 import React from 'react'
 
 import '../stylesheets/Graph.css'
+import { useTranslation } from '../../../i18n'
 
 import {
   LineChart,
@@ -26,6 +27,8 @@ export default function Graph({
   valueFormatter,
   showLegend = true,
 }) {
+    const { t } = useTranslation()
+
     return (
         <div className='graph-container'>
             <ResponsiveContainer width="100%" height="100%">
@@ -38,7 +41,7 @@ export default function Graph({
                     />
                     <Tooltip
                         formatter={valueFormatter
-                            ? (value) => [valueFormatter(value), 'Prediction score']
+                            ? (value) => [valueFormatter(value), t('graph.predictionScore')]
                             : undefined}
                     />
                     {showLegend && <Legend />}
