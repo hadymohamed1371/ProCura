@@ -27,23 +27,23 @@ import Liver_Input from './pages/patient_info/subpages/Liver_Input'
 import Settings from './pages/settings/Settings'
 import Profile from './pages/profile/Profile'
 import Edit_Profile from './pages/edit_profile/Edit_Profile'
+import ProtectedRoute from './components/ProtectedRoute'
 
 function App() {
-
-
     return (
         <div className="">
             <Routes>
                 <Route element={<Auth_Layout />}>
-                    <Route path="/get-started" element={<Landing_Page />} />
+                    <Route path="/" element={<Landing_Page />} />
+                    <Route path="/get-started" element={<Navigate to="/" replace />} />
                     <Route path="/sign-in" element={<Sign_In />} />
                     <Route path="/sign-up" element={<Sign_Up />} />
                     <Route path="/forgot-password" element={<Forgot_Password />} />
                     <Route path="/reset-password" element={<Reset_Password />} />
                 </Route>
 
-                <Route element={<Layout />}>
-                    <Route path='/' element={<Dashboard />} />
+                <Route element={<ProtectedRoute />}>
+                    <Route element={<Layout />}>
                     <Route path='/dashboard' element={<Dashboard />}>
                         <Route path='cardiovascular' element={<Cardiovascular />} />
                         <Route path='chronic-obstructive-pulmonary' element={<Chronic_Obstructive_Pulmonary />} />
@@ -65,7 +65,10 @@ function App() {
                     
                     <Route path='/profile' element={<Profile />} />
                     <Route path='/profile/edit' element={<Edit_Profile />} />
+                    </Route>
                 </Route>
+
+                <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
         </div>
     )

@@ -6,7 +6,7 @@ import '../stylesheets/Sign_Up.css'
 import ProCura_logo from '../../../assets/logos/Procura_Logo.svg'
 import ProCura_banner from "../../../assets/logos/ProCura_banner.svg"
 
-import { apiRequest } from '../../../lib/api'
+import { apiRequest, clearAuth } from '../../../lib/api'
 import Eye_Closed from "../../../assets/icons/eye-slash.svg"
 import Eye_Open from "../../../assets/icons/eye.svg"
 export default function Sign_Up() {
@@ -49,6 +49,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
                     },
                 }),
             })
+            clearAuth()
             localStorage.setItem('authToken', result.token)
             localStorage.setItem('authUser', JSON.stringify(result.user))
             navigate('/dashboard')

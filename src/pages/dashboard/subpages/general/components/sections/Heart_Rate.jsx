@@ -9,18 +9,23 @@ import Heart_Rate_Card_Curve from '../../../../../../assets/images/Heart_Rate_Ca
 import { useSettings } from '../../../../../../context/SettingsContext'
 import { useTranslation } from '../../../../../../i18n'
 
-export default function Heart_Rate() {
+export default function Heart_Rate({ vitals }) {
     const { units } = useSettings()
     const { t } = useTranslation()
+    const heartRate = vitals?.heartRate
+    const hasReading = Number.isFinite(heartRate)
+    const isNormal = hasReading && heartRate >= 60 && heartRate <= 100
+
     return (
         <Section
         title={t('dashboard.heartRate')}
         logo={Heart_Rate_icon}
-        negativeBadgeContent={t('dashboard.abnormal')}
+        positiveBadgeContent={hasReading && isNormal ? t('dashboard.normal') : undefined}
+        negativeBadgeContent={hasReading && !isNormal ? t('dashboard.abnormal') : undefined}
         curve={Heart_Rate_Card_Curve}
         >
             <Vital 
-            value={"50"}
+            value={hasReading ? heartRate : '—'}
             unit={units.heartRateUnit}
             normalMin={"60"}
             normalMax={"100"}

@@ -1,5 +1,16 @@
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '/api').replace(/\/$/, '')
 
+export function getAuthToken() {
+    return localStorage.getItem('authToken') ?? sessionStorage.getItem('authToken')
+}
+
+export function clearAuth() {
+    localStorage.removeItem('authToken')
+    localStorage.removeItem('authUser')
+    sessionStorage.removeItem('authToken')
+    sessionStorage.removeItem('authUser')
+}
+
 export async function apiRequest(path, {token, ...options} = {}) {
     const headers = new Headers(options.headers)
     if (options.body && !(options.body instanceof FormData)) {

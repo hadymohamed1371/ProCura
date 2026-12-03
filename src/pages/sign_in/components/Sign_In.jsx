@@ -9,7 +9,7 @@ import About from '../../landing/sections/components/About'
 import Features from '../../landing/sections/components/Features'
 import Footer from '../../../components/footer/components/Footer'
 import ProCura_banner from "../../../assets/logos/ProCura_banner.svg"
-import { apiRequest } from '../../../lib/api'
+import { apiRequest, clearAuth } from '../../../lib/api'
 import Eye_Closed from "../../../assets/icons/eye-slash.svg"
 import Eye_Open from "../../../assets/icons/eye.svg"
 export default function Sign_In() {
@@ -37,9 +37,14 @@ export default function Sign_In() {
                 method: 'POST',
                 body: JSON.stringify({ email, password }),
             })
-            localStorage.setItem('authToken', result.token)
-            localStorage.setItem('authUser', JSON.stringify(result.user))
-            if (!rememberMe) sessionStorage.setItem('authToken', result.token)
+            clearAuth()
+            if (rememberMe) {
+                localStorage.setItem('authToken', result.token)
+                localStorage.setItem('authUser', JSON.stringify(result.user))
+            } else {
+                sessionStorage.setItem('authToken', result.token)
+                sessionStorage.setItem('authUser', JSON.stringify(result.user))
+            }
             navigate('/dashboard')
         } catch (requestError) {
             setError(requestError.message)

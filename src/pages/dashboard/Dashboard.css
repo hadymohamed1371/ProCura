@@ -38,6 +38,11 @@
     padding: 12px 0;
 }
 
+.dashboard-vitals-error {
+    color: #b91c1c;
+    margin: 12px 0 0;
+}
+
 .disease-prediction-score {
     display: flex;
     flex-direction: column;
