@@ -21,6 +21,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="0.05"
+                                max="100"
+                                step="0.01"
                                 id="liver-total-bilirubin"
                                 name="liver:total_bilirubin"
                                 placeholder="Enter Total Bilirubin"
@@ -42,6 +45,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="0"
+                                max="50"
+                                step="0.01"
                                 id="liver-direct-bilirubin"
                                 name="liver:direct_bilirubin"
                                 placeholder="Enter Direct Bilirubin"
@@ -63,6 +69,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="10"
+                                max="5000"
+                                step="1"
                                 id="liver-alkaline-phosphotase"
                                 name="liver:alkaline_phosphotase"
                                 placeholder="Enter Alkaline Phosphotase"
@@ -84,6 +93,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="1"
+                                max="5000"
+                                step="1"
                                 id="liver-alamine-aminotransferase"
                                 name="liver:alamine_aminotransferase"
                                 placeholder="Enter ALT Level"
@@ -105,6 +117,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="1"
+                                max="10000"
+                                step="1"
                                 id="liver-aspartate-aminotransferase"
                                 name="liver:aspartate_aminotransferase"
                                 placeholder="Enter AST Level"
@@ -126,6 +141,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="1"
+                                max="20"
+                                step="0.1"
                                 id="liver-total-proteins"
                                 name="liver:total_proteins"
                                 placeholder="Enter Total Proteins"
@@ -147,6 +165,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="0.5"
+                                max="12"
+                                step="0.1"
                                 id="liver-albumin"
                                 name="liver:albumin"
                                 placeholder="Enter Albumin Level"
@@ -168,6 +189,9 @@ export default function Liver_Input() {
                             </label>
                             <input
                                 type="number"
+                                min="0.1"
+                                max="10"
+                                step="0.01"
                                 id="liver-albumin-and-globulin-ratio"
                                 name="liver:albumin_and_globulin_ratio"
                                 placeholder="Enter Albumin and Globulin Ratio"

@@ -210,7 +210,7 @@ export default function Diabetes_Input() {
                         <div className="input-container">
                             <div className="label-input">
                                 <label htmlFor="diabetes-bmi" className="input-label">BMI:</label>
-                                <input type="number" id="diabetes-bmi" name="diabetes:BMI" placeholder="Enter BMI" className="input-field" value={formValues['diabetes:BMI'] ?? ''} onChange={handleInputChange} />
+                                <input type="number" min="12" max="98" step="0.1" id="diabetes-bmi" name="diabetes:BMI" placeholder="Enter BMI" className="input-field" value={formValues['diabetes:BMI'] ?? ''} onChange={handleInputChange} />
                             </div>
                             <p className="description">
     Measures body fat based on height and weight.
@@ -228,7 +228,7 @@ export default function Diabetes_Input() {
                         <div className="input-container">
                             <div className="label-input">
                                 <label htmlFor="diabetes-menthlth" className="input-label">Poor Mental Health Days:</label>
-                                <input type="number" min="0" max="30" id="diabetes-menthlth" name="diabetes:MentHlth" placeholder="Enter Number of Days (0-30)" className="input-field" value={formValues['diabetes:MentHlth'] ?? ''} onChange={handleInputChange} />
+                                <input type="number" min="0" max="30" step="1" id="diabetes-menthlth" name="diabetes:MentHlth" placeholder="Enter Number of Days (0-30)" className="input-field" value={formValues['diabetes:MentHlth'] ?? ''} onChange={handleInputChange} />
                             </div>
 <p className="description">
     Tracks days of poor mental health, including stress and emotional difficulties, over the past 30 days.
@@ -238,7 +238,7 @@ export default function Diabetes_Input() {
                         <div className="input-container">
                             <div className="label-input">
                                 <label htmlFor="diabetes-physhlth" className="input-label">Poor Physical Health Days:</label>
-                                <input type="number" min="0" max="30" id="diabetes-physhlth" name="diabetes:PhysHlth" placeholder="Enter Number of Days (0-30)" className="input-field" value={formValues['diabetes:PhysHlth'] ?? ''} onChange={handleInputChange} />
+                                <input type="number" min="0" max="30" step="1" id="diabetes-physhlth" name="diabetes:PhysHlth" placeholder="Enter Number of Days (0-30)" className="input-field" value={formValues['diabetes:PhysHlth'] ?? ''} onChange={handleInputChange} />
                             </div>
                            <p className="description">
     Tracks days of poor mental health, including stress and emotional difficulties, over the past 30 days.

@@ -166,7 +166,9 @@ export default function Chronic_Obstructive_Pulmonary_Input() {
                             <label htmlFor="copd-bmi" className="input-label">BMI:</label>
                             <input
                                 type="number"
-                                step="any"
+                                min="10"
+                                max="80"
+                                step="0.1"
                                 id="copd-bmi"
                                 name="copd:BMI"
                                 placeholder="Enter Your BMI"
