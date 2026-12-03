@@ -207,3 +207,98 @@
 .input-with-icon select:focus {
     border-color: var(--color-blue);
 }
+/* ===== Responsive ===== */
+
+/* Tablet / small laptop: photo + fields on the first row, buttons below */
+@media (max-width: 1100px) {
+    .profile-info-layout {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .profile-photo {
+        margin-left: 0;
+    }
+
+    .profile-buttons {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-right: 0;
+    }
+}
+
+/* Tablet: Personal Information and Health & Lifestyle stack */
+@media (max-width: 900px) {
+    .edit-profile-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .edit-profile-page .section-content {
+        padding: 16px;
+    }
+
+    .edit-profile-page .subtitle-content {
+        font-size: 15px;
+    }
+
+    .profile-info-layout {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: stretch;
+    }
+
+    .profile-photo {
+        justify-self: center;
+    }
+
+    .profile-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .profile-fields .form-group label {
+        font-size: 16px;
+    }
+
+    .profile-fields .form-group input {
+        height: 46px;
+        font-size: 16px; /* prevents iOS zoom on focus */
+    }
+
+    .profile-buttons .button {
+        font-size: 16px;
+    }
+
+    .details-fields .form-group label {
+        font-size: 15px;
+    }
+
+    .input-with-icon {
+        gap: 8px;
+    }
+
+    .input-with-icon .field-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .input-with-icon input,
+    .input-with-icon select {
+        height: 46px;
+        padding: 0 12px;
+        font-size: 16px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+    .profile-buttons {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .profile-photo-image {
+        width: 68px;
+        height: 68px;
+    }
+}

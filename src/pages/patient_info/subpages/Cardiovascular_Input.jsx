@@ -16,7 +16,6 @@ export default function Cardiovascular_Input() {
 
                 <div className="cardiovascular-section-grid">
 
-                    {/* Column 1: Cholesterol */}
                     <div className="cardiovascular-cholesterol-column">
 
                         <div className="input-fields-container">
