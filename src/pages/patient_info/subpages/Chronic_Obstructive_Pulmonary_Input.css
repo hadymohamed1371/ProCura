@@ -134,10 +134,22 @@
 
 .copd-input-page .description {
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    font-weight: 300;
-    color: rgba(0, 0, 0, 0.334);
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.6);
     margin-top: 5px;
+    line-height: 1.6;
+}
+.copd-input-page .normal-range {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 8px;
+    background-color: #e8f0ff;
+    color: #2864c5;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
 }
 
 .copd-general-health {

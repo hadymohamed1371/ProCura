@@ -176,8 +176,12 @@ export default function Chronic_Obstructive_Pulmonary_Input() {
                             />
                         </div>
                         <p className="description">
-                            Body Mass Index, calculated from the patient's height and weight.
-                        </p>
+    Body Mass Index measures body fat based on height and weight.
+    <br />
+    <span className="normal-range">
+        Normal BMI: 18.5–24.9 kg/m²
+    </span>
+</p>
                     </div>
 
                     <div className="input-container">
@@ -197,9 +201,10 @@ export default function Chronic_Obstructive_Pulmonary_Input() {
                                 <option value="3">Not at All / Former Smoker</option>
                             </select>
                         </div>
-                        <p className="description">
-                            Indicates how frequently the patient currently smokes or whether they have never smoked.
-                        </p>
+                       <p className="description">
+    Indicates how often the patient smokes. Smoking is a major
+    risk factor for COPD and lung damage.
+</p>
                     </div>
 
                     <div className="input-container">
@@ -218,8 +223,9 @@ export default function Chronic_Obstructive_Pulmonary_Input() {
                             </select>
                         </div>
                         <p className="description">
-                            Indicates whether the patient has smoked at least 100 cigarettes in their entire life.
-                        </p>
+    Identifies whether the patient has smoked at least 100
+    cigarettes throughout their lifetime.
+</p>
                     </div>
 
                     <div className="input-container">
@@ -237,9 +243,15 @@ export default function Chronic_Obstructive_Pulmonary_Input() {
                                 <option value="2">No</option>
                             </select>
                         </div>
-                        <p className="description">
-                            Indicates whether the patient participated in any physical activity or exercise during the past 30 days.
-                        </p>
+                       <p className="description">
+    Measures whether the patient has exercised in the past
+    30 days. Regular activity helps improve lung function
+    and physical endurance.
+    <br />
+    <span className="normal-range">
+        Recommended: At least 150 minutes of moderate activity weekly.
+    </span>
+</p>
                     </div>
 
                     <div className="input-container">
@@ -260,9 +272,10 @@ export default function Chronic_Obstructive_Pulmonary_Input() {
                                 <option value="5">Poor</option>
                             </select>
                         </div>
-                        <p className="description">
-                            Patient's overall health condition, ranging from excellent to poor.
-                        </p>
+                       <p className="description">
+    Reflects the patient's self-reported overall health,
+    ranging from excellent to poor.
+</p>
                     </div>
 
                 </div>
