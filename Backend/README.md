@@ -6,7 +6,7 @@ See [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) for the backend and ML file
 ## Local setup
 
 1. Copy `.env.example` to `.env`.
-2. Replace the MongoDB password, JWT secret, and Liver ML API key with independent long random values.
+2. Replace the MongoDB password and JWT secret with independent long random values.
 3. Start MongoDB locally on port `27017`.
 4. Start the API with `npm run dev`.
 5. Start the ML services as described below.
@@ -19,7 +19,10 @@ Patient records are stored in the `disease_DB` database by default (`MONGO_DB` c
 
 - `POST /api/auth/register`
 - `POST /api/auth/login`
+- `POST /api/auth/forgot-password`
+- `POST /api/auth/reset-password`
 - `GET /api/auth/me`
+- `PUT /api/auth/me`
 - `POST /api/patients`
 - `GET /api/patients`
 - `GET /api/patients/:id`
@@ -29,9 +32,23 @@ Patient records are stored in the `disease_DB` database by default (`MONGO_DB` c
 
 Send `Authorization: Bearer <token>` for protected endpoints.
 
-The Cardiovascular, Heart, COPD, and Diabetes `/evaluate` requests call their packaged predictors through the internal `MLAIM/procura_ml_api.py` service. Heart uses the Cardiovascular model and input schema; it is not a separate model. Liver requests proxy to the separate Liver prediction API. General requests remain rule-based. These results are screening support, not medical diagnoses.
+Password recovery uses a one-time, 15-minute reset link sent over SMTP. The reset token is stored hashed and is invalidated after use. Configure these values in `Backend/.env` (the credentials must stay on the backend):
 
-Set `LIVER_ML_API_KEY` in `Backend/.env`; it is used only for the backend-to-Liver-API request and must not be put in the frontend. For a local Node development server, install `Backend/MLAIM/inference-requirements.txt`, then run the disease-model service from `Backend/MLAIM` with `uvicorn procura_ml_api:app --host 127.0.0.1 --port 8001`. Set `DISEASE_ML_API_URL=http://localhost:8001` in the backend environment.
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=your-address@gmail.com
+SMTP_PASSWORD=your-google-app-password
+SMTP_FROM=ProCura <your-address@gmail.com>
+FRONTEND_URL=http://localhost:5173
+```
+
+For Gmail, use an App Password, not your normal account password. For a deployed or tunneled frontend, set `FRONTEND_URL` to the URL users open. Until SMTP is configured, password-reset requests return an explicit configuration error. The forgot-password response is otherwise intentionally generic so it does not disclose whether an email is registered. Restart the backend after setting these values.
+
+The Cardiovascular, Heart, COPD, Diabetes, and Liver `/evaluate` requests call the shared `MLAIM/procura_ml_api.py` service on port `8001`. Heart uses the Cardiovascular model and input schema; it is not a separate model. General requests remain rule-based. These results are screening support, not medical diagnoses.
+
+For local development, install `Backend/MLAIM/inference-requirements.txt`, then run the shared service from `Backend/MLAIM` with `uvicorn procura_ml_api:app --host 127.0.0.1 --port 8001`. The backend defaults to `DISEASE_ML_API_URL=http://localhost:8001`; no separate Liver service or Liver API key is needed for ProCura.
 
 The Cardiovascular and COPD model artifacts are packaged in `Backend/MLAIM/artifacts`. If regenerating them, run `python Cardio_Packaging.py` and `python COPD_Packaging.py` from `Backend/MLAIM` before building the ML service. The Diabetes artifact is already packaged there.
 
@@ -45,11 +62,49 @@ Save the patient's input values first; `/evaluate` reads the saved record. Evalu
 
 Array requests return a `results` list containing each completed assessment and an `errors` list for any disease that could not be evaluated. Successful assessments are saved even when another requested disease fails; a partial result uses HTTP `207`. A single-string request keeps its original response format. Each result includes the model version and its model-specific prediction details.
 
-The patient-info page has no sign-in or registration controls. If the frontend already has a valid `procuraToken` in session storage, the page loads and saves the latest patient record for that account. The patient API remains protected; configure the frontend API origin with `VITE_API_BASE_URL` (see `Frontend/.env.example`).
+Every successful evaluation is also saved as a separate MongoDB document with patient and owner references, the inputs used for that run, prediction output, risk assessment, and timestamp. MongoDB creates the disease-specific collection on its first successful prediction:
+
+| Evaluation type | MongoDB collection |
+|---|---|
+| Cardiovascular | `cardiovascular_predictions` |
+| Heart | `heart_predictions` |
+| Diabetes | `diabetes_predictions` |
+| Liver | `liver_predictions` |
+| COPD | `copd_predictions` |
+| General | `general_predictions` |
+
+These collections preserve every evaluation. The compact `riskAssessments` history remains on the patient document for compatibility.
+
+The React sign-in and sign-up pages call the API and receive a JWT after successful authentication. The frontend keeps the token in browser storage and sends it as `Authorization: Bearer <token>` on protected requests. The JWT is not saved in MongoDB; patient records are associated with the account through their `owner` user ID.
+
+The profile page reads the authenticated user through `GET /api/auth/me`, and profile edits are saved through `PUT /api/auth/me`. The patient-info form saves general health measurements and disease-specific inputs to `POST /api/patients` on the first save, then updates that same owner-linked record with `PUT /api/patients/:id` on later saves. MongoDB is the source of truth; the frontend's stored patient ID is only used to address the record on subsequent saves.
+
+Configure the frontend API origin with `VITE_API_BASE_URL` in `Frontend/.env` or `Frontend/.env.local`. Patient data is not saved until the user selects **Save Data**. Prediction history can be persisted by calling the protected `/api/patients/:id/evaluate` endpoint; the current dashboard UI does not yet call that endpoint or load stored assessments.
+
+## Accessing the app through Cloudflare Tunnel
+
+When another device opens the Vite tunnel, requests to `/api` pass through the Vite development proxy to the backend running on the hosting computer. Only the frontend tunnel is needed. Make sure MongoDB is reachable, the backend is listening on port `5000`, and start the frontend tunnel:
+
+1. Start `npm run dev` in `Backend/` and `Frontend/`.
+2. On the hosting computer, expose the frontend:
+
+   ```powershell
+   cloudflared tunnel --url http://localhost:5173
+   ```
+
+   Keep the terminal running and ensure its HTTPS `trycloudflare.com` origin is allowed in `Frontend/vite.config.js`. If the browser calls the API directly rather than through the Vite proxy, ensure `CORS_ORIGIN` in `Backend/.env` includes the frontend origin. For example:
+
+   ```env
+   CORS_ORIGIN=http://localhost:5173,https://deposits-presently-knee-implied.trycloudflare.com
+   ```
+
+3. Keep the frontend tunnel, Vite server, backend, and MongoDB running. For a deployed frontend that does not use the Vite development server, set `VITE_API_BASE_URL` to a reachable API origin and configure CORS accordingly.
+
+Only expose the API port needed by the frontend. Do not tunnel MongoDB or publish secrets. If the API does not start because of a MongoDB authentication error, fix `MONGO_URI` first; a tunnel cannot make an API available while it is not listening.
 
 ## Patient input parameters
 
-The patient-info screens now use named model features and inline descriptions. Values are stored under `clinical.labValues` with disease-prefixed keys, for example `cardiovascular:age`, `copd:BMI`, `diabetes:HighBP`, `heart:ap_hi`, and `liver:total_bilirubin`. This keeps similarly named fields from different models separate.
+The patient-info screens now use named model features and inline descriptions. Values are stored under `clinical.labValues` with disease-prefixed keys, for example `cardiovascular:ap_hi`, `copd:BMI`, `diabetes:HighBP`, `heart:ap_hi`, and `liver:total_bilirubin`. This keeps similarly named fields from different models separate. Cardiovascular and Heart evaluation also fills missing age, gender, height, weight, and activity inputs from the authenticated user's saved profile. Activity maps to the model's binary feature as Low = 0 and Moderate/High = 1; explicitly saved disease inputs take precedence.
 
 The ML modules use the following real input features. These names and encodings come from their training/inference code:
 

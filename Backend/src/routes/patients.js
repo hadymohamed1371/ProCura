@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { randomUUID } from "node:crypto";
+import mongoose from "mongoose";
 import { z } from "zod";
 import Patient from "../models/Patient.js";
 import { requireAuth } from "../middleware/auth.js";
@@ -52,6 +53,9 @@ router.get("/", async (req, res, next) => {
 
 router.get("/:id", async (req, res, next) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: "Invalid patient ID" });
+    }
     const patient = await Patient.findOne({ _id: req.params.id, owner: req.user.sub });
     if (!patient) return res.status(404).json({ error: "Patient not found" });
     return res.json({ patient });
@@ -62,6 +66,9 @@ router.get("/:id", async (req, res, next) => {
 
 router.put("/:id", async (req, res, next) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: "Invalid patient ID" });
+    }
     const data = patientSchema.partial({ patientId: true, demographics: true, vitals: true, clinical: true }).parse(req.body);
     const patient = await Patient.findOneAndUpdate(
       { _id: req.params.id, owner: req.user.sub },
@@ -77,6 +84,9 @@ router.put("/:id", async (req, res, next) => {
 
 router.delete("/:id", async (req, res, next) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: "Invalid patient ID" });
+    }
     const patient = await Patient.findOneAndDelete({ _id: req.params.id, owner: req.user.sub });
     if (!patient) return res.status(404).json({ error: "Patient not found" });
     return res.status(204).send();

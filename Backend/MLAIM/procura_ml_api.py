@@ -1,12 +1,14 @@
-"""Internal prediction API for the packaged cardiovascular, COPD, and diabetes models."""
+"""Internal prediction API for all packaged ProCura screening models."""
 
 from __future__ import annotations
 
 import math
+import sys
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, field_validator
 
 from Cardio_Packaging import load_model as load_cardio_model
@@ -15,6 +17,12 @@ from COPD_Packaging import load_model as load_copd_model
 from COPD_Packaging import predict_risk as predict_copd
 from production.predict import load_model as load_diabetes_model
 from production.predict import predict_risk as predict_diabetes
+
+LIVER_SOURCE = Path(__file__).resolve().parent / "liver_disease" / "src"
+sys.path.insert(0, str(LIVER_SOURCE))
+
+from liver_disease.api.schemas import PatientFeatures, PredictionResponse  # noqa: E402
+from liver_disease.models.predict import LiverDiseasePredictor  # noqa: E402
 
 ModelType = Literal["cardiovascular", "copd", "diabetes"]
 MODEL_FEATURES = {
@@ -63,10 +71,11 @@ class PredictionRequest(BaseModel):
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI):
+async def lifespan(app: FastAPI):
     load_cardio_model()
     load_copd_model()
     load_diabetes_model()
+    app.state.liver_predictor = LiverDiseasePredictor()
     yield
 
 
@@ -76,6 +85,21 @@ app = FastAPI(title="ProCura ML Inference API", lifespan=lifespan)
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "healthy"}
+
+
+@app.post("/predict/liver", response_model=PredictionResponse)
+def predict_liver(
+    patient: PatientFeatures,
+    request: Request,
+) -> dict[str, Any]:
+    predictor = getattr(request.app.state, "liver_predictor", None)
+    if predictor is None:
+        raise HTTPException(status_code=503, detail="Liver prediction model is unavailable")
+
+    try:
+        return predictor.predict_one(patient.model_dump())
+    except (TypeError, ValueError) as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
 
 
 def _validate_feature_set(model_type: ModelType, features: dict[str, float]) -> None:

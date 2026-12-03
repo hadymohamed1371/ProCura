@@ -6,30 +6,29 @@ This document describes the backend structure, machine-learning components, data
 
 ProCura is a multi-service application consisting of:
 
-1. An Express/Node.js REST API that handles authentication and patient records.
-2. MongoDB, which persists users, patients, and risk assessments.
-3. A FastAPI service for cardiovascular, COPD, and diabetes screening models.
-4. A separate FastAPI service for liver-disease inference.
-5. A local liver ML package for training, evaluation, explainability, and serving.
+1. A React frontend that sends authentication, profile, and patient data to the API.
+2. An Express/Node.js REST API that handles authentication and patient records.
+3. MongoDB, which persists user accounts, profiles, patient records, and risk assessments.
+4. A shared FastAPI service for cardiovascular, COPD, diabetes, and liver screening models.
+5. A local liver ML package for training, evaluation, explainability, and inference.
 6. An optional lab-report OCR subsystem that extracts and analyzes laboratory reports.
 
 ```mermaid
 flowchart LR
     Frontend["Frontend (React)"] -->|"REST + Bearer JWT"| API["Express API\nPort 5000"]
-    API -->|"MongoDB protocol"| MongoDB["MongoDB\nPort 27017"]
-    API -->|"POST /predict/{model}"| DiseaseML["Packaged Disease ML API\nPort 8001"]
-    API -->|"POST /predict\nX-API-Key"| LiverML["Liver ML API\nPort 8000"]
+    API -->|"MongoDB: accounts, profiles, owner-linked patient records"| MongoDB["MongoDB\nPort 27017"]
+    API -->|"POST /predict/{model} or /predict/liver"| DiseaseML["Shared ML API\nPort 8001"]
 
     DiseaseML --> Cardio["Cardiovascular model"]
     DiseaseML --> COPD["COPD model"]
     DiseaseML --> Diabetes["Diabetes model"]
-    LiverML --> Liver["Liver pipeline"]
+    DiseaseML --> Liver["Liver pipeline"]
 
     LabOCR["Optional Lab OCR API"] --> OCR["OCR extraction"]
     LabOCR --> DiabetesAdapter["Laboratory-to-diabetes adapter"]
 ```
 
-The Express API is the authoritative application backend. The Python services provide model inference; they are not databases or source-of-truth systems.
+The Express API is the authoritative application backend. The Python services provide model inference; they are not databases or source-of-truth systems. User accounts and patient health data are persisted in MongoDB. A patient record references its owner by MongoDB user ID; the JWT is used to authorize requests and is not stored as part of the user or patient record.
 
 ## 2. Backend File Structure
 
@@ -56,7 +55,7 @@ Backend/
 │       ├── risk.js               # Disease evaluation orchestration
 │       └── risk.test.js          # Risk-route tests
 └── MLAIM/
-    ├── procura_ml_api.py         # Cardiovascular/COPD/diabetes FastAPI service
+    ├── procura_ml_api.py         # Shared FastAPI inference service
     ├── inference-requirements.txt
     ├── artifacts/                # Packaged trained model bundles
     ├── production/               # Diabetes production inference and lab OCR
@@ -97,6 +96,7 @@ The `User` model stores:
 - Lowercase email
 - BCrypt password hash
 - Role: `patient`, `clinician`, or `admin`
+- Profile details: city, country, date of birth, gender, height, weight, activity level, smoking, alcohol, and medical condition
 - Creation and update timestamps
 
 Passwords are hashed with `bcryptjs` using cost factor 12. Password hashes are excluded from normal queries.
@@ -105,7 +105,7 @@ Passwords are hashed with `bcryptjs` using cost factor 12. Password hashes are e
 
 The `Patient` model stores:
 
-- Owning user
+- Owner user reference (`owner`)
 - External `patientId`
 - Demographics
 - Vitals
@@ -127,7 +127,7 @@ This prevents fields with similar or identical names from being mixed across dis
 
 Registration and login are exposed through `/api/auth`.
 
-After login or registration, the server creates a JWT containing:
+On registration, the server stores the account in MongoDB with a BCrypt password hash. On successful registration or login, it creates and returns a signed JWT containing:
 
 - `sub`: MongoDB user ID
 - `role`: account role
@@ -138,7 +138,9 @@ Protected patient and evaluation routes require:
 Authorization: Bearer <token>
 ```
 
-The auth middleware verifies the signature and attaches the decoded user to `req.user`. Patient queries and mutations are restricted to the authenticated owner's records.
+The frontend stores the returned token in browser storage and sends it as a Bearer token on protected API requests. The server does not store a copy of the JWT in MongoDB or attach the token to the account record. The auth middleware verifies its signature and attaches the decoded claims to `req.user`. Patient queries and mutations are restricted to records whose `owner` matches the authenticated user ID.
+
+The profile editor retrieves and updates the authenticated account through `/api/auth/me`. Profile fields are stored on the user document. Health measurements and disease-model inputs are stored separately in the user's patient record.
 
 ## 5. REST API Routes
 
@@ -148,7 +150,10 @@ The auth middleware verifies the signature and attaches the decoded user to `req
 |---|---|---|
 | `POST` | `/api/auth/register` | Create an account |
 | `POST` | `/api/auth/login` | Authenticate and issue a JWT |
+| `POST` | `/api/auth/forgot-password` | Email a one-time password reset link |
+| `POST` | `/api/auth/reset-password` | Set a new password with a valid reset token |
 | `GET` | `/api/auth/me` | Return the current user |
+| `PUT` | `/api/auth/me` | Update the current user's name, email, and profile |
 
 ### Patients
 
@@ -177,6 +182,17 @@ Supported types:
 
 `heart` uses the cardiovascular model and cardiovascular input schema.
 
+### Frontend save flow
+
+1. Registration (`POST /api/auth/register`) creates a MongoDB user and returns a JWT. Login (`POST /api/auth/login`) verifies the stored password hash and returns a new JWT.
+2. The profile page reads `/api/auth/me`; the edit-profile form sends updates to `PUT /api/auth/me`.
+3. The patient-info form sends its general health values and namespaced disease inputs to `POST /api/patients` the first time it is saved. The returned patient ID is kept in browser storage, and subsequent saves update that record with `PUT /api/patients/:id`.
+4. The patient record is assigned to the authenticated user on the server. Its demographic details, vitals, clinical flags, and model inputs are persisted in MongoDB. Browser storage holds the auth token and patient ID for API access; MongoDB remains the source of truth for the records.
+
+The frontend patient-info form saves when the user explicitly selects **Save Data**. Disease risk evaluations are a separate operation: the backend endpoint stores successful assessment results, but the current frontend dashboard does not yet request evaluations or load persisted assessment history.
+
+Each successful evaluation also creates a document in a disease-specific prediction collection. The document references the owner and patient, stores the exact inputs used for that evaluation, and preserves the model output and assessment. Every evaluation is retained; the compact `riskAssessments` array remains embedded in the patient record.
+
 ## 6. Risk Evaluation Architecture
 
 ```mermaid
@@ -184,19 +200,15 @@ sequenceDiagram
     participant F as Frontend
     participant E as Express API
     participant M as MongoDB
-    participant D as Disease FastAPI
-    participant L as Liver FastAPI
+    participant D as Shared ML FastAPI
 
     F->>E: POST /api/patients/:id/evaluate
     E->>E: Validate JWT and request
     E->>M: Load patient owned by user
     E->>E: Extract disease-prefixed lab values
-    alt Cardio, Heart, COPD, or Diabetes
-        E->>D: POST /predict/{model} with features
-        D-->>E: Score, category, model version
-    else Liver
-        E->>L: POST /predict with X-API-Key
-        L-->>E: Probability, risk tier, model version
+    alt Cardiovascular, Heart, COPD, Diabetes, or Liver
+        E->>D: POST /predict/{model} or /predict/liver
+        D-->>E: Prediction, score, risk tier, model version
     else General
         E->>E: Apply rule-based screening score
     end
@@ -217,9 +229,9 @@ For multiple disease types:
 
 The general screening option uses explicit rules based on diabetes status, hypertension, smoking, BMI, and systolic blood pressure.
 
-## 7. Packaged Disease ML API
+## 7. Shared Packaged Disease ML API
 
-The cardiovascular, COPD, and diabetes service is implemented in:
+The cardiovascular, COPD, diabetes, and Liver service is implemented in:
 
 ```text
 MLAIM/procura_ml_api.py
@@ -233,8 +245,9 @@ It exposes:
 | `POST` | `/predict/cardiovascular` | Cardiovascular risk |
 | `POST` | `/predict/copd` | COPD risk |
 | `POST` | `/predict/diabetes` | Diabetes risk |
+| `POST` | `/predict/liver` | Liver disease risk |
 
-At startup, the FastAPI lifespan loads the packaged cardiovascular, COPD, and diabetes model bundles once.
+At startup, the FastAPI lifespan loads all four packaged model bundles once. The Liver route reuses the predictor and strict input/output schemas from `MLAIM/liver_disease`; its SHAP and Matplotlib runtime dependencies are included in `inference-requirements.txt`.
 
 The service validates exact feature sets, coded integer fields, binary fields, ranges, and finite numeric values.
 
@@ -258,7 +271,7 @@ The service validates exact feature sets, coded integer fields, binary fields, r
 
 The diabetes predictor supports a calibrated LightGBM risk score, risk levels, recommendations, and top feature contributions.
 
-## 8. Liver Disease ML Project
+## 8. Liver Disease ML Package
 
 The liver project is a complete subproject:
 
@@ -284,9 +297,9 @@ MLAIM/liver_disease/
 └── docs/                        # API and architecture documentation
 ```
 
-### Liver API
+### Liver inference integration
 
-The liver service is created by `src/liver_disease/api/main.py`. It loads `artifacts/models/liver_disease_pipeline.joblib` during startup and never retrains at startup.
+The ProCura inference service loads `artifacts/models/liver_disease_pipeline.joblib` through `LiverDiseasePredictor` during startup and never retrains at startup. ProCura uses `POST /predict/liver` on port `8001`; it does not require the standalone service on port `8000` or its API key. The subproject's independent FastAPI app remains available for its separate Streamlit prototype.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -296,7 +309,7 @@ The liver service is created by `src/liver_disease/api/main.py`. It loads `artif
 | `POST` | `/predict/batch` | CSV batch prediction |
 | `POST` | `/explain` | Prediction plus SHAP explanation |
 
-All metadata and inference routes require `X-API-Key`. The key is read from `LIVER_API_KEY` and compared using constant-time verification.
+The standalone Liver API's metadata and inference routes require `X-API-Key`. The integrated `/predict/liver` route is internal to the shared ProCura ML service.
 
 The predictor:
 
@@ -346,8 +359,7 @@ This subsystem is separate from the Express patient evaluation flow unless expli
 | Frontend | React/Vite | `5173` | User interface |
 | Express API | Node.js/Express | `5000` | Auth, patients, orchestration |
 | MongoDB | MongoDB | `27017` | Persistent application data |
-| Disease ML API | Python/FastAPI | `8001` | Cardiovascular/COPD/diabetes |
-| Liver ML API | Python/FastAPI | `8000` | Liver inference |
+| Disease ML API | Python/FastAPI | `8001` | Cardiovascular/COPD/diabetes/Liver |
 | Lab OCR API | Python/FastAPI | configurable | Optional lab report analysis |
 
 ## 11. Environment Configuration
@@ -363,13 +375,14 @@ The main backend settings are in `Backend/.env` and `Backend/.env.example`:
 - `JWT_SECRET`
 - `JWT_EXPIRES_IN`
 - `CORS_ORIGIN`
-- `LIVER_ML_API_URL`
-- `LIVER_ML_API_KEY`
 - `DISEASE_ML_API_URL`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`
+- `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`
+- `FRONTEND_URL`
 
-### Liver API
+### Standalone Liver prototype API
 
-Important liver settings include:
+These settings are only needed if running the independent Liver project API/Streamlit prototype:
 
 - `LIVER_API_KEY`
 - `MODEL_ARTIFACT_PATH`
@@ -392,19 +405,11 @@ Start the packaged disease service:
 
 ```powershell
 cd Backend\MLAIM
+python -m pip install -r inference-requirements.txt
 python -m uvicorn procura_ml_api:app --host 127.0.0.1 --port 8001
 ```
 
-Start the liver service:
-
-```powershell
-cd Backend\MLAIM\liver_disease
-$env:PYTHONPATH="src"
-$env:LIVER_API_KEY="your-local-api-key"
-python -m uvicorn liver_disease.api.main:app --host 127.0.0.1 --port 8000
-```
-
-Start the optional liver Streamlit prototype:
+The optional standalone Liver Streamlit prototype can still be started with its own API on port `8000`:
 
 ```powershell
 cd Backend\MLAIM\liver_disease
@@ -444,5 +449,7 @@ python -m pytest tests -v
 - ML services receive features and return screening results.
 - Model bundles are loaded into memory and are not retrained on every request.
 - Assessment results are persisted only after successful patient evaluation.
+- JWTs are issued to clients for authorization; they are not persisted in MongoDB. Patient ownership is represented by the `owner` reference to the user document.
+- Profile settings are stored on the user document; clinical measurements and disease-model inputs are stored on the owner-linked patient document when the patient-info form is saved.
 - External ML outputs are validated before being returned or saved.
 - These services provide screening support and are not diagnostic medical devices.

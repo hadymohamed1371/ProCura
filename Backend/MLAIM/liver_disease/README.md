@@ -4,6 +4,8 @@ A modular, reproducible, backend-ready **Machine Learning Engineering** graduati
 
 > **ACADEMIC RESEARCH PROTOTYPE DISCLAIMER**: This system is an academic ML research prototype and is **NOT** a clinically validated medical device or diagnostic tool. It must never be used to diagnose patients or make clinical decisions. Predicted probabilities represent statistical model risk scores rather than clinically calibrated diagnostic probabilities.
 
+> **ProCura integration:** For the main ProCura backend, use the shared `Backend/MLAIM/procura_ml_api.py` service on port `8001`; it exposes Liver inference at `/predict/liver`. The standalone API instructions below are only needed for this project's separate Streamlit prototype.
+
 ---
 
 ## Key Capabilities

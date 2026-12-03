@@ -62,6 +62,30 @@ def test_predict_endpoint_runs_each_packaged_model():
             assert result["prediction"]
 
 
+def test_liver_prediction_uses_the_integrated_service():
+    patient = {
+        "age": 55,
+        "gender": "Male",
+        "total_bilirubin": 1.2,
+        "direct_bilirubin": 0.3,
+        "alkaline_phosphotase": 200,
+        "alamine_aminotransferase": 30,
+        "aspartate_aminotransferase": 30,
+        "total_proteins": 7,
+        "albumin": 3.5,
+        "albumin_and_globulin_ratio": 1,
+    }
+
+    with TestClient(procura_ml_api.app) as client:
+        response = client.post("/predict/liver", json=patient)
+
+    assert response.status_code == 200
+    result = response.json()
+    assert 0 <= result["probability"] <= 1
+    assert result["risk_category"] in {"Low", "Moderate", "High"}
+    assert result["model_version"]
+
+
 def test_predict_endpoint_reports_missing_model_features():
     with TestClient(procura_ml_api.app) as client:
         response = client.post("/predict/diabetes", json={"features": {"HighBP": 1}})
