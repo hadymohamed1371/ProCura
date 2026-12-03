@@ -4,6 +4,8 @@ import '../stylesheets/Features.css'
 
 import Section from '../../../../components/section/components/Section'
 
+import { useTranslation } from '../../../../i18n'
+
 import Dashboard_Nav_logo from '../../../../assets/icons/Dashboard_Nav_logo.svg'
 import Heart_Rate_icon from '../../../../assets/icons/Heart_Rate_icon.svg'
 import Patient_Info_Nav_logo from '../../../../assets/icons/Patient_Info_Nav_logo.svg'
@@ -14,50 +16,49 @@ import Settings_Nav_logo from '../../../../assets/icons/Settings_Nav_logo.svg'
 const FEATURES = [
     {
         icon: Dashboard_Nav_logo,
-        title: 'Health Dashboard',
-        description: 'See your overall health and your key readings together in one clear, organized view.',
+        title: 'landing.feature1Title',
+        description: 'landing.feature1Desc',
     },
     {
         icon: Heart_Rate_icon,
-        title: 'Vitals Tracking',
-        description: 'Keep track of your heart rate, blood pressure, and blood glucose and notice changes over time.',
+        title: 'landing.feature2Title',
+        description: 'landing.feature2Desc',
     },
     {
         icon: Patient_Info_Nav_logo,
-        title: 'Condition Tracking',
-        description: 'Dedicated sections for diabetes, heart, liver, cardiovascular, and chronic obstructive pulmonary conditions.',
+        title: 'landing.feature3Title',
+        description: 'landing.feature3Desc',
     },
     {
         icon: Blood_Pressure_icon,
-        title: 'Early Risk Awareness',
-        description: 'Enter your health information and get a clearer picture of your risks before they become a problem.',
+        title: 'landing.feature4Title',
+        description: 'landing.feature4Desc',
     },
     {
         icon: Profile_Nav_logo,
-        title: 'Personal Health Profile',
-        description: 'Keep your personal details, medical background, and lifestyle habits in one place, and update them anytime.',
+        title: 'landing.feature5Title',
+        description: 'landing.feature5Desc',
     },
     {
         icon: Settings_Nav_logo,
-        title: 'Made Around You',
-        description: 'Choose the measurement units, language, and theme that feel most comfortable for you.',
+        title: 'landing.feature6Title',
+        description: 'landing.feature6Desc',
     },
 ]
 
 export default function Features({ id }) {
+    const { t } = useTranslation()
     return (
         <div id={id}>
             <div className="features-container">
 
                 <div className="features-heading">
-                    <p className="features-label">FEATURES</p>
+                    <p className="features-label">{t('landing.featuresLabel')}</p>
 
-                    <h2>Everything You Need to Stay on Top of Your Health.</h2>
+                    <h2>{t('landing.featuresTitle')}</h2>
 
                     <p className="features-description">
-                        From daily readings to condition-specific insights,
-                        ProCura gives you simple tools to understand your health
-                        and take the next step with confidence.
+                        {t('landing.featuresDescription')}
                     </p>
                 </div>
 
@@ -65,8 +66,8 @@ export default function Features({ id }) {
                     {FEATURES.map(({ icon, title, description }) => (
                         <div className="features-card" key={title}>
                             <Section
-                                title={title}
-                                subtitle={description}
+                                title={t(title)}
+                                subtitle={t(description)}
                                 logo={icon}
                             />
                         </div>
