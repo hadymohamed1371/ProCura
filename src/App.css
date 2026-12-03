@@ -23,6 +23,16 @@
 
 }
 
+:root:lang(ar),
+:root:lang(ar) body,
+:root:lang(ar) body * {
+    font-family: "Noto Sans Arabic", sans-serif;
+}
+
+:root:lang(ar) body {
+    line-height: 1.4;
+}
+
 html[data-theme="dark"] {
     color-scheme: dark;
     --color-blue: #4C94EA;

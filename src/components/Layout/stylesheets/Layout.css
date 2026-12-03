@@ -50,10 +50,13 @@
     }
 
     .signout .button-logo-left {
-        width: 20px;
-        height: 20px;
         object-fit: contain;
         margin-left: 0;
+    }
+    
+    .signout .button-logo-right {
+        object-fit: contain;
+        margin-right: 0;
     }
 
     .layout-container {
@@ -65,7 +68,6 @@
         grid-template-areas: 
             "main"
             "navbar";
-        /* min-width: 100vw; */
         gap: 24px;
 
         background-image: 

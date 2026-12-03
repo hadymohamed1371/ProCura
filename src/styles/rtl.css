@@ -2,11 +2,6 @@
    تعديلات الاتجاه العربي فقط. بتتحمّل مرة واحدة في main.jsx، وكل القواعد محصورة في html[dir="rtl"]
    عشان الواجهة الإنجليزية تفضل زي ما هي بالحرف. */
 
-/* خط عربي مقروء بدل ما المتصفح يختار خط عشوائي */
-html[lang="ar"] body {
-  font-family: "Cairo", "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
-}
-
 /* 1) شارة الحالة في كروت الداشبورد (Normal / Abnormal).
    في Section.css الشارة position: absolute مع right: 17px، فاليمين ثابت مهما كان الاتجاه.
    في العربي العنوان بيتحرك لليمين، فكانت الشارة بتقع فوق العنوان. بنقلبها للشمال. */
@@ -38,70 +33,4 @@ html[dir="rtl"] .recharts-wrapper .recharts-cartesian-axis-tick-value,
 html[dir="rtl"] .recharts-default-tooltip .recharts-tooltip-item-value {
   direction: ltr;
   unicode-bidi: isolate;
-}
-
-/* ===== Landing page (الصفحة الرئيسية) ===== */
-
-/* العنوان الرئيسي: خط Playfair مفيهوش حروف عربية، و letter-spacing السالب بيفكك اتصال الحروف العربية */
-html[dir="rtl"] .title,
-html[dir="rtl"] .subtitle,
-html[dir="rtl"] .get-started-btn,
-html[dir="rtl"] .sign-in-btn {
-  font-family: "Cairo", "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
-  letter-spacing: 0;
-}
-
-/* السهم في زر Get Started بيبص يمين، في العربي لازم يبص شمال */
-html[dir="rtl"] .get-started-btn img {
-  transform: scaleX(-1);
-}
-html[dir="rtl"] .get-started-btn:hover img {
-  transform: scaleX(-1) translateX(4px);
-}
-
-/* الكروت العايمة في قسم About: نبدّل الشمال باليمين */
-html[dir="rtl"] .card-top-left {
-  left: auto;
-  right: -1%;
-}
-html[dir="rtl"] .card-top-right {
-  right: auto;
-  left: -1%;
-}
-html[dir="rtl"] .card-bottom-left {
-  left: auto;
-  right: -4%;
-}
-
-/* ===== صفحات تسجيل الدخول وإنشاء الحساب (Sign In / Sign Up) ===== */
-
-/* زر إظهار/إخفاء كلمة المرور: كان ثابت على اليمين، في العربي نخليه على الشمال
-   ونعدّل الحشو عشان النص ما يدخلش تحت الأيقونة */
-html[dir="rtl"] .password-toggle {
-  right: auto;
-  left: 12px;
-}
-html[dir="rtl"] .signin-password-wrapper input {
-  padding-right: 10px;
-  padding-left: 40px;
-}
-html[dir="rtl"] .password-wrapper input {
-  padding: 10px 10px 10px 40px;
-}
-
-/* عناوين الحقول: كانت text-align: left، في العربي لازم تبدأ من اليمين */
-html[dir="rtl"] .signin-field label,
-html[dir="rtl"] .signup-field label {
-  text-align: start;
-}
-
-/* النجمة الحمراء وزر الرابط في آخر الصفحة: الهامش كان على الشمال بس */
-html[dir="rtl"] .required-star {
-  margin-left: 0;
-  margin-right: 2px;
-}
-html[dir="rtl"] .signin-footer button,
-html[dir="rtl"] .signup-footer button {
-  margin-left: 0;
-  margin-right: 3px;
 }
