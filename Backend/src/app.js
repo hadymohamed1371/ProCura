@@ -17,6 +17,22 @@ app.use(cors({ origin: env.CORS_ORIGIN.split(",").map((origin) => origin.trim())
 app.use(express.json({ limit: "1mb" }));
 app.use("/api/auth", rateLimit({ windowMs: 15 * 60 * 1000, limit: 100, standardHeaders: "draft-8" }));
 
+let mongoConnectionPromise;
+
+async function connectToDatabase() {
+  if (mongoose.connection.readyState === 1) return;
+
+  if (!mongoConnectionPromise) {
+    mongoConnectionPromise = mongoose.connect(env.MONGO_URI, { dbName: env.MONGO_DB })
+      .catch((error) => {
+        mongoConnectionPromise = null;
+        throw error;
+      });
+  }
+
+  await mongoConnectionPromise;
+}
+
 app.get("/api/health", (_req, res) => {
   res.json({
     status: "ok",
@@ -25,9 +41,19 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
-app.use("/api/auth", authRoutes);
-app.use("/api/patients", patientRoutes);
-app.use("/api", riskRoutes);
+async function ensureDatabaseConnection(_req, res, next) {
+  try {
+    await connectToDatabase();
+    next();
+  } catch (error) {
+    console.error("MongoDB connection failed:", error);
+    res.status(503).json({ error: "Database unavailable" });
+  }
+}
+
+app.use("/api/auth", ensureDatabaseConnection, authRoutes);
+app.use("/api/patients", ensureDatabaseConnection, patientRoutes);
+app.use("/api", ensureDatabaseConnection, riskRoutes);
 
 app.use((_req, res) => res.status(404).json({ error: "Route not found" }));
 

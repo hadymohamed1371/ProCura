@@ -2,23 +2,12 @@
    تعديلات الاتجاه العربي فقط. بتتحمّل مرة واحدة في main.jsx، وكل القواعد محصورة في html[dir="rtl"]
    عشان الواجهة الإنجليزية تفضل زي ما هي بالحرف. */
 
-/* خط عربي مقروء بدل ما المتصفح يختار خط عشوائي */
-html[lang="ar"] body {
-  font-family: "Cairo", "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
-}
-
 /* 1) شارة الحالة في كروت الداشبورد (Normal / Abnormal).
    في Section.css الشارة position: absolute مع right: 17px، فاليمين ثابت مهما كان الاتجاه.
    في العربي العنوان بيتحرك لليمين، فكانت الشارة بتقع فوق العنوان. بنقلبها للشمال. */
 html[dir="rtl"] .badge {
   right: auto;
   left: 17px;
-}
-
-/* زر Sign Out في Layout.css مثبّت بـ right: 24px لنفس السبب */
-html[dir="rtl"] .signout {
-  right: auto;
-  left: 24px;
 }
 
 /* 2) الأرقام والوحدات والنطاقات.

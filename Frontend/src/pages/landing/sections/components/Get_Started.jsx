@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import '../stylesheets/Get_Started.css'
 
 import Button from '../../../../components/button/components/Button'
+import { useTranslation } from '../../../../i18n'
 
 import Arrow_Right from '../../../../assets/icons/Arrow_Right.svg'
 import Get_Started_photo from "../../../../assets/images/Get_Started_photo.png"
@@ -22,6 +23,7 @@ import ProCura_banner from "../../../../assets/logos/ProCura_banner.svg"
 export default function Get_Started() {
 
     const navigate = useNavigate();
+    const { t } = useTranslation();
 
 
 const scrollToSection = (id) => {
@@ -132,12 +134,12 @@ const scrollToSection = (id) => {
            <div className="buttons-container">
                {/* <div className="reference-buttons"> */}
                    <Button
-                       buttonContent={'About'}
+                       buttonContent={t('landing.about')}
                        actionOnClick={() => scrollToSection('about')}
                    />
 
                    <Button
-                       buttonContent={'Features'}
+                       buttonContent={t('landing.features')}
                        actionOnClick={() => scrollToSection('features')}
                    />
                {/* </div> */}
@@ -151,11 +153,11 @@ const scrollToSection = (id) => {
     <div className="get-started-title-subtitle-button-contianer">
 
         <div className="get-started-title-subtitle-container">
-            <p className="title">Your Journey to Better Health </p>
-            <p className="title priority">Starts Here.</p>
+            <p className="title">{t('landing.heroTitle1')}</p>
+            <p className="title priority">{t('landing.heroTitle2')}</p>
 
             <p className="subtitle">
-                Stay informed, track your progress,<br/> and take control of your health with smarter insights.
+                {t('landing.heroSubtitle')}
             </p>
         </div>
 
@@ -164,7 +166,7 @@ const scrollToSection = (id) => {
                 className="get-started-btn"
                 onClick={() => navigate('/sign-up')}
             >
-                <span>Get Started</span>
+                <span>{t('landing.getStarted')}</span>
                 <img src={Arrow_Right} alt="arrow" />
             </button>
 
@@ -172,7 +174,7 @@ const scrollToSection = (id) => {
                 className="sign-in-btn"
                 onClick={() => navigate('/sign-in')}
             >
-                Sign In
+                {t('auth.signIn')}
             </button>
         </div>
 
@@ -181,7 +183,7 @@ const scrollToSection = (id) => {
     <div className="get-started-photo">
         <img
             src={Get_started_image}
-            alt="ProCura health dashboard"
+            alt={t('landing.aboutImageAlt')}
         />
     </div>
 

@@ -47,9 +47,14 @@ export default function Heart_Input() {
                                     </select>
                                 </div>
 
-                                <p className="description">
-                                    Select: Normal, Above normal, or Well above normal.
-                                </p>
+                                                            <p className="description">
+    A fatty substance essential for cell function. High levels
+    may increase the risk of heart disease.
+    <br />
+    <span className="normal-range">
+        Desirable level: Below 200 mg/dL
+    </span>
+</p>
                             </div>
 
                             <div className="input-container">
@@ -75,9 +80,14 @@ export default function Heart_Input() {
                                     </select>
                                 </div>
 
-                                <p className="description">
-                                    Select the glucose test category used by the cardiovascular model.
-                                </p>
+                                      <p className="description">
+    Blood sugar provides energy to the body. High levels may
+    indicate diabetes.
+    <br />
+    <span className="normal-range">
+        Normal fasting range: 70–99 mg/dL
+    </span>
+</p>
                             </div>
 
                         </div>

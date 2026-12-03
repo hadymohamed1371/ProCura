@@ -8,6 +8,8 @@ import Navbar from '../../navbar/components/Navbar'
 import Button from '../../button/components/Button'
 import { useTranslation } from '../../../i18n'
 import { clearAuth } from '../../../lib/api'
+import Sign_Out from '../../../assets/icons/log-out.svg'
+
 export default function Layout() {
     const navigate = useNavigate()
     const { t } = useTranslation()

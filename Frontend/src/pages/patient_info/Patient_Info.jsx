@@ -4,14 +4,15 @@ import './Patient_Info.css'
 import Disease_Navbar from '../../components/disease_navbar/components/Disease_Navbar'
 import Section from '../../components/section/components/Section'
 import Button from '../../components/button/components/Button'
-import General_Health_Input from './sections/General_Health_Input'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { apiRequest } from '../../lib/api'
 import { useSettings } from '../../context/SettingsContext'
+import { useTranslation } from '../../i18n'
 import { convertMeasurement, unitForSystem } from '../../utils/measurements'
 
 export default function Patient_Info({ onSave }) {
     const { units } = useSettings()
+    const { t } = useTranslation()
     const navigate = useNavigate()
     const [formValues, setFormValues] = useState({})
     const [saving, setSaving] = useState(false)
@@ -28,6 +29,57 @@ export default function Patient_Info({ onSave }) {
     const handleSubmit = async (event) => {
         event.preventDefault()
         setError('')
+
+        const form = event.currentTarget
+        const invalidNumericInput = Array.from(
+            form.querySelectorAll('input[type="number"]')
+        ).some((input) =>
+            input.validity.badInput ||
+            (input.value !== '' && !input.validity.valid)
+        )
+        if (invalidNumericInput) {
+            setError(t('patientInfo.invalidNumericInput'))
+            return
+        }
+
+        const systolicValue = formValues['blood-pressure-systolic'] ?? ''
+        const diastolicValue = formValues['blood-pressure-diastolic'] ?? ''
+        if (Boolean(systolicValue) !== Boolean(diastolicValue)) {
+            setError(t('patientInfo.bothBloodPressureValuesRequired'))
+            return
+        }
+
+        if (systolicValue && diastolicValue) {
+            const systolic = convertMeasurement(
+                systolicValue,
+                'bloodPressure',
+                units.bloodPressureUnit,
+                'mmHg'
+            )
+            const diastolic = convertMeasurement(
+                diastolicValue,
+                'bloodPressure',
+                units.bloodPressureUnit,
+                'mmHg'
+            )
+
+            if (
+                !Number.isFinite(systolic) ||
+                !Number.isFinite(diastolic) ||
+                systolic < 40 ||
+                systolic > 300 ||
+                diastolic < 20 ||
+                diastolic > 200
+            ) {
+                setError(t('patientInfo.invalidBloodPressureRange'))
+                return
+            }
+            if (systolic <= diastolic) {
+                setError(t('patientInfo.systolicMustExceedDiastolic'))
+                return
+            }
+        }
+
         setSaving(true)
         const token = localStorage.getItem('authToken')
         try {
@@ -134,7 +186,7 @@ export default function Patient_Info({ onSave }) {
         routeStart={'/patient-info'}
         />
 
-        <form className="patient-info-form" method='POST' onSubmit={handleSubmit}>
+        <form className="patient-info-form" method='POST' noValidate onSubmit={handleSubmit}>
             <div className="patient-info-grid">
                 <div className="patient-info-top-row">
                     <div className="patient-info-dynamic-cell">
@@ -156,7 +208,7 @@ export default function Patient_Info({ onSave }) {
                             buttonContent={saving ? 'Saving...' : 'Save Data'}
                             disabled={saving}
                             />
-                            {error && <p role='alert' style={{ color: '#b91c1c' }}>{error}</p>}
+                            {error && <p className="patient-info-error" role='alert'>{error}</p>}
                             
                         </div>
                     </Section>

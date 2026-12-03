@@ -7,11 +7,15 @@ import ProCura_logo from '../../../assets/logos/Procura_Logo.svg'
 import ProCura_banner from "../../../assets/logos/ProCura_banner.svg"
 
 import { apiRequest, clearAuth } from '../../../lib/api'
+import { useTranslation } from '../../../i18n'
 import Eye_Closed from "../../../assets/icons/eye-slash.svg"
 import Eye_Open from "../../../assets/icons/eye.svg"
+import { getAgeFromDateOfBirth } from '../../../utils/age'
+
 export default function Sign_Up() {
 
     const navigate = useNavigate()
+    const { t } = useTranslation()
 
     const [error, setError] = React.useState('')
     const [submitting, setSubmitting] = React.useState(false)
@@ -30,8 +34,15 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
         const email = formData.get('email')
         const dateOfBirth = formData.get('dateOfBirth')
         const gender = formData.get('gender')
+        const age = getAgeFromDateOfBirth(dateOfBirth)
+
+        if (age === null || age < 5 || age > 120) {
+            setError(t('auth.invalidAge'))
+            return
+        }
+
         if (password !== confirmPassword) {
-            setError('Passwords do not match.')
+            setError(t('auth.passwordsDoNotMatch'))
             return
         }
 
@@ -93,25 +104,24 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
                         <div className="signup-tabs">
 
                             <button className="active" type="button">
-                                Sign Up
+                                {t('auth.signUp')}
                             </button>
 
                             <button
                                 type="button"
                                 onClick={() => navigate('/sign-in')}
                             >
-                                Sign In
+                                {t('auth.signIn')}
                             </button>
 
                         </div>
 
                         <div className="signup-heading">
 
-                            <h2>Create Your Account</h2>
+                            <h2>{t('auth.signUpTitle')}</h2>
 
                             <p>
-                                Join Procura and start your journey
-                                towards better health
+                                {t('auth.signUpSubtitle')}
                             </p>
 
                         </div>
@@ -124,14 +134,14 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
 
                            <div className="signup-field">
                              <label htmlFor="fullName">
-                                Full Name <span className="required-star">*</span>
+                                {t('auth.fullName')} <span className="required-star">*</span>
                              </label>
 
                                     <input
                                         type="text"
                                         id="fullName"
                                         name="fullName"
-                                        placeholder="Full Name"
+                                        placeholder={t('auth.fullNamePlaceholder')}
                                         autoComplete="name"
                                         required
                                     />
@@ -139,21 +149,21 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
 
                     <div className="signup-field">
                         <label htmlFor="email">
-                            Email Address <span className="required-star">*</span>
+                            {t('auth.email')} <span className="required-star">*</span>
                         </label>
 
                             <input
                                 type="email"
                                 id="email"
                                 name="email"
-                                placeholder="Email Address"
+                                placeholder={t('auth.emailPlaceholder')}
                                 autoComplete="email"
                                 required
                             />
                      </div>
                     <div className="signup-field">
                         <label htmlFor="dateOfBirth">
-                            Date of Birth <span className="required-star">*</span>
+                            {t('auth.dateOfBirth')} <span className="required-star">*</span>
                         </label>
 
                         <input
@@ -167,7 +177,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
 
 <div className="signup-field">
     <label htmlFor="gender">
-        Gender <span className="required-star">*</span>
+        {t('auth.gender')} <span className="required-star">*</span>
     </label>
 
     <select
@@ -176,15 +186,15 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
         defaultValue=""
         required
     >
-        <option value="" disabled>Select Gender</option>
-        <option value="male">Male</option>
-        <option value="female">Female</option>
+        <option value="" disabled>{t('options.selectGender')}</option>
+        <option value="male">{t('options.male')}</option>
+        <option value="female">{t('options.female')}</option>
     </select>
 </div>
 {/* Password */}
 <div className="signup-field">
     <label htmlFor="password">
-        Password <span className="required-star">*</span>
+        {t('auth.password')} <span className="required-star">*</span>
     </label>
 
     <div className="password-wrapper">
@@ -192,7 +202,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
             type={showPassword ? "text" : "password"}
             id="password"
             name="password"
-            placeholder="Password"
+            placeholder={t('auth.passwordPlaceholder')}
             autoComplete="new-password"
             minLength="12"
             required
@@ -205,7 +215,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
         >
             <img
                 src={showPassword ? Eye_Open : Eye_Closed}
-                alt={showPassword ? "Hide password" : "Show password"}
+                alt={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
             />
         </button>
     </div>
@@ -215,7 +225,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
 {/* Confirm Password */}
 <div className="signup-field">
     <label htmlFor="confirmPassword">
-        Confirm Password <span className="required-star">*</span>
+        {t('auth.confirmPassword')} <span className="required-star">*</span>
     </label>
 
     <div className="password-wrapper">
@@ -223,7 +233,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
             type={showConfirmPassword ? "text" : "password"}
             id="confirmPassword"
             name="confirmPassword"
-            placeholder="Confirm Password"
+            placeholder={t('auth.confirmPasswordPlaceholder')}
             autoComplete="new-password"
             minLength="12"
             required
@@ -236,7 +246,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
         >
             <img
                 src={showConfirmPassword ? Eye_Open : Eye_Closed}
-                alt={showConfirmPassword ? "Hide password" : "Show password"}
+                alt={showConfirmPassword ? t('auth.hidePassword') : t('auth.showPassword')}
             />
         </button>
     </div>
@@ -248,26 +258,26 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
                                 className="signup-submit"
                                 disabled={submitting}
                             >
-                                {submitting ? 'Creating Account...' : 'Create Account'}
+                                {submitting ? t('auth.creatingAccount') : t('auth.createAccount')}
                             </button>
 
                         </form>
 
                         <div className="signup-divider">
                             <span></span>
-                            <p>or</p>
+                            <p>{t('common.or')}</p>
                             <span></span>
                         </div>
 
                         <div className="signup-footer">
 
-                            Already have an account?
+                            {t('auth.haveAccount')}
 
                             <button
                                 type="button"
                                 onClick={() => navigate('/sign-in')}
                             >
-                                Sign In
+                                {t('auth.signIn')}
                             </button>
 
                         </div>
@@ -280,9 +290,9 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
                         <img src={ProCura_logo} alt="ProCura" />
 
                         <p>
-                            Better Health.
+                            {t('nav.slogan1')}
                             <br />
-                            Brighter Tomorrow.
+                            {t('nav.slogan2')}
                         </p>
 
                     </div>

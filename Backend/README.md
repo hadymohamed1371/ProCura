@@ -81,6 +81,21 @@ The profile page reads the authenticated user through `GET /api/auth/me`, and pr
 
 Configure the frontend API origin with `VITE_API_BASE_URL` in `Frontend/.env` or `Frontend/.env.local`. Patient data is not saved until the user selects **Save Data**. Prediction history can be persisted by calling the protected `/api/patients/:id/evaluate` endpoint; the current dashboard UI does not yet call that endpoint or load stored assessments.
 
+## Deploying the API on Vercel
+
+The Express app is exported from `src/index.js` as the Vercel entry point. Create a Vercel project for this repository and set its **Root Directory** to `Backend`; Vercel will deploy the Express app as a serverless function. The app connects to MongoDB on the first API request and reuses the connection across warm invocations.
+
+Configure these Vercel environment variables for the API project:
+
+- `MONGO_URI` and optionally `MONGO_DB`
+- `JWT_SECRET` (at least 32 characters) and optionally `JWT_EXPIRES_IN`
+- `CORS_ORIGIN` set to the deployed frontend origin
+- `FRONTEND_URL` set to the deployed frontend URL (used for password-reset links)
+- `DISEASE_ML_API_URL` set to a publicly reachable deployment of the ML API
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, and `SMTP_FROM` if password-reset email is enabled
+
+Deploy `Frontend/` as a separate Vercel project and set its build environment variable `VITE_API_BASE_URL` to the backend deployment URL followed by `/api` (for example, `https://your-api.vercel.app/api`). Do not use the local ML API URL in production; deploy the ML service separately and point `DISEASE_ML_API_URL` to it.
+
 ## Accessing the app through Cloudflare Tunnel
 
 When another device opens the Vite tunnel, requests to `/api` pass through the Vite development proxy to the backend running on the hosting computer. Only the frontend tunnel is needed. Make sure MongoDB is reachable, the backend is listening on port `5000`, and start the frontend tunnel:

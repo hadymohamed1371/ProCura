@@ -11,26 +11,40 @@ import { useSettings } from '../../../../../../context/SettingsContext'
 import { useTranslation } from '../../../../../../i18n'
 import { convertMeasurement, formatNumber } from '../../../../../../utils/measurements'
 
-export default function Blood_Pressure() {
+export default function Blood_Pressure({ vitals, error }) {
     const { units } = useSettings()
     const { t } = useTranslation()
-    const pressure = (value) => value.split('/').map((reading) => formatNumber(
+    const systolic = vitals?.systolicBp
+    const diastolic = vitals?.diastolicBp
+    const hasSystolic = Number.isFinite(systolic)
+    const hasDiastolic = Number.isFinite(diastolic)
+    const pressure = (reading) => formatNumber(
         convertMeasurement(reading, 'bloodPressure', 'mmHg', units.bloodPressureUnit)
-    )).join('/')
+    )
+    const value = hasSystolic || hasDiastolic
+        ? `${hasSystolic ? pressure(systolic) : '—'}/${hasDiastolic ? pressure(diastolic) : '—'}`
+        : '—'
+    const hasCompleteReading = hasSystolic && hasDiastolic
+    const isNormal = hasCompleteReading
+        && systolic >= 90 && systolic <= 120
+        && diastolic >= 60 && diastolic <= 80
+
     return (
         
         <Section
         title={t('dashboard.bloodPressure')}
         logo={Blood_Pressure_icon}
-        positiveBadgeContent={t('dashboard.normal')}
+        positiveBadgeContent={hasCompleteReading && isNormal ? t('dashboard.normal') : undefined}
+        negativeBadgeContent={hasCompleteReading && !isNormal ? t('dashboard.abnormal') : undefined}
         curve={Blood_Pressure_Card_Curve}
         >
             <Vital 
-            value={pressure("120/90")}
+            value={value}
             unit={units.bloodPressureUnit}
-            normalMin={pressure("90/60")}
-            normalMax={pressure("120/80")}
+            normalMin={`${pressure(90)}/${pressure(60)}`}
+            normalMax={`${pressure(120)}/${pressure(80)}`}
             />
+            {error && <p className="dashboard-vitals-error" role="alert">{error}</p>}
         </Section>
 
     )
