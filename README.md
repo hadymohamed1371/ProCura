@@ -1,86 +1,94 @@
 # ProCura
 
-ProCura is a React application built with Vite. It currently includes a dashboard and a shared page layout.
-
-## Requirements
-
-- [Node.js](https://nodejs.org/) (npm is included)
-- [Git](https://git-scm.com/)
-- [GitHub CLI](https://cli.github.com/) for creating pull requests from the command line (optional)
-
-## Get started
-
-Clone the repository, install its dependencies, and start the development server:
-
-```powershell
-git clone https://github.com/hadymohamed1371/ProCura.git
-cd ProCura
-npm install
-npm run dev
-```
-
-Vite prints the local URL in the terminal. To check a production build or run the linter:
-
-```powershell
-npm run build
-npm run lint
-```
+ProCura is a health-record and screening application with a React frontend, an Express/MongoDB API, and optional machine-learning services. Screening results are informational and are not medical diagnoses.
 
 ## Project structure
 
 ```text
 ProCura/
-├── index.html
-├── package.json
-├── package-lock.json
-├── vite.config.js
-└── src/
-    ├── App.jsx
-    ├── App.css
-    ├── index.css
-    ├── main.jsx
-    ├── assets/
-    │   ├── icons/
-    │   ├── images/
-    │   └── logos/
-    ├── components/
-    │   ├── Layout/
-    │   │   └── Layout.jsx
-    │   └── Navbar.jsx
-    └── pages/
-        ├── dashboard/
-        │   ├── Dashboard.jsx
-        │   └── Dashboard.css
-        └── profile_info/
-            └── Profile_Info.jsx
+├── Backend/       Express API, MongoDB integration, and ML integration
+│   └── MLAIM/     Machine-learning models and inference services
+├── Frontend/      React application built with Vite
+└── docs/          Project and technical documentation
 ```
 
-- `src/main.jsx` starts the React application.
-- `src/App.jsx` defines the application routes.
-- `src/components/` contains reusable interface components and the shared layout.
-- `src/pages/` contains page-level components.
-- `src/assets/` contains images, logos, and icons.
+See [Backend/README.md](Backend/README.md) for API, ML-service, and deployment details, and [docs/README.md](docs/README.md) for the documentation index.
 
-## Create a branch, push changes, and open a pull request
+## Requirements
 
-Run these commands from the repository directory in PowerShell, Command Prompt, or another terminal. Start from the latest `main` branch and replace the example branch name and commit message with ones that describe your changes.
+- Node.js 22 LTS and npm
+- MongoDB for the backend
+- Python only when running the optional ML inference services
+
+## Run locally
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/hadymohamed1371/ProCura.git
+cd ProCura
+```
+
+Configure the backend environment file, then start MongoDB and the API. Review `Backend/.env.example` and replace its placeholder database credentials and JWT secret with strong, unique values:
+
+```powershell
+Copy-Item Backend/.env.example Backend/.env
+cd Backend
+npm ci
+npm run dev
+```
+
+From the repository root, open a second terminal and start the frontend:
+
+```powershell
+cd Frontend
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite (normally `http://localhost:5173`). During development, Vite proxies `/api` requests to the backend at `http://localhost:5000`. The backend health endpoint is `http://localhost:5000/api/health`.
+
+The frontend can be configured with `VITE_API_BASE_URL` in `Frontend/.env.local` if the API is hosted at a different origin. Values prefixed with `VITE_` are included in browser code: never put passwords, API keys, or other secrets in frontend environment variables.
+
+Some disease predictions require the optional ML service. Follow the setup instructions in [Backend/README.md](Backend/README.md). MongoDB and the API are required for account and patient-record features.
+
+## Checks
+
+From the repository root, run backend tests:
+
+```powershell
+cd Backend
+npm test
+```
+
+From the repository root, build and lint the frontend:
+
+```powershell
+cd Frontend
+npm ci
+npm run lint
+npm run build
+```
+
+## Security and sensitive data
+
+- Keep real credentials in local environment files or your deployment platform's secret manager. Commit only example files such as `.env.example`; never commit passwords, tokens, private keys, or production connection strings.
+- Use synthetic data for development and testing. Patient health information is sensitive; do not add real patient records, database files, or uploads to the repository.
+- Use HTTPS for deployed services, restrict database and API access, and set production CORS origins explicitly.
+- The root `.gitignore` helps prevent common local secrets and generated files from being staged. Git ignores do not affect files already tracked or remove secrets from commit history. If a credential was committed, revoke or rotate it immediately.
+
+Before committing, review `git status` and stage only the intended files.
+
+## Contributing
+
+Create a feature branch from the latest `main`, commit focused changes, and open a pull request targeting `main`:
 
 ```powershell
 git switch main
 git pull origin main
 git switch -c feature/short-description
-
-# After making your changes:
 git status
-git add .
+git add <intended-files>
 git commit -m "Describe your changes"
 git push -u origin feature/short-description
 ```
-
-If you have authenticated with GitHub CLI (`gh auth login`), create a pull request targeting `main`:
-
-```powershell
-gh pr create --base main --title "Describe your changes" --body "Summarize what changed and why."
-```
-
-Alternatively, after pushing your branch, open the repository on GitHub and use the prompt to create a pull request. Select `main` as the base branch and your feature branch as the compare branch.
