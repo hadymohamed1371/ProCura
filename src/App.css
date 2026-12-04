@@ -124,3 +124,134 @@ html[data-theme="dark"] .cardiovascular-profile-notice,
 html[data-theme="dark"] .heart-profile-notice {
     background-color: var(--color-soft-surface);
 }
+
+html[data-theme="dark"] .auth-layout-container {
+    background: var(--color-app-background);
+}
+
+html[data-theme="dark"] .landing-hero-wrapper {
+    background:
+        radial-gradient(circle at 10% 25%, rgb(76 148 234 / 22%), transparent 35%),
+        radial-gradient(circle at 90% 20%, rgb(184 181 255 / 18%), transparent 35%),
+        radial-gradient(circle at 65% 85%, rgb(126 212 186 / 12%), transparent 30%),
+        var(--color-app-background);
+}
+
+html[data-theme="dark"] .landing-navbar {
+    background: rgb(24 29 54 / 82%);
+    border-color: var(--color-input-border);
+}
+
+html[data-theme="dark"] .subtitle,
+html[data-theme="dark"] .about-description,
+html[data-theme="dark"] .features-description {
+    color: var(--color-secondary-text);
+}
+
+html[data-theme="dark"] .about-container {
+    background-color: rgb(24 29 54 / 55%);
+}
+
+html[data-theme="dark"] .about-label,
+html[data-theme="dark"] .features-label {
+    background-color: var(--color-soft-surface);
+}
+
+html[data-theme="dark"] .floating-card,
+html[data-theme="dark"] .feature-card,
+html[data-theme="dark"] .features-container .section-body {
+    background-color: var(--color-surface) !important;
+    border-color: var(--color-input-border);
+}
+
+html[data-theme="dark"] .floating-card h4 {
+    color: var(--color-primary-text);
+}
+
+html[data-theme="dark"] .floating-card p {
+    color: var(--color-secondary-text);
+}
+
+html[data-theme="dark"] .features-container {
+    background-color: var(--color-soft-surface);
+}
+
+html[data-theme="dark"] .footer {
+    background-color: var(--color-surface);
+}
+
+html[data-theme="dark"] .footer-about p,
+html[data-theme="dark"] .footer-column h3,
+html[data-theme="dark"] .footer-column ul li a,
+html[data-theme="dark"] .footer-bottom p {
+    color: var(--color-primary-text);
+}
+
+html[data-theme="dark"] .footer-bottom {
+    border-color: var(--color-input-border);
+}
+
+html[data-theme="dark"] .signin-shapes,
+html[data-theme="dark"] .signup-shapes {
+    fill: var(--color-soft-surface);
+}
+
+html[data-theme="dark"] .signin-card,
+html[data-theme="dark"] .signup-card {
+    background-color: var(--color-surface);
+    box-shadow: 0 8px 28px rgb(0 0 0 / 35%);
+}
+
+html[data-theme="dark"] .signin-tabs,
+html[data-theme="dark"] .signup-tabs {
+    border-color: var(--color-input-border);
+}
+
+html[data-theme="dark"] .signin-tabs button,
+html[data-theme="dark"] .signup-tabs button {
+    color: var(--color-secondary-text);
+}
+
+html[data-theme="dark"] .signin-tabs button.active,
+html[data-theme="dark"] .signup-tabs button.active,
+html[data-theme="dark"] .signin-heading h2,
+html[data-theme="dark"] .signup-heading h2,
+html[data-theme="dark"] .signin-field label,
+html[data-theme="dark"] .signup-field label,
+html[data-theme="dark"] .auth-form-label,
+html[data-theme="dark"] .signin-remember,
+html[data-theme="dark"] .signin-forgot {
+    color: var(--color-primary-text);
+}
+
+html[data-theme="dark"] .signin-heading p,
+html[data-theme="dark"] .signup-heading p,
+html[data-theme="dark"] .signin-footer,
+html[data-theme="dark"] .signup-footer,
+html[data-theme="dark"] .signin-divider p,
+html[data-theme="dark"] .signup-divider p {
+    color: var(--color-secondary-text);
+}
+
+html[data-theme="dark"] .signin-field input,
+html[data-theme="dark"] .signup-form input,
+html[data-theme="dark"] .signup-form select,
+html[data-theme="dark"] .signin-form > input {
+    background-color: var(--color-input-background);
+    border-color: var(--color-input-border);
+    color: var(--color-primary-text);
+}
+
+html[data-theme="dark"] .signin-field input::placeholder,
+html[data-theme="dark"] .signup-form input::placeholder {
+    color: var(--color-secondary-text);
+}
+
+html[data-theme="dark"] .signup-form input[type="date"] {
+    color: var(--color-primary-text);
+}
+
+html[data-theme="dark"] .signin-divider span,
+html[data-theme="dark"] .signup-divider span {
+    background-color: var(--color-input-border);
+}
