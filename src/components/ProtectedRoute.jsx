@@ -38,7 +38,11 @@ export default function ProtectedRoute() {
     }
 
     if (status === 'unauthorized') {
-        return <Navigate to="/sign-in" replace state={{ from: location.pathname }} />
+        return <Navigate
+            to="/sign-in"
+            replace
+            state={{ from: location.pathname, authRequired: true }}
+        />
     }
 
     return <Outlet />

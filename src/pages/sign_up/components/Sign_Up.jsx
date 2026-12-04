@@ -10,6 +10,8 @@ import { apiRequest, clearAuth } from '../../../lib/api'
 import { useTranslation } from '../../../i18n'
 import Eye_Closed from "../../../assets/icons/eye-slash.svg"
 import Eye_Open from "../../../assets/icons/eye.svg"
+import { getAgeFromDateOfBirth } from '../../../utils/age'
+
 export default function Sign_Up() {
 
     const navigate = useNavigate()
@@ -32,6 +34,13 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
         const email = formData.get('email')
         const dateOfBirth = formData.get('dateOfBirth')
         const gender = formData.get('gender')
+        const age = getAgeFromDateOfBirth(dateOfBirth)
+
+        if (age === null || age < 5 || age > 120) {
+            setError(t('auth.invalidAge'))
+            return
+        }
+
         if (password !== confirmPassword) {
             setError(t('auth.passwordsDoNotMatch'))
             return

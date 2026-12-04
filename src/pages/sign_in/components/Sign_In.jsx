@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 import '../stylesheets/Sign_In.css'
 
@@ -16,6 +16,7 @@ import Eye_Open from "../../../assets/icons/eye.svg"
 export default function Sign_In() {
 
     const navigate = useNavigate()
+    const location = useLocation()
     const { t } = useTranslation()
 
     const [rememberMe, setRememberMe] = useState(false)
@@ -176,7 +177,11 @@ export default function Sign_In() {
         
                             </div>
         
-                            {error && <p role="alert" style={{ color: '#b91c1c', margin: 0 }}>{error}</p>}
+                            {(error || (location.state?.authRequired && t('auth.signInRequired'))) && (
+                                <p role="alert" style={{ color: '#b91c1c', margin: 0 }}>
+                                    {error || t('auth.signInRequired')}
+                                </p>
+                            )}
                             <button type="submit" className="signin-submit" disabled={submitting}>
                                 {submitting ? t('auth.signingIn') : t('auth.signIn')}
                             </button>

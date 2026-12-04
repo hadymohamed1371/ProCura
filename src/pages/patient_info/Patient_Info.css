@@ -61,6 +61,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.patient-info-error {
+    flex-basis: 100%;
+    margin: 0;
+    color: #b91c1c;
+    text-align: center;
 }
 
 .input-fields-container {

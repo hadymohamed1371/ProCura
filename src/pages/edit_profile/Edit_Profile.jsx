@@ -22,6 +22,7 @@ import { apiRequest } from '../../lib/api'
 import { useSettings } from '../../context/SettingsContext'
 import { useTranslation } from '../../i18n'
 import { convertMeasurement, unitForSystem } from '../../utils/measurements'
+import { getAgeFromDateOfBirth } from '../../utils/age'
 
 const MIN_HEIGHT_CM = 50
 const MIN_WEIGHT_KG = 5
@@ -145,6 +146,13 @@ export default function Edit_Profile() {
     const handleSubmit = async (event) => {
         event.preventDefault()
         setError('')
+        if (profile.dateOfBirth) {
+            const age = getAgeFromDateOfBirth(profile.dateOfBirth)
+            if (age === null || age < 5 || age > 120) {
+                setError(t('auth.invalidAge'))
+                return
+            }
+        }
         setSubmitting(true)
         const token = localStorage.getItem('authToken')
         try {
