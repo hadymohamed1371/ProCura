@@ -37,6 +37,18 @@ test("registration rejects invalid profile gender values", () => {
   assert.equal(result.success, false);
 });
 
+test("registration ignores a caller-supplied privileged role", () => {
+  const result = registrationSchema.safeParse({
+    name: "Test User",
+    email: "test@example.com",
+    password: "a-very-secure-password",
+    role: "admin",
+  });
+
+  assert.equal(result.success, true);
+  assert.equal(result.data.role, undefined);
+});
+
 test("forgot password normalizes email and reset schema validates token and password", () => {
   const token = "a".repeat(64);
   const forgot = forgotPasswordSchema.safeParse({ email: "  User@Example.com " });

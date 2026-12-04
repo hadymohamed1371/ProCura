@@ -13,7 +13,6 @@ const credentialsSchema = z.object({
   name: z.string().trim().min(2).max(100).optional(),
   email: z.email().transform((value) => value.toLowerCase()),
   password: z.string().min(12).max(128),
-  role: z.enum(["patient", "clinician", "admin"]).optional(),
 });
 export const registrationSchema = credentialsSchema.extend({
   name: z.string().trim().min(2).max(100),
@@ -96,7 +95,7 @@ router.post("/register", async (req, res, next) => {
     const user = new User({
       name: data.name,
       email: data.email,
-      role: data.role ?? "patient",
+      role: "patient",
       profile: data.profile,
     });
     await user.setPassword(data.password);
@@ -112,7 +111,7 @@ router.post("/register", async (req, res, next) => {
 
 router.post("/login", async (req, res, next) => {
   try {
-    const data = credentialsSchema.omit({ name: true, role: true }).parse(req.body);
+    const data = credentialsSchema.omit({ name: true }).parse(req.body);
     const user = await User.findOne({ email: data.email }).select("+passwordHash");
     if (!user || !(await user.verifyPassword(data.password))) {
       return res.status(401).json({ error: "Invalid email or password" });
