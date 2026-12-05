@@ -72,7 +72,17 @@ export default function Disease_Prediction_Dashboard({
                 const patient = patients.find((item) =>
                     (item._id ?? item.id) === savedPatientId
                 ) ?? patients[0]
-                const assessments = patient?.riskAssessments ?? []
+                let assessments = patient?.riskAssessments ?? []
+                const patientId = patient?._id ?? patient?.id
+                if (patientId) {
+                    const { predictions } = await apiRequest(
+                        `/patients/${patientId}/predictions/${diseaseType}`,
+                        { token },
+                    )
+                    if (Array.isArray(predictions) && predictions.length > 0) {
+                        assessments = predictions
+                    }
+                }
                 const predictionHistory = assessments
                     .filter((assessment) => assessment.type === diseaseType)
                     .map((assessment) => {

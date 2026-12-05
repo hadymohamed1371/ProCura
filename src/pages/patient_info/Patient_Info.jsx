@@ -4,19 +4,24 @@ import './Patient_Info.css'
 import Disease_Navbar from '../../components/disease_navbar/components/Disease_Navbar'
 import Section from '../../components/section/components/Section'
 import Button from '../../components/button/components/Button'
-import { Outlet, useNavigate } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import { apiRequest } from '../../lib/api'
 import { useSettings } from '../../context/SettingsContext'
 import { useTranslation } from '../../i18n'
 import { convertMeasurement, unitForSystem } from '../../utils/measurements'
+import {
+    getPatientInputDiseaseType,
+    removeDiseaseNameFromError,
+} from '../../utils/disease-predictions'
 
 export default function Patient_Info({ onSave }) {
     const { units } = useSettings()
     const { t } = useTranslation()
-    const navigate = useNavigate()
+    const { pathname } = useLocation()
     const [formValues, setFormValues] = useState({})
     const [saving, setSaving] = useState(false)
     const [error, setError] = useState('')
+    const activeDiseaseType = getPatientInputDiseaseType(pathname)
 
     const handleInputChange = (event) => {
         const { name, value } = event.target
@@ -29,6 +34,11 @@ export default function Patient_Info({ onSave }) {
     const handleSubmit = async (event) => {
         event.preventDefault()
         setError('')
+
+        if (!activeDiseaseType) {
+            setError(t('patientInfo.unknownDisease'))
+            return
+        }
 
         const form = event.currentTarget
         const invalidNumericInput = Array.from(
@@ -155,33 +165,20 @@ export default function Patient_Info({ onSave }) {
             onSave?.(formValues)
 
             try {
-                const predictionResult = await apiRequest(`/patients/${patientId}/evaluate`, {
+                await apiRequest(`/patients/${patientId}/evaluate`, {
                     method: 'POST',
                     token,
                     body: JSON.stringify({
-                        type: ['general', 'cardiovascular', 'heart', 'copd', 'diabetes', 'liver'],
+                        type: activeDiseaseType,
                     }),
                 })
-                if (predictionResult.errors?.length) {
-                    const predictionErrors = predictionResult.errors
-                        .map(({ type, status, error, details }) => {
-                            const missingFeatures = Array.isArray(details)
-                                ? details
-                                : Array.isArray(details?.missing_features)
-                                    ? details.missing_features
-                                    : []
-                            const missingFeatureNote = missingFeatures.length > 0
-                                ? ` (${missingFeatures.join(', ')})`
-                                : ''
-                            return `${type} (HTTP ${status}): ${error}${missingFeatureNote}`
-                        })
-                        .join(', ')
-                    setError(t('patientInfo.predictionsUnavailableDetailed', {
-                        errors: predictionErrors,
-                    }))
-                }
             } catch (predictionError) {
-                setError(`Patient data was saved, but prediction refresh failed: ${predictionError.message}`)
+                setError(t('patientInfo.predictionRefreshFailed', {
+                    message: removeDiseaseNameFromError(
+                        predictionError.message,
+                        activeDiseaseType,
+                    ),
+                }))
             }
         } catch (requestError) {
             setError(requestError.message)
@@ -189,7 +186,6 @@ export default function Patient_Info({ onSave }) {
             return
         }
         setSaving(false)
-        navigate('/patient-info/cardiovascular')
     }
 
   return (

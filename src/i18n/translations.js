@@ -164,9 +164,8 @@ const en = {
   'patientInfo.cardioNoticeTitle': 'General cardiovascular Information',
   'patientInfo.cardioNotice': 'Your general cardiovascular information is already available in your Profile. You can visit your Profile to view or update these details.',
   'patientInfo.goToProfile': 'Go to Profile',
-  'patientInfo.predictionsUnavailable': 'Patient data was saved, but predictions are unavailable for: {types}.',
-  'patientInfo.predictionsUnavailableDetailed': 'Patient data was saved, but these predictions failed: {errors}.',
-  'patientInfo.predictionRefreshFailed': 'Patient data was saved, but prediction refresh failed: {message}',
+  'patientInfo.predictionRefreshFailed': 'Patient data was saved, but prediction failed: {message}',
+  'patientInfo.unknownDisease': 'Could not identify the current disease. Select a disease page and try again.',
   'dashboard.noPatientRecords': 'The API response did not include patient records.',
   'graph.predictionScore': 'Prediction score',
 
@@ -581,9 +580,8 @@ const ar = {
   'patientInfo.cardioNoticeTitle': 'معلومات القلب والأوعية الدموية العامة',
   'patientInfo.cardioNotice': 'معلومات القلب والأوعية الدموية العامة موجودة بالفعل في ملفك الشخصي. يمكنك فتح الملف الشخصي لعرضها أو تحديثها.',
   'patientInfo.goToProfile': 'الانتقال إلى الملف الشخصي',
-  'patientInfo.predictionsUnavailable': 'تم حفظ بيانات المريض، لكن التنبؤات غير متاحة لهذه الأنواع: {types}.',
-  'patientInfo.predictionsUnavailableDetailed': 'تم حفظ بيانات المريض، لكن فشلت التنبؤات التالية: {errors}.',
-  'patientInfo.predictionRefreshFailed': 'تم حفظ بيانات المريض، لكن تحديث التنبؤات فشل: {message}',
+  'patientInfo.predictionRefreshFailed': 'تم حفظ بيانات المريض، لكن فشل التنبؤ: {message}',
+  'patientInfo.unknownDisease': 'تعذّر تحديد المرض الحالي. اختر صفحة مرض وحاول مرة أخرى.',
   'dashboard.noPatientRecords': 'استجابة الخادم لم تتضمن سجلات مرضى.',
   'graph.predictionScore': 'درجة التنبؤ',
 
