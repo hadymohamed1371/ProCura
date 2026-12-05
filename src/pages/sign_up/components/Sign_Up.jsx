@@ -36,8 +36,12 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
         const gender = formData.get('gender')
         const age = getAgeFromDateOfBirth(dateOfBirth)
 
-        if (age === null || age < 5 || age > 120) {
+        if (age === null || age > 120) {
             setError(t('auth.invalidAge'))
+            return
+        }
+        if (age < 18) {
+            setError(t('auth.minimumAge'))
             return
         }
 

@@ -163,10 +163,22 @@ export default function Patient_Info({ onSave }) {
                     }),
                 })
                 if (predictionResult.errors?.length) {
-                    const unavailableTypes = predictionResult.errors
-                        .map(({ type }) => type)
+                    const predictionErrors = predictionResult.errors
+                        .map(({ type, status, error, details }) => {
+                            const missingFeatures = Array.isArray(details)
+                                ? details
+                                : Array.isArray(details?.missing_features)
+                                    ? details.missing_features
+                                    : []
+                            const missingFeatureNote = missingFeatures.length > 0
+                                ? ` (${missingFeatures.join(', ')})`
+                                : ''
+                            return `${type} (HTTP ${status}): ${error}${missingFeatureNote}`
+                        })
                         .join(', ')
-                    setError(`Patient data was saved, but predictions are unavailable for: ${unavailableTypes}.`)
+                    setError(t('patientInfo.predictionsUnavailableDetailed', {
+                        errors: predictionErrors,
+                    }))
                 }
             } catch (predictionError) {
                 setError(`Patient data was saved, but prediction refresh failed: ${predictionError.message}`)
