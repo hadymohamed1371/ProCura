@@ -208,7 +208,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
             name="password"
             placeholder={t('auth.passwordPlaceholder')}
             autoComplete="new-password"
-            minLength="12"
+            minLength="8"
             required
         />
 
@@ -239,7 +239,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
             name="confirmPassword"
             placeholder={t('auth.confirmPasswordPlaceholder')}
             autoComplete="new-password"
-            minLength="12"
+            minLength="8"
             required
         />
 
