@@ -127,7 +127,7 @@ export default function Patient_Info({ onSave }) {
                 clinical: {
                     diabetes: profile.medicalCondition === 'Diabetes',
                     hypertension: profile.medicalCondition === 'Hypertension',
-                    smokingStatus: profile.smokingStatus === 'Yes' ? 'current' : 'never',
+                    smokingStatus: profile.smokingStatus === 'Yes' ? 'current' : 'unknown',
                     labValues,
                 },
             }
