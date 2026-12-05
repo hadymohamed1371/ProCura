@@ -8,7 +8,7 @@ export default defineConfig({
     allowedHosts: ['pickup-vienna-continued-won.trycloudflare.com'],
     proxy: {
       '/api': {
-        target: 'https://vercelpro-production.up.railway.app',
+        target:'http://localhost:5000', // 'https://vercelpro-production.up.railway.app',
         changeOrigin: true,
       },
     },

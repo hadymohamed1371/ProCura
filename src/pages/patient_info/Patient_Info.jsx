@@ -21,10 +21,13 @@ export default function Patient_Info({ onSave }) {
     const [formValues, setFormValues] = useState({})
     const [saving, setSaving] = useState(false)
     const [error, setError] = useState('')
+    const [success, setSuccess] = useState('')
     const activeDiseaseType = getPatientInputDiseaseType(pathname)
 
     const handleInputChange = (event) => {
         const { name, value } = event.target
+        setError('')
+        setSuccess('')
         setFormValues((currentValues) => ({
         ...currentValues,
         [name]: value,
@@ -34,6 +37,7 @@ export default function Patient_Info({ onSave }) {
     const handleSubmit = async (event) => {
         event.preventDefault()
         setError('')
+        setSuccess('')
 
         if (!activeDiseaseType) {
             setError(t('patientInfo.unknownDisease'))
@@ -163,6 +167,7 @@ export default function Patient_Info({ onSave }) {
             }
             localStorage.setItem('procuraPatientId', patientId)
             onSave?.(formValues)
+            setSuccess(t('patientInfo.dataSavedSuccessfully'))
 
             try {
                 await apiRequest(`/patients/${patientId}/evaluate`, {
@@ -172,6 +177,7 @@ export default function Patient_Info({ onSave }) {
                         type: activeDiseaseType,
                     }),
                 })
+                setSuccess(t('patientInfo.predictionMeasuredSuccessfully'))
             } catch (predictionError) {
                 setError(t('patientInfo.predictionRefreshFailed', {
                     message: removeDiseaseNameFromError(
@@ -217,6 +223,7 @@ export default function Patient_Info({ onSave }) {
                             disabled={saving}
                             />
                             {error && <p className="patient-info-error" role='alert'>{error}</p>}
+                            {success && <p className="patient-info-success" role='status'>{success}</p>}
                             
                         </div>
                     </Section>
