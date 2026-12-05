@@ -18,6 +18,7 @@ import Heart from './pages/dashboard/subpages/heart/components/Heart'
 import Liver from './pages/dashboard/subpages/liver/components/Liver'
 
 import Patient_Info from './pages/patient_info/Patient_Info'
+import Patient_History from './pages/patient_history/Patient_History'
 import Cardiovascular_Input from './pages/patient_info/subpages/Cardiovascular_Input'
 import Chronic_Obstructive_Pulmonary_Input from './pages/patient_info/subpages/Chronic_Obstructive_Pulmonary_Input'
 import Diabetes_Input from './pages/patient_info/subpages/Diabetes_Input'
@@ -60,6 +61,7 @@ function App() {
                         <Route path='heart' element={<Heart_Input />} />
                         <Route path='liver' element={<Liver_Input />} />
                     </Route>
+                    <Route path='/patient-history' element={<Patient_History />} />
 
                     <Route path='/settings' element={<Settings />} />
                     

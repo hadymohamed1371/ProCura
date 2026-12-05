@@ -41,6 +41,11 @@ export default function Navbar() {
                     {t('nav.patientInfo')}
                 </p>
             </NavLink>
+            <NavLink to='/patient-history' className={navLinkClass}>
+                <p className="nav-link">
+                    {t('nav.patientHistory')}
+                </p>
+            </NavLink>
             <NavLink to='/settings' className={navLinkClass}>
                 <img src={Settings_Nav_logo} className="nav-icon" alt="" />
                 <p className="nav-link">
