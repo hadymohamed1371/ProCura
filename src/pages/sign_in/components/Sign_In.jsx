@@ -13,11 +13,18 @@ import { apiRequest, clearAuth } from '../../../lib/api'
 import { useTranslation } from '../../../i18n'
 import Eye_Closed from "../../../assets/icons/eye-slash.svg"
 import Eye_Open from "../../../assets/icons/eye.svg"
+import Eye_Closed_Dark from "../../../assets/icons/eye-slash_darkmode.svg"
+import Eye_Open_Dark from "../../../assets/icons/eye_darkmode.svg"
+import { useSettings } from '../../../context/SettingsContext'
 export default function Sign_In() {
 
     const navigate = useNavigate()
     const location = useLocation()
     const { t } = useTranslation()
+    const { theme } = useSettings()
+    const isDarkTheme = theme.toLowerCase() === 'dark'
+    const eyeClosedIcon = isDarkTheme ? Eye_Closed_Dark : Eye_Closed
+    const eyeOpenIcon = isDarkTheme ? Eye_Open_Dark : Eye_Open
 
     const [rememberMe, setRememberMe] = useState(false)
 
@@ -149,7 +156,7 @@ export default function Sign_In() {
             onClick={() => setShowPassword(!showPassword)}
         >
             <img
-                src={showPassword ? Eye_Open : Eye_Closed}
+                src={showPassword ? eyeOpenIcon : eyeClosedIcon}
                 alt={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
             />
         </button>

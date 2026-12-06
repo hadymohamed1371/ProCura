@@ -1,9 +1,9 @@
 
 import React from 'react'
-import Section from '../../../components/section/components/Section';
+import Section from '../../../../components/section/components/Section';
 import { useOutletContext } from 'react-router-dom';
-import General_Health_Input from '../sections/General_Health_Input';
-import './Liver_Input.css';
+import General_Health_Input from '../../sections/components/General_Health_Input';
+import '../stylesheets/Liver_Input.css';
 
 export default function Liver_Input() {
     const { formValues, handleInputChange } = useOutletContext()

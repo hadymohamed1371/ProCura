@@ -1,22 +1,23 @@
 
-@import '../../../App.css';
-@import '../Patient_Info.css';
+@import '../../../../App.css';
+@import '../../Patient_Info.css';
 
-.cardiovascular-input-page {
+.heart-input-page {
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.cardiovascular-input-page > * {
+.heart-input-page > * {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
 }
 
 
-.cardiovascular-section-grid {
+
+.heart-section-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -24,26 +25,26 @@
     align-items: stretch;
 }
 
-.cardiovascular-cholesterol-column {
+.heart-cholesterol-column {
     min-width: 0;
     width: 100%;
 }
 
-.cardiovascular-input-page .input-fields-container {
+.heart-input-page .input-fields-container {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     width: 100%;
 }
 
-.cardiovascular-input-page .input-container {
+.heart-input-page .input-container {
     display: flex;
     flex-direction: column;
     gap: 5px;
     min-width: 0;
 }
 
-.cardiovascular-input-page .label-input {
+.heart-input-page .label-input {
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -51,14 +52,14 @@
     min-width: 0;
 }
 
-.cardiovascular-input-page .input-label {
+.heart-input-page .input-label {
     font-family: 'Inter', sans-serif;
     font-size: 16px;
     font-weight: 700;
     color: var(--color-blue);
 }
 
-.cardiovascular-input-page .input-field {
+.heart-input-page .input-field {
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -69,7 +70,7 @@
     font-size: 16px;
 }
 
-.cardiovascular-input-page .description {
+.heart-input-page .description {
     font-family: 'Inter', sans-serif;
     font-size: 13px;
     font-weight: 400;
@@ -77,7 +78,7 @@
     margin-top: 5px;
     line-height: 1.6;
 }
-.cardiovascular-input-page .normal-range {
+.heart-input-page .normal-range {
     display: inline-block;
     margin-top: 6px;
     padding: 3px 8px;
@@ -89,8 +90,9 @@
     line-height: 1.6;
 }
 
+/* General Health Information Notice */
 
-.cardiovascular-profile-notice {
+.heart-profile-notice {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -103,32 +105,32 @@
     box-sizing: border-box;
 }
 
-.cardiovascular-notice-icon {
+.heart-notice-icon {
     font-size: 23px;
     color: #2878bd;
     flex-shrink: 0;
 }
 
-.cardiovascular-notice-content {
+.heart-notice-content {
     min-width: 0;
     flex: 1;
 }
 
-.cardiovascular-notice-content h3 {
+.heart-notice-content h3 {
     margin: 0 0 6px;
     font-size: 15px;
     font-weight: 700;
     color: #245b87;
 }
 
-.cardiovascular-notice-content p {
+.heart-notice-content p {
     margin: 0 0 12px;
     font-size: 13px;
     line-height: 1.5;
     color: #52677a;
 }
 
-.cardiovascular-profile-button {
+.heart-profile-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -144,17 +146,18 @@
     transition: 0.3s;
 }
 
-.cardiovascular-profile-button:hover {
+.heart-profile-button:hover {
     background: #1c5f98;
 }
 
 
-.cardiovascular-general-health {
+
+.heart-general-health {
     width: 100%;
     min-width: 0;
 }
 
-.cardiovascular-general-health .input-fields-container {
+.heart-general-health .input-fields-container {
     display: grid;
     grid-template-columns: repeat(
         auto-fit,
@@ -165,12 +168,13 @@
 }
 
 
+
 @media (max-width: 900px) {
-    .cardiovascular-section-grid {
+    .heart-section-grid {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .cardiovascular-profile-notice {
+    .heart-profile-notice {
         padding: 12px;
     }
 }

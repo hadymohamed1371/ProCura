@@ -32,3 +32,17 @@
     border-bottom-right-radius: 20px;
     margin-top: -10px;
 }
+
+.positive-highlight {
+    border: 10px;
+    border-style: solid;
+    border-radius: 30px;
+    border-color: var(--color-badge-positive-background);
+}
+
+.negative-highlight {
+    border: 10px;
+    border-style: solid;
+    border-radius: 30px;
+    border-color: var(--color-badge-negative-background);
+}

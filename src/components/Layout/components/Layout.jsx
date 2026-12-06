@@ -17,7 +17,7 @@ export default function Layout() {
         <div className='layout-container'>
             
             <div className="navbar">
-            <Navbar />
+                <Navbar />
             </div>
 
             <main className='main-content'>
@@ -27,12 +27,13 @@ export default function Layout() {
             <div className='signout'>
                 <Button 
                 buttonContent={t('common.signOut')}
+                logoLeft={Sign_Out}
                 actionOnClick={() => {
                     clearAuth()
                     navigate("/", { replace: true })
                 }}
                 />
-             </div>
+            </div>
         </div>
     )
 }

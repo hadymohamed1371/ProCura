@@ -1,49 +1,53 @@
 
-import React from 'react'
-import { useOutletContext, useNavigate } from 'react-router-dom'
-import Section from '../../../components/section/components/Section'
-import General_Health_Input from '../sections/General_Health_Input'
-import './Cardiovascular_Input.css'
 
-export default function Cardiovascular_Input() {
+
+
+import React from 'react'
+import Section from '../../../../components/section/components/Section'
+import { useOutletContext, useNavigate } from 'react-router-dom'
+import General_Health_Input from '../../sections/components/General_Health_Input'
+import '../stylesheets/Heart_Input.css'
+
+export default function Heart_Input() {
     const { formValues, handleInputChange } = useOutletContext()
     const navigate = useNavigate()
 
     return (
-        <div className="cardiovascular-input-page">
+        <div className="heart-input-page">
 
-            <Section title="Cardiovascular">
+            <Section title="Heart">
 
-                <div className="cardiovascular-section-grid">
+                <div className="heart-section-grid">
 
-                    <div className="cardiovascular-cholesterol-column">
+                    
+                    <div className="heart-cholesterol-column">
 
                         <div className="input-fields-container">
 
                             <div className="input-container">
                                 <div className="label-input">
                                     <label
-                                        htmlFor="cardiovascular-cholesterol"
+                                        htmlFor="heart-cholesterol"
                                         className="input-label"
                                     >
-                                        Cholesterol:
+                                        Cholesterol Level:
                                     </label>
 
                                     <select
-                                        id="cardiovascular-cholesterol"
+                                        id="heart-cholesterol"
                                         name="cardiovascular:cholesterol"
                                         className="input-field"
                                         value={formValues['cardiovascular:cholesterol'] ?? ''}
                                         onChange={handleInputChange}
                                     >
-                                        <option value="">Select Cholesterol Level</option>
+                                        <option value="">Select cholesterol level</option>
                                         <option value="1">Normal</option>
-                                        <option value="2">Above Normal</option>
-                                        <option value="3">Well Above Normal</option>
+                                        <option value="2">Above normal</option>
+                                        <option value="3">Well above normal</option>
                                     </select>
                                 </div>
 
-                                <p className="description">
+                                                            <p className="description">
     A fatty substance essential for cell function. High levels
     may increase the risk of heart disease.
     <br />
@@ -56,26 +60,27 @@ export default function Cardiovascular_Input() {
                             <div className="input-container">
                                 <div className="label-input">
                                     <label
-                                        htmlFor="cardiovascular-gluc"
+                                        htmlFor="heart-glucose"
                                         className="input-label"
                                     >
                                         Glucose category:
                                     </label>
 
                                     <select
-                                        id="cardiovascular-gluc"
+                                        id="heart-glucose"
                                         name="cardiovascular:gluc"
                                         className="input-field"
                                         value={formValues['cardiovascular:gluc'] ?? ''}
                                         onChange={handleInputChange}
                                     >
-                                        <option value="">Select Glucose Level</option>
+                                        <option value="">Select glucose level</option>
                                         <option value="1">Normal</option>
-                                        <option value="2">Above Normal</option>
-                                        <option value="3">Well Above Normal</option>
+                                        <option value="2">Above normal</option>
+                                        <option value="3">Well above normal</option>
                                     </select>
                                 </div>
-                                    <p className="description">
+
+                                      <p className="description">
     Blood sugar provides energy to the body. High levels may
     indicate diabetes.
     <br />
@@ -83,31 +88,29 @@ export default function Cardiovascular_Input() {
         Normal fasting range: 70–99 mg/dL
     </span>
 </p>
-                                
                             </div>
 
                         </div>
                     </div>
 
-                    {/* Column 2: General Health Information */}
-                    <div className="cardiovascular-profile-notice">
+                    <div className="heart-profile-notice">
 
-                        <div className="cardiovascular-notice-icon">
+                        <div className="heart-notice-icon">
                             <i className="fa-solid fa-circle-info"></i>
                         </div>
 
-                        <div className="cardiovascular-notice-content">
-                            <h3>General cardiovascular Information</h3>
+                        <div className="heart-notice-content">
+                            <h3>General Heart Information</h3>
 
                             <p>
-                                Your general cardiovascular information is already
+                                Your general Heart information is already
                                 available in your Profile. You can visit your
                                 Profile to view or update these details.
                             </p>
 
                             <button
                                 type="button"
-                                className="cardiovascular-profile-button"
+                                className="heart-profile-button"
                                 onClick={() => navigate('/profile')}
                             >
                                 <i className="fa-solid fa-user"></i>
@@ -125,7 +128,7 @@ export default function Cardiovascular_Input() {
             <General_Health_Input
                 formValues={formValues}
                 onInputChange={handleInputChange}
-                className="cardiovascular-general-health"
+                className="heart-general-health"
             />
 
         </div>

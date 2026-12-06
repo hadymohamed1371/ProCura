@@ -6,6 +6,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import ProCura_logo_name from '../../../assets/logos/ProCura_logo_name.svg'
 import Dashboard_Nav_logo from '../../../assets/icons/Dashboard_Nav_logo.svg'
 import Patient_Info_Nav_logo from '../../../assets/icons/Patient_Info_Nav_logo.svg'
+import Patient_History_Nav_logo from '../../../assets/icons/Patient_History_Nav_logo.svg'
 import Settings_Nav_logo from '../../../assets/icons/Settings_Nav_logo.svg'
 import Profile_Nav_logo from '../../../assets/icons/Profile_Nav_logo.svg'
 import ProCura_logo from '../../../assets/logos/ProCura_logo.svg'
@@ -42,6 +43,7 @@ export default function Navbar() {
                 </p>
             </NavLink>
             <NavLink to='/patient-history' className={navLinkClass}>
+                <img src={Patient_History_Nav_logo} className="nav-icon" alt="" /> 
                 <p className="nav-link">
                     {t('nav.patientHistory')}
                 </p>

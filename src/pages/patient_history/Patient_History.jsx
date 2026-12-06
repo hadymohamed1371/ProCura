@@ -5,7 +5,8 @@ import Section from '../../components/section/components/Section'
 import { apiRequest, getAuthToken } from '../../lib/api'
 import { useTranslation } from '../../i18n'
 import './Patient_History.css'
-import Disease_Navbar from '../../components/disease_navbar/components/Disease_Navbar'
+import Patient_History_Page_Title_logo from '../../assets/icons/Patient_History_Page_Title_logo.svg'
+import Head_Title from '../../components/head_title/components/Head_Title'
 
 
 const diseaseTypes = ['cardiovascular', 'copd', 'diabetes', 'heart', 'liver', 'general']
@@ -140,10 +141,13 @@ export default function Patient_History() {
 
     return (
         <div className="patient-history-page">
-            <header className="patient-history-heading">
-                <h1>{t('patientHistory.title')}</h1>
-                <p>{t('patientHistory.subtitle')}</p>
-            </header>
+
+            <Head_Title
+                title={t('patientHistory.title')}
+                pageTitle={true}
+                subtitle={t('patientHistory.subtitle')}
+                logo={Patient_History_Page_Title_logo}
+            />
 
             {error && <p className="patient-history-error" role="alert">{error}</p>}
             {loading ? (

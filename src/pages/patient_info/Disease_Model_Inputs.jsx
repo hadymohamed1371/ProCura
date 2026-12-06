@@ -1,6 +1,6 @@
 import React from 'react'
 import { useOutletContext } from 'react-router-dom'
-import Section from '../../../components/section/components/Section'
+import Section from '../../components/section/components/Section'
 
 const cardiovascularInputs = [
     {name: 'age', label: 'Age (years)', description: 'Patient age in years.', min: 1, max: 120, step: 1},

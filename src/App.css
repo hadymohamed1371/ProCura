@@ -17,7 +17,7 @@
     --color-secondary-text: #383573;
     --color-input-background: #ffffff;
     --color-input-border: #cccccc;
-    --color-soft-surface: #eef0ff;
+    --color-soft-surface: #DCE8FC;
 
     font-family: "Inter", sans-serif;
 
@@ -69,7 +69,7 @@ html[data-theme="dark"] body {
 }
 
 html[data-theme="dark"] .layout-container {
-    background: var(--color-app-background);
+    background-image: var(--color-app-background);
 }
 
 html[data-theme="dark"] .section-body,

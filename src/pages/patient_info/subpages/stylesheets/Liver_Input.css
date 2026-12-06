@@ -1,54 +1,49 @@
+@import '../../../../App.css';
+@import '../../Patient_Info.css';
 
-@import '../../../App.css';
-@import '../Patient_Info.css';
-.diabetes-input-page {
+.liver-input-page {
     width: 100%;
-}
-
-.diabetes-sections-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 12px;
-    width: 100%;
-    align-items: stretch;
 }
 
-.diabetes-sections-grid > * {
+.liver-input-page > * {
     width: 100%;
-    height: 100%;
     min-width: 0;
     box-sizing: border-box;
 }
 
-.diabetes-sections-grid .input-fields-container {
+.liver-input-page .input-fields-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 450px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr));
     gap: 20px;
     width: 100%;
 }
 
-.diabetes-sections-grid .input-container {
+.liver-input-page .input-container {
     display: flex;
     flex-direction: column;
     gap: 5px;
     min-width: 0;
 }
 
-.diabetes-sections-grid .label-input {
+.liver-input-page .label-input {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    width: 100%;
     min-width: 0;
 }
 
-.diabetes-sections-grid .input-label {
+.liver-input-page .input-label {
     font-family: 'Inter', sans-serif;
     font-size: 16px;
     font-weight: 700;
     color: var(--color-blue);
 }
 
-.diabetes-sections-grid .input-field {
+.liver-input-page .input-field {
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
@@ -58,16 +53,15 @@
     font-size: 16px;
 }
 
-.diabetes-sections-grid .description {
+.liver-input-page .description {
     font-family: 'Inter', sans-serif;
     font-size: 13px;
     font-weight: 400;
     color: rgba(0, 0, 0, 0.6);
     margin-top: 5px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
-
-.diabetes-sections-grid .normal-range {
+.liver-input-page .normal-range {
     display: inline-block;
     margin-top: 6px;
     padding: 3px 8px;
@@ -76,12 +70,14 @@
     border-radius: 5px;
     font-size: 13px;
     font-weight: 600;
-    line-height: 1.6;
+    line-height: 1.7;}
+
+.liver-general-health {
+    width: 100%;
 }
 
-.diabetes-general-health {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    margin-top: 12px;
-}
+/* @media (max-width: 600px) {
+    .liver-input-page .input-fields-container {
+        grid-template-columns: 1fr;
+    }
+} */

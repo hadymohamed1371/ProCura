@@ -5,10 +5,11 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    allowedHosts: ['pickup-vienna-continued-won.trycloudflare.com'],
+    host: '0.0.0.0',
+    allowedHosts: ['travesti-manor-retention-eugene.trycloudflare.com'],
     proxy: {
       '/api': {
-        target:'http://localhost:5000', // 'https://vercelpro-production.up.railway.app',
+        target: 'https://vercelpro-production.up.railway.app',
         changeOrigin: true,
       },
     },
