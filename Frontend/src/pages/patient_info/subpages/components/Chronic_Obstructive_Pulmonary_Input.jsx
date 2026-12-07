@@ -147,10 +147,10 @@
 // }
 
 import React from 'react'
-import Section from '../../../components/section/components/Section'
+import Section from '../../../../components/section/components/Section'
 import { useOutletContext } from 'react-router-dom'
-import General_Health_Input from '../sections/General_Health_Input'
-import './Chronic_Obstructive_Pulmonary_Input.css'
+import General_Health_Input from '../../sections/components/General_Health_Input'
+import '../stylesheets/Chronic_Obstructive_Pulmonary_Input.css'
 
 export default function Chronic_Obstructive_Pulmonary_Input() {
     const { formValues, handleInputChange } = useOutletContext()

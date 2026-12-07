@@ -77,8 +77,8 @@
     width: 100%;
     margin-top: 25px;
 } */
-@import '../../../App.css';
-@import '../Patient_Info.css';
+@import '../../../../App.css';
+@import '../../Patient_Info.css';
 
 .copd-input-page {
     width: 100%;
