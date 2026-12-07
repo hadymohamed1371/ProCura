@@ -18,14 +18,16 @@ import Activity_Icon from '../../assets/icons/Profile_ActivityLevel.svg'
 import Smoking_Icon from '../../assets/icons/Profile_Smoking_Health.svg'
 import Alcohol_Icon from '../../assets/icons/Profile_Alcohol_Health.svg'
 import Medical_Condition_Icon from '../../assets/icons/Profile_Medical_Health.svg'
-import { apiRequest } from '../../lib/api'
+import { apiRequest, getAuthToken } from '../../lib/api'
 import { useSettings } from '../../context/SettingsContext'
 import { useTranslation } from '../../i18n'
 import { convertMeasurement, unitForSystem } from '../../utils/measurements'
 import { getAgeFromDateOfBirth } from '../../utils/age'
 
-const MIN_HEIGHT_CM = 50
-const MIN_WEIGHT_KG = 5
+const MIN_HEIGHT_CM = 120
+const MAX_HEIGHT_CM = 220
+const MIN_WEIGHT_KG = 40
+const MAX_WEIGHT_KG = 180
 const MAX_UPLOAD_FILE_SIZE = 8 * 1024 * 1024
 const MAX_PROFILE_IMAGE_BYTES = 512 * 1024
 const SUPPORTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
@@ -106,20 +108,21 @@ export default function Edit_Profile() {
     const navigate = useNavigate()
     const [profileImage, setProfileImage] = useState('')
     const [profile, setProfile] = useState({
-        name: 'name', email: 'email', city: 'Alexandria', country: 'Egypt',
+        name: '', email: '', city: '', country: '',
         dateOfBirth: '', gender: 'Female', height: '', weight: '',
         activityLevel: 'Moderate', smokingStatus: 'No', alcoholStatus: 'No',
         medicalCondition: 'None',
     })
     const [submitting, setSubmitting] = useState(false)
     const [uploading, setUploading] = useState(false)
-    const [error, setError] = useState('')
+    const [profileLoading, setProfileLoading] = useState(() => Boolean(getAuthToken()))
+    const [error, setError] = useState(() => getAuthToken() ? '' : t('dashboard.signInRequired'))
 
     const heightUnit = unitLabel(unitForSystem('height', units.unitSystem))
     const weightUnit = unitLabel(unitForSystem('weight', units.unitSystem))
 
     useEffect(() => {
-        const token = localStorage.getItem('authToken')
+        const token = getAuthToken()
         if (!token) return
         apiRequest('/auth/me', { token })
             .then(({ user }) => {
@@ -128,8 +131,8 @@ export default function Edit_Profile() {
                 setProfile({
                     name: user.name ?? '',
                     email: user.email ?? '',
-                    city: p.city ?? 'Alexandria',
-                    country: p.country ?? 'Egypt',
+                    city: p.city ?? '',
+                    country: p.country ?? '',
                     dateOfBirth: p.dateOfBirth ? p.dateOfBirth.slice(0, 10) : '',
                     gender: p.gender ?? 'Female',
                     height: p.heightCm ?? '',
@@ -141,7 +144,8 @@ export default function Edit_Profile() {
                 })
             })
             .catch((requestError) => setError(requestError.message))
-    }, [])
+            .finally(() => setProfileLoading(false))
+    }, [t])
 
     const handleSubmit = async (event) => {
         event.preventDefault()
@@ -157,8 +161,12 @@ export default function Edit_Profile() {
                 return
             }
         }
+        const token = getAuthToken()
+        if (!token) {
+            setError(t('dashboard.signInRequired'))
+            return
+        }
         setSubmitting(true)
-        const token = localStorage.getItem('authToken')
         try {
             const result = await apiRequest('/auth/me', {
                 method: 'PUT',
@@ -310,7 +318,7 @@ export default function Edit_Profile() {
         buttonContent={t('common.save')}
         appearance='default'
         type='submit'
-        disabled={submitting || uploading}
+        disabled={submitting || uploading || profileLoading}
     />
 
     <Button
@@ -381,6 +389,9 @@ export default function Edit_Profile() {
                                     min={units.unitSystem === 'Imperial'
                                         ? convertMeasurement(MIN_HEIGHT_CM, 'height', 'cm', 'in')
                                         : MIN_HEIGHT_CM}
+                                    max={units.unitSystem === 'Imperial'
+                                        ? convertMeasurement(MAX_HEIGHT_CM, 'height', 'cm', 'in')
+                                        : MAX_HEIGHT_CM}
                                     step='0.1'
                                     value={profile.height === '' ? '' : units.unitSystem === 'Imperial'
                                         ? convertMeasurement(profile.height, 'height', 'cm', 'in').toFixed(1)
@@ -412,6 +423,9 @@ export default function Edit_Profile() {
                                     min={units.unitSystem === 'Imperial'
                                         ? convertMeasurement(MIN_WEIGHT_KG, 'weight', 'kg', 'lbs')
                                         : MIN_WEIGHT_KG}
+                                    max={units.unitSystem === 'Imperial'
+                                        ? convertMeasurement(MAX_WEIGHT_KG, 'weight', 'kg', 'lbs')
+                                        : MAX_WEIGHT_KG}
                                     step='0.1'
                                     value={profile.weight === '' ? '' : units.unitSystem === 'Imperial'
                                         ? convertMeasurement(profile.weight, 'weight', 'kg', 'lbs').toFixed(1)

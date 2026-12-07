@@ -151,19 +151,21 @@ import Section from '../../../../components/section/components/Section'
 import { useOutletContext } from 'react-router-dom'
 import General_Health_Input from '../../sections/components/General_Health_Input'
 import '../stylesheets/Chronic_Obstructive_Pulmonary_Input.css'
+import { useTranslation } from '../../../../i18n'
 
 export default function Chronic_Obstructive_Pulmonary_Input() {
     const { formValues, handleInputChange } = useOutletContext()
+    const { t } = useTranslation()
 
     return (
         <div className="copd-input-page">
 
-            <Section title="Chronic Obstructive Pulmonary">
+            <Section title={t('dashboard.copd')}>
                 <div className="input-fields-container">
 
                     <div className="input-container">
                         <div className="label-input">
-                            <label htmlFor="copd-bmi" className="input-label">BMI:</label>
+                            <label htmlFor="copd-bmi" className="input-label">{t('patientHistory.bmi')}:</label>
                             <input
                                 type="number"
                                 min="10"
@@ -171,24 +173,24 @@ export default function Chronic_Obstructive_Pulmonary_Input() {
                                 step="0.1"
                                 id="copd-bmi"
                                 name="copd:BMI"
-                                placeholder="Enter Your BMI"
+                                placeholder={t('patientInfo.bmiPlaceholder')}
                                 className="input-field"
                                 value={formValues['copd:BMI'] ?? ''}
                                 onChange={handleInputChange}
                             />
                         </div>
                         <p className="description">
-    Body Mass Index measures body fat based on height and weight.
+    {t('patientInfo.bmiMeasurementDesc')}
     <br />
     <span className="normal-range">
-        Normal BMI: 18.5–24.9 kg/m²
+        {t('patientInfo.normalBmiRange')}
     </span>
 </p>
                     </div>
 
                     <div className="input-container">
                         <div className="label-input">
-                            <label htmlFor="copd-smokday2" className="input-label">Smoking Frequency:</label>
+                            <label htmlFor="copd-smokday2" className="input-label">{t('patientInfo.smokingFrequency')}:</label>
                             <select
                                 id="copd-smokday2"
                                 name="copd:SMOKDAY2"
@@ -196,22 +198,21 @@ export default function Chronic_Obstructive_Pulmonary_Input() {
                                 value={formValues['copd:SMOKDAY2'] ?? ''}
                                 onChange={handleInputChange}
                             >
-                                <option value="">Select Smoking Frequency</option>
-                                <option value="0">Never Smoked</option>
-                                <option value="1">Every Day</option>
-                                <option value="2">Some Days</option>
-                                <option value="3">Not at All / Former Smoker</option>
+                                <option value="">{t('options.selectSmokingFrequency')}</option>
+                                <option value="0">{t('patientInfo.neverSmoked')}</option>
+                                <option value="1">{t('patientInfo.everyDay')}</option>
+                                <option value="2">{t('patientInfo.someDays')}</option>
+                                <option value="3">{t('patientInfo.notAtAllFormerSmoker')}</option>
                             </select>
                         </div>
                        <p className="description">
-    Indicates how often the patient smokes. Smoking is a major
-    risk factor for COPD and lung damage.
+    {t('patientInfo.smokingFrequencyDesc')}
 </p>
                     </div>
 
                     <div className="input-container">
                         <div className="label-input">
-                            <label htmlFor="copd-smoke100" className="input-label">Smoked 100 Cigarettes:</label>
+                            <label htmlFor="copd-smoke100" className="input-label">{t('patientInfo.smoked100Cigarettes')}:</label>
                             <select
                                 id="copd-smoke100"
                                 name="copd:SMOKE100"
@@ -219,20 +220,19 @@ export default function Chronic_Obstructive_Pulmonary_Input() {
                                 value={formValues['copd:SMOKE100'] ?? ''}
                                 onChange={handleInputChange}
                             >
-                                <option value="">Select an Option</option>
-                                <option value="1">Yes</option>
-                                <option value="2">No</option>
+                                <option value="">{t('options.selectOption')}</option>
+                                <option value="1">{t('common.yes')}</option>
+                                <option value="2">{t('common.no')}</option>
                             </select>
                         </div>
                         <p className="description">
-    Identifies whether the patient has smoked at least 100
-    cigarettes throughout their lifetime.
+    {t('patientInfo.smoked100CigarettesDesc')}
 </p>
                     </div>
 
                     <div className="input-container">
                         <div className="label-input">
-                            <label htmlFor="copd-exerany2" className="input-label">Physical Activity:</label>
+                            <label htmlFor="copd-exerany2" className="input-label">{t('profile.activityLevel')}:</label>
                             <select
                                 id="copd-exerany2"
                                 name="copd:EXERANY2"
@@ -240,25 +240,23 @@ export default function Chronic_Obstructive_Pulmonary_Input() {
                                 value={formValues['copd:EXERANY2'] ?? ''}
                                 onChange={handleInputChange}
                             >
-                                <option value="">Select an Option</option>
-                                <option value="1">Yes</option>
-                                <option value="2">No</option>
+                                <option value="">{t('options.selectOption')}</option>
+                                <option value="1">{t('common.yes')}</option>
+                                <option value="2">{t('common.no')}</option>
                             </select>
                         </div>
                        <p className="description">
-    Measures whether the patient has exercised in the past
-    30 days. Regular activity helps improve lung function
-    and physical endurance.
+    {t('patientInfo.physicalActivityDesc')}
     <br />
     <span className="normal-range">
-        Recommended: At least 150 minutes of moderate activity weekly.
+        {t('patientInfo.physicalActivityRecommendation')}
     </span>
 </p>
                     </div>
 
                     <div className="input-container">
                         <div className="label-input">
-                            <label htmlFor="copd-genhlth" className="input-label">General Health:</label>
+                            <label htmlFor="copd-genhlth" className="input-label">{t('dashboard.generalHealth')}:</label>
                             <select
                                 id="copd-genhlth"
                                 name="copd:GENHLTH"
@@ -266,17 +264,16 @@ export default function Chronic_Obstructive_Pulmonary_Input() {
                                 value={formValues['copd:GENHLTH'] ?? ''}
                                 onChange={handleInputChange}
                             >
-                                <option value="">Select General Health</option>
-                                <option value="1">Excellent</option>
-                                <option value="2">Very Good</option>
-                                <option value="3">Good</option>
-                                <option value="4">Fair</option>
-                                <option value="5">Poor</option>
+                                <option value="">{t('options.selectGeneralHealth')}</option>
+                                <option value="1">{t('patientInfo.excellent')}</option>
+                                <option value="2">{t('patientInfo.veryGood')}</option>
+                                <option value="3">{t('patientInfo.good')}</option>
+                                <option value="4">{t('patientInfo.fair')}</option>
+                                <option value="5">{t('patientInfo.poor')}</option>
                             </select>
                         </div>
                        <p className="description">
-    Reflects the patient's self-reported overall health,
-    ranging from excellent to poor.
+    {t('patientInfo.generalHealthSelfReportDesc')}
 </p>
                     </div>
 

@@ -15,7 +15,7 @@ import Get_started_image from "../../../../assets/images/Get_started_image.png"
 
 
 
-import ProCura_banner from "../../../../assets/logos/ProCura_banner.svg"
+import ProCura_banner from "../../../../assets/logos/Procura_Banner.svg"
 
 
 

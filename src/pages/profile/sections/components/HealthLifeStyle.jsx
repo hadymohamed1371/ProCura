@@ -6,7 +6,7 @@ import Profile_ActivityLevel from "../../../../assets/icons/Profile_ActivityLeve
 import Profile_Smoking_Health from "../../../../assets/icons/Profile_Smoking_Health.svg";
 import Profile_Alcohol_Health from "../../../../assets/icons/Profile_Alcohol_Health.svg";
 import Profile_Medical_Health from "../../../../assets/icons/Profile_Medical_Health.svg"
-import { apiRequest } from '../../../../lib/api'
+import { apiRequest, getAuthToken } from '../../../../lib/api'
 import { useTranslation } from '../../../../i18n'
 import { enumLabel } from '../../../../i18n/enums'
 
@@ -20,7 +20,7 @@ export default function HealthLifeStyle() {
     });
 
 useEffect(() => {
-  const token = localStorage.getItem('authToken')
+  const token = getAuthToken()
   if (!token) return
   apiRequest('/auth/me', { token })
     .then(({ user }) => {
@@ -32,7 +32,7 @@ useEffect(() => {
         medicalCondition: p.medicalCondition ?? 'None',
       })
     })
-    .catch(() => {})
+    .catch((error) => console.error('Failed to load profile health details:', error))
 }, []);
     return (
          <div className='health-section'>

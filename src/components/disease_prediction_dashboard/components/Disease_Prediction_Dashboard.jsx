@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react'
 import Section from '../../section/components/Section'
 import Graph from '../../graph/components/Graph'
 import Vital from '../../vital/components/Vital'
-import { apiRequest } from '../../../lib/api'
+import { apiRequest, getAuthToken } from '../../../lib/api'
 import { useTranslation } from '../../../i18n'
 
 const riskWarnings = {
@@ -55,7 +55,7 @@ export default function Disease_Prediction_Dashboard({
         async function loadPredictionHistory() {
             setLoading(true)
             setError('')
-            const token = localStorage.getItem('authToken') ?? sessionStorage.getItem('authToken')
+            const token = getAuthToken()
             if (!token) {
                 if (isMounted) {
                     setError(t('dashboard.signInRequired'))
@@ -137,7 +137,9 @@ export default function Disease_Prediction_Dashboard({
         ? t('dashboard.liverScoreNote')
         : isCopdRelativeScore
             ? t('dashboard.copdRelativeNote')
-            : null
+            : diseaseType === 'general'
+                ? t('dashboard.generalRuleNote')
+                : null
     const emptyMessage = loading
         ? t('dashboard.loadingHistory')
         : error || t('dashboard.noPrediction')

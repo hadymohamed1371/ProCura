@@ -7,11 +7,12 @@ export function getAuthToken() {
 export function clearAuth() {
     localStorage.removeItem('authToken')
     localStorage.removeItem('authUser')
+    localStorage.removeItem('procuraPatientId')
     sessionStorage.removeItem('authToken')
     sessionStorage.removeItem('authUser')
 }
 
-export async function apiRequest(path, {token, ...options} = {}) {
+export async function apiRequest(path, {token = getAuthToken(), ...options} = {}) {
     const headers = new Headers(options.headers)
     if (options.body && !(options.body instanceof FormData)) {
         headers.set('Content-Type', 'application/json')

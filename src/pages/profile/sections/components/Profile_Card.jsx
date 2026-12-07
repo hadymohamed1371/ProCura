@@ -5,7 +5,7 @@ import Button from "../../../../components/button/components/Button.jsx"
 import { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import Pen from '../../../../assets/icons/Pen.svg'
-import { apiRequest } from '../../../../lib/api.js'
+import { apiRequest, getAuthToken } from '../../../../lib/api.js'
 import Profile_Page_Title_logo from '../../../../assets/icons/Profile_Page_Title_logo.svg'
 import { useTranslation } from '../../../../i18n/index.js'
 
@@ -22,7 +22,7 @@ export default function Profile_Card() {
     });
 
     useEffect(() => {
-        const token = localStorage.getItem('authToken')
+        const token = getAuthToken()
         if (!token) return
         apiRequest('/auth/me', { token })
             .then(({ user }) => setProfile({
@@ -31,7 +31,7 @@ export default function Profile_Card() {
                 location: [user.profile?.city, user.profile?.country].filter(Boolean).join(', '),
                 image: user.profile?.image || Profile_Page_Title_logo,
             }))
-            .catch(() => {})
+            .catch((error) => console.error('Failed to load profile card:', error))
     }, []);
 
   return (

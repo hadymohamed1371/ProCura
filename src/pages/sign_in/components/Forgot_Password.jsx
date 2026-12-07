@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import '../stylesheets/Sign_In.css'
-import ProCura_banner from '../../../assets/logos/ProCura_banner.svg'
+import ProCura_banner from '../../../assets/logos/Procura_Banner.svg'
 import { apiRequest } from '../../../lib/api'
 
 export default function Forgot_Password() {

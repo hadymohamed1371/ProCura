@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 import '../stylesheets/Sign_In.css'
-import ProCura_banner from '../../../assets/logos/ProCura_banner.svg'
+import ProCura_banner from '../../../assets/logos/Procura_Banner.svg'
 import { apiRequest } from '../../../lib/api'
 
 export default function Reset_Password() {
@@ -55,7 +55,7 @@ export default function Reset_Password() {
                 <section className='signin-card password-reset-card'>
                     <div className='signin-heading'>
                         <h2>Reset your password</h2>
-                        <p>Choose a new password with at least 12 characters.</p>
+                        <p>Choose a new password with at least 8 characters.</p>
                     </div>
 
                     {!token && (
@@ -84,7 +84,7 @@ export default function Reset_Password() {
                                 id='new-password'
                                 type='password'
                                 autoComplete='new-password'
-                                minLength={12}
+                                minLength={8}
                                 maxLength={128}
                                 value={password}
                                 onChange={(event) => setPassword(event.target.value)}
@@ -95,7 +95,7 @@ export default function Reset_Password() {
                                 id='confirm-password'
                                 type='password'
                                 autoComplete='new-password'
-                                minLength={12}
+                                minLength={8}
                                 maxLength={128}
                                 value={confirmPassword}
                                 onChange={(event) => setConfirmPassword(event.target.value)}

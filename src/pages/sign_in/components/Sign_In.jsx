@@ -8,7 +8,7 @@ import ProCura_logo from '../../../assets/logos/Procura_Logo.svg'
 import About from '../../landing/sections/components/About'
 import Features from '../../landing/sections/components/Features'
 import Footer from '../../../components/footer/components/Footer'
-import ProCura_banner from "../../../assets/logos/ProCura_banner.svg"
+import ProCura_banner from "../../../assets/logos/Procura_Banner.svg"
 import { apiRequest, clearAuth } from '../../../lib/api'
 import { useTranslation } from '../../../i18n'
 import Eye_Closed from "../../../assets/icons/eye-slash.svg"
