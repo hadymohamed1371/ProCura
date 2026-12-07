@@ -23,6 +23,7 @@ export default function Heart_Rate({ vitals }) {
         positiveBadgeContent={hasReading && isNormal ? t('dashboard.normal') : undefined}
         negativeBadgeContent={hasReading && !isNormal ? t('dashboard.abnormal') : undefined}
         curve={Heart_Rate_Card_Curve}
+        highlight={hasReading && isNormal ? 'positive' : hasReading && !isNormal ? 'negative' : undefined}
         >
             <Vital 
             value={hasReading ? heartRate : '—'}

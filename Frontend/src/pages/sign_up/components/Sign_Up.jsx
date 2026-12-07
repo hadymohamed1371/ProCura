@@ -10,12 +10,19 @@ import { apiRequest, clearAuth } from '../../../lib/api'
 import { useTranslation } from '../../../i18n'
 import Eye_Closed from "../../../assets/icons/eye-slash.svg"
 import Eye_Open from "../../../assets/icons/eye.svg"
+import Eye_Closed_Dark from "../../../assets/icons/eye-slash_darkmode.svg"
+import Eye_Open_Dark from "../../../assets/icons/eye_darkmode.svg"
 import { getAgeFromDateOfBirth } from '../../../utils/age'
+import { useSettings } from '../../../context/SettingsContext'
 
 export default function Sign_Up() {
 
     const navigate = useNavigate()
     const { t } = useTranslation()
+    const { theme } = useSettings()
+    const isDarkTheme = theme.toLowerCase() === 'dark'
+    const eyeClosedIcon = isDarkTheme ? Eye_Closed_Dark : Eye_Closed
+    const eyeOpenIcon = isDarkTheme ? Eye_Open_Dark : Eye_Open
 
     const [error, setError] = React.useState('')
     const [submitting, setSubmitting] = React.useState(false)
@@ -36,8 +43,12 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
         const gender = formData.get('gender')
         const age = getAgeFromDateOfBirth(dateOfBirth)
 
-        if (age === null || age < 5 || age > 120) {
+        if (age === null || age > 120) {
             setError(t('auth.invalidAge'))
+            return
+        }
+        if (age < 18) {
+            setError(t('auth.minimumAge'))
             return
         }
 
@@ -204,7 +215,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
             name="password"
             placeholder={t('auth.passwordPlaceholder')}
             autoComplete="new-password"
-            minLength="12"
+            minLength="8"
             required
         />
 
@@ -214,7 +225,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
             onClick={() => setShowPassword(!showPassword)}
         >
             <img
-                src={showPassword ? Eye_Open : Eye_Closed}
+                src={showPassword ? eyeOpenIcon : eyeClosedIcon}
                 alt={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
             />
         </button>
@@ -235,7 +246,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
             name="confirmPassword"
             placeholder={t('auth.confirmPasswordPlaceholder')}
             autoComplete="new-password"
-            minLength="12"
+            minLength="8"
             required
         />
 
@@ -245,7 +256,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
         >
             <img
-                src={showConfirmPassword ? Eye_Open : Eye_Closed}
+                src={showConfirmPassword ? eyeOpenIcon : eyeClosedIcon}
                 alt={showConfirmPassword ? t('auth.hidePassword') : t('auth.showPassword')}
             />
         </button>

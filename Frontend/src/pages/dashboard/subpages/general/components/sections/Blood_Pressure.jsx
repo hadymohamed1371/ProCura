@@ -37,6 +37,7 @@ export default function Blood_Pressure({ vitals, error }) {
         positiveBadgeContent={hasCompleteReading && isNormal ? t('dashboard.normal') : undefined}
         negativeBadgeContent={hasCompleteReading && !isNormal ? t('dashboard.abnormal') : undefined}
         curve={Blood_Pressure_Card_Curve}
+        highlight={hasCompleteReading && isNormal ? 'positive' : hasCompleteReading && !isNormal ? 'negative' : undefined}
         >
             <Vital 
             value={value}

@@ -148,8 +148,12 @@ export default function Edit_Profile() {
         setError('')
         if (profile.dateOfBirth) {
             const age = getAgeFromDateOfBirth(profile.dateOfBirth)
-            if (age === null || age < 5 || age > 120) {
+            if (age === null || age > 120) {
                 setError(t('auth.invalidAge'))
+                return
+            }
+            if (age < 18) {
+                setError(t('auth.minimumAge'))
                 return
             }
         }
@@ -339,6 +343,7 @@ export default function Edit_Profile() {
                                     id='date-of-birth'
                                     name='date-of-birth'
                                     onClick={openDatePicker}
+                                    required
                                     value={profile.dateOfBirth}
                                     onChange={(event) => setProfile((current) => ({ ...current, dateOfBirth: event.target.value }))}
                                 />
