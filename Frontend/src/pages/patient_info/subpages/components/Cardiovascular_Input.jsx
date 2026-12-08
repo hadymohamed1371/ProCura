@@ -2,17 +2,19 @@
 import React from 'react'
 import { useOutletContext, useNavigate } from 'react-router-dom'
 import Section from '../../../../components/section/components/Section'
+import General_Health_Input from '../../sections/components/General_Health_Input'
 import '../stylesheets/Cardiovascular_Input.css'
-import Button from '../../../../components/button/components/Button'
+import { useTranslation } from '../../../../i18n'
 
 export default function Cardiovascular_Input() {
     const { formValues, handleInputChange } = useOutletContext()
     const navigate = useNavigate()
+    const { t } = useTranslation()
 
     return (
         <div className="cardiovascular-input-page">
 
-            <Section title="Cardiovascular">
+            <Section title={t('dashboard.cardiovascular')}>
 
                 <div className="cardiovascular-section-grid">
 
@@ -26,7 +28,7 @@ export default function Cardiovascular_Input() {
                                         htmlFor="cardiovascular-cholesterol"
                                         className="input-label"
                                     >
-                                        Cholesterol:
+                                        {t('patientInfo.cholesterol')}
                                     </label>
 
                                     <select
@@ -36,21 +38,20 @@ export default function Cardiovascular_Input() {
                                         value={formValues['cardiovascular:cholesterol'] ?? ''}
                                         onChange={handleInputChange}
                                     >
-                                        <option value="">Select Cholesterol Level</option>
-                                        <option value="1">Normal</option>
-                                        <option value="2">Above Normal</option>
-                                        <option value="3">Well Above Normal</option>
+                                        <option value="">{t('options.selectCholesterol')}</option>
+                                        <option value="1">{t('options.normal')}</option>
+                                        <option value="2">{t('options.aboveNormal')}</option>
+                                        <option value="3">{t('options.wellAboveNormal')}</option>
                                     </select>
                                 </div>
 
                                 <p className="description">
-                                    A fatty substance essential for cell function. High levels
-                                    may increase the risk of heart disease.
-                                    <br />
-                                    <span className="normal-range">
-                                        Desirable level: Below 200 mg/dL
-                                    </span>
-                                </p>
+    {t('patientInfo.cholesterolDesc')}
+    <br />
+    <span className="normal-range">
+        {t('patientInfo.desirableCholesterolRange')}
+    </span>
+</p>
                             </div>
 
                             <div className="input-container">
@@ -59,7 +60,7 @@ export default function Cardiovascular_Input() {
                                         htmlFor="cardiovascular-gluc"
                                         className="input-label"
                                     >
-                                        Glucose category:
+                                        {t('patientInfo.glucoseCategory')}
                                     </label>
 
                                     <select
@@ -69,21 +70,20 @@ export default function Cardiovascular_Input() {
                                         value={formValues['cardiovascular:gluc'] ?? ''}
                                         onChange={handleInputChange}
                                     >
-                                        <option value="">Select Glucose Level</option>
-                                        <option value="1">Normal</option>
-                                        <option value="2">Above Normal</option>
-                                        <option value="3">Well Above Normal</option>
+                                        <option value="">{t('options.selectGlucose')}</option>
+                                        <option value="1">{t('options.normal')}</option>
+                                        <option value="2">{t('options.aboveNormal')}</option>
+                                        <option value="3">{t('options.wellAboveNormal')}</option>
                                     </select>
                                 </div>
                                     <p className="description">
-                                        Blood sugar provides energy to the body. High levels may
-                                        indicate diabetes.
-                                        <br />
-                                        <span className="normal-range">
-                                            Normal fasting range: 70–99 mg/dL
-                                        </span>
-                                    </p>
-                                
+    {t('patientInfo.glucoseDesc')}
+    <br />
+    <span className="normal-range">
+        {t('patientInfo.normalFastingGlucoseRange')}
+    </span>
+</p>
+
                             </div>
 
                         </div>
@@ -93,22 +93,30 @@ export default function Cardiovascular_Input() {
                     <div className="cardiovascular-profile-notice">
 
                         <div className="cardiovascular-notice-icon">
-                            <i className="fa-solid fa-circle-info"></i>
+                            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 11v5m0-8h.01" />
+                            </svg>
                         </div>
 
                         <div className="cardiovascular-notice-content">
-                            <h3>General cardiovascular Information</h3>
+                            <h3>{t('patientInfo.cardioNoticeTitle')}</h3>
 
                             <p>
-                                Your general cardiovascular information is already
-                                available in your Profile. You can visit your
-                                Profile to view or update these details.
+                                {t('patientInfo.cardioNotice')}
                             </p>
 
-                            <Button
-                                buttonContent={'Go to Profile'}
-                                actionOnClick={() => navigate('/profile')}
-                            />
+                            <button
+                                type="button"
+                                className="cardiovascular-profile-button"
+                                onClick={() => navigate('/profile')}
+                            >
+                                <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+                                    <circle cx="12" cy="7" r="4" />
+                                    <path d="M4 21a8 8 0 0 1 16 0z" />
+                                </svg>
+                                {t('patientInfo.goToProfile')}
+                            </button>
                         </div>
 
                     </div>
@@ -116,6 +124,13 @@ export default function Cardiovascular_Input() {
                 </div>
 
             </Section>
+
+            {/* General Health Data */}
+            <General_Health_Input
+                formValues={formValues}
+                onInputChange={handleInputChange}
+                className="cardiovascular-general-health"
+            />
 
         </div>
     )

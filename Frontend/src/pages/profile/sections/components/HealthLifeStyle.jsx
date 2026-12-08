@@ -6,7 +6,7 @@ import Profile_ActivityLevel from "../../../../assets/icons/Profile_ActivityLeve
 import Profile_Smoking_Health from "../../../../assets/icons/Profile_Smoking_Health.svg";
 import Profile_Alcohol_Health from "../../../../assets/icons/Profile_Alcohol_Health.svg";
 import Profile_Medical_Health from "../../../../assets/icons/Profile_Medical_Health.svg"
-import { apiRequest } from '../../../../lib/api'
+import { apiRequest, getAuthToken } from '../../../../lib/api'
 import { useTranslation } from '../../../../i18n'
 import { enumLabel } from '../../../../i18n/enums'
 
@@ -20,7 +20,7 @@ export default function HealthLifeStyle() {
     });
 
 useEffect(() => {
-  const token = localStorage.getItem('authToken')
+  const token = getAuthToken()
   if (!token) return
   apiRequest('/auth/me', { token })
     .then(({ user }) => {
@@ -32,7 +32,7 @@ useEffect(() => {
         medicalCondition: p.medicalCondition ?? 'None',
       })
     })
-    .catch(() => {})
+    .catch((error) => console.error('Failed to load profile health details:', error))
 }, []);
     return (
          <div className='health-section'>
@@ -45,7 +45,7 @@ useEffect(() => {
                                 <p>{enumLabel('activityLevel', profile.activityLevel, t)}</p>
                             </div>
                         </div>
-                
+
                         <div className="info-item">
                         <span>{t('profile.smoking')}</span>
                             <div className="info-value">
@@ -53,7 +53,7 @@ useEffect(() => {
                                 <p>{enumLabel('yesNo', profile.smokingStatus, t)}</p>
                             </div>
                         </div>
-                
+
                         <div className="info-item">
                         <span>{t('profile.alcohol')}</span>
                             <div className="info-value">
@@ -61,7 +61,7 @@ useEffect(() => {
                                 <p>{enumLabel('yesNo', profile.alcoholStatus, t)}</p>
                             </div>
                         </div>
-                
+
                         <div className="info-item">
                         <span>{t('profile.medicalConditions')}</span>
                             <div className="info-value">

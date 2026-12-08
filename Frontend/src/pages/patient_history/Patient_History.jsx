@@ -193,51 +193,49 @@ export default function Patient_History() {
                         </Link>
                     </Section>
 
-                    <div className="patient-history-predictions" data-no-page-swipe>
-                        <Section title={t('patientHistory.predictions')}>
-                            {historyErrors.map(({ type, error: historyError }) => (
-                                <p className="patient-history-error" role="alert" key={type}>
-                                    {t('patientHistory.diseaseLoadFailed', {
-                                        disease: t(diseaseLabelKeys[type]),
-                                        message: historyError,
-                                    })}
-                                </p>
-                            ))}
-                            {history.length === 0 ? (
-                                <p className="patient-history-empty">{t('patientHistory.noPredictions')}</p>
-                            ) : (
-                                <div className="patient-history-table-wrap">
-                                    <table className="patient-history-table">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col">{t('patientHistory.disease')}</th>
-                                                <th scope="col">{t('patientHistory.date')}</th>
-                                                <th scope="col">{t('patientHistory.score')}</th>
-                                                <th scope="col">{t('patientHistory.category')}</th>
-                                                <th scope="col">{t('patientHistory.modelVersion')}</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {history.map((prediction, index) => {
-                                                const evaluatedAt = new Date(prediction.evaluatedAt)
-                                                return (
-                                                    <tr key={`${prediction.type}-${prediction.modelVersion}-${evaluatedAt.getTime()}-${index}`}>
-                                                        <td>{t(diseaseLabelKeys[prediction.type])}</td>
-                                                        <td>{Number.isFinite(evaluatedAt.getTime())
-                                                            ? evaluatedAt.toLocaleString(dateLocale)
-                                                            : t('patientHistory.unavailable')}</td>
-                                                        <td>{formatScore(prediction, t)}</td>
-                                                        <td>{formatCategory(prediction, t)}</td>
-                                                        <td>{prediction.modelVersion || t('patientHistory.unavailable')}</td>
-                                                    </tr>
-                                                )
-                                            })}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            )}
-                        </Section>
-                    </div>
+                    <Section title={t('patientHistory.predictions')}>
+                        {historyErrors.map(({ type, error: historyError }) => (
+                            <p className="patient-history-error" role="alert" key={type}>
+                                {t('patientHistory.diseaseLoadFailed', {
+                                    disease: t(diseaseLabelKeys[type]),
+                                    message: historyError,
+                                })}
+                            </p>
+                        ))}
+                        {history.length === 0 ? (
+                            <p className="patient-history-empty">{t('patientHistory.noPredictions')}</p>
+                        ) : (
+                            <div className="patient-history-table-wrap">
+                                <table className="patient-history-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">{t('patientHistory.disease')}</th>
+                                            <th scope="col">{t('patientHistory.date')}</th>
+                                            <th scope="col">{t('patientHistory.score')}</th>
+                                            <th scope="col">{t('patientHistory.category')}</th>
+                                            <th scope="col">{t('patientHistory.modelVersion')}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {history.map((prediction, index) => {
+                                            const evaluatedAt = new Date(prediction.evaluatedAt)
+                                            return (
+                                                <tr key={`${prediction.type}-${prediction.modelVersion}-${evaluatedAt.getTime()}-${index}`}>
+                                                    <td>{t(diseaseLabelKeys[prediction.type])}</td>
+                                                    <td>{Number.isFinite(evaluatedAt.getTime())
+                                                        ? evaluatedAt.toLocaleString(dateLocale)
+                                                        : t('patientHistory.unavailable')}</td>
+                                                    <td>{formatScore(prediction, t)}</td>
+                                                    <td>{formatCategory(prediction, t)}</td>
+                                                    <td>{prediction.modelVersion || t('patientHistory.unavailable')}</td>
+                                                </tr>
+                                            )
+                                        })}
+                                    </tbody>
+                                </table>
+                            </div>
+                        )}
+                    </Section>
                 </div>
             )}
         </div>

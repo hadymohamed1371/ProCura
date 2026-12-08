@@ -1,5 +1,4 @@
-import React, { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
-import { flushSync } from "react-dom";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
 const SettingsContext = createContext(null);
 
@@ -15,17 +14,6 @@ const DEFAULT_UNITS = {
   bloodPressureUnit: "mmHg",
   bloodGlucoseUnit: "mg/dL",
 };
-
-function updateWithTransition(update) {
-  if (typeof document.startViewTransition === "function") {
-    document.startViewTransition(() => {
-      flushSync(update);
-    });
-    return;
-  }
-
-  update();
-}
 
 function readFromStorage(key, fallback) {
   try {
@@ -56,7 +44,7 @@ export function SettingsProvider({ children }) {
   );
   const [units, setUnits] = useState(readUnitsFromStorage);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEYS.language, language);
       const isArabic = language === "Arabic";
@@ -65,7 +53,7 @@ export function SettingsProvider({ children }) {
     } catch {}
   }, [language]);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEYS.theme, theme);
       document.documentElement.setAttribute("data-theme", theme.toLowerCase());
@@ -89,9 +77,9 @@ export function SettingsProvider({ children }) {
     <SettingsContext.Provider
       value={{
         language,
-        setLanguage: (value) => updateWithTransition(() => setLanguage(value)),
+        setLanguage,
         theme,
-        setTheme: (value) => updateWithTransition(() => setTheme(value)),
+        setTheme,
         units,
         setUnits,
         updateUnit,

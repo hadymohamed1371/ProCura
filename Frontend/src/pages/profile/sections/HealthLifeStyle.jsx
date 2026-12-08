@@ -45,7 +45,7 @@ useEffect(() => {
                                 <p>{enumLabel('activityLevel', profile.activityLevel, t)}</p>
                             </div>
                         </div>
-                
+
                         <div className="info-item">
                         <span>{t('profile.smoking')}</span>
                             <div className="info-value">
@@ -53,7 +53,7 @@ useEffect(() => {
                                 <p>{enumLabel('yesNo', profile.smokingStatus, t)}</p>
                             </div>
                         </div>
-                
+
                         <div className="info-item">
                         <span>{t('profile.alcohol')}</span>
                             <div className="info-value">
@@ -61,7 +61,7 @@ useEffect(() => {
                                 <p>{enumLabel('yesNo', profile.alcoholStatus, t)}</p>
                             </div>
                         </div>
-                
+
                         <div className="info-item">
                         <span>{t('profile.medicalConditions')}</span>
                             <div className="info-value">

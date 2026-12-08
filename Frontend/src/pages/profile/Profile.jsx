@@ -13,7 +13,7 @@ export default function Profile() {
 
     return (
         <div>
-            <Head_Title 
+            <Head_Title
             title={t('profile.title')}
             pageTitle={true}
             subtitle={t('profile.subtitle')}

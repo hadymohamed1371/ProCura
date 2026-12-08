@@ -18,7 +18,7 @@ export default function Profile_Card() {
         name: "",
         email: "",
         location: "",
-        image: "", 
+        image: "",
     });
 
     useEffect(() => {
@@ -39,7 +39,7 @@ export default function Profile_Card() {
         <div className="photo-details-container">
             <div className="photo-container">
 
-                <img src={profile.image || Profile_Page_Title_logo} alt={profile.name} />            
+                <img src={profile.image || Profile_Page_Title_logo} alt={profile.name} />
             </div>
 
             <div className="patient-details-container">
@@ -56,7 +56,7 @@ export default function Profile_Card() {
         </div>
 
         <div className="profile-button">
-            <Button 
+            <Button
             buttonContent={t('profile.editProfile')}
             logoLeft={Pen}
             actionOnClick={() => navigate('/profile/edit')}

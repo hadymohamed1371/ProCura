@@ -2,8 +2,6 @@
 @import '../../Layout/stylesheets/Layout.css';
 
 .navbar-container {
-    --navbar-background-image: url(../../../assets/images/Navbar_Background.svg);
-
     position: sticky;
     top: 24px;
     height: calc(100vh - 48px);
@@ -19,14 +17,10 @@
     border-radius: 20px;
     padding: 19px;
 
-    background-image: var(--navbar-background-image);
+    background-image: url(../../../assets/images/Navbar_Background.svg);
     background-repeat: no-repeat;
     background-position: bottom center;
     background-size: 100% auto;
-}
-
-html[data-theme="dark"] .navbar-container {
-    --navbar-background-image: url(../../../assets/images/Navbar_Background_Darkmode.svg);
 }
 
 .logo {
@@ -41,13 +35,13 @@ html[data-theme="dark"] .navbar-container {
     max-width: 100%;
     gap: 12px;
     padding: 8px 12px;
-    margin-inline-start: 0;
+    margin-left: 0;
     text-decoration: none;
-    transition: margin-inline-start 180ms ease;
+    transition: margin-left 180ms ease;
 }
 
 .nav-item:hover {
-    margin-inline-start: 8px;
+    margin-left: 8px;
 }
 
 .navbar-container a {
@@ -139,7 +133,7 @@ html[data-theme="dark"] .navbar-container {
     }
 
     .nav-item:hover {
-        margin-inline-start: 0;
+        margin-left: 0;
     }
 
     .nav-item-active {
@@ -182,7 +176,7 @@ html[data-theme="dark"] .navbar-container {
     }
 
     .nav-item:hover {
-        margin-inline-start: 0;
+        margin-left: 0;
     }
 
     .nav-item-active {
@@ -205,7 +199,7 @@ html[data-theme="dark"] .navbar-container {
     .navbar {
         position: fixed;
         inset-inline: var(--layout-padding-x);
-        bottom: calc(3 * var(--layout-padding-y));
+        bottom: calc(2 * var(--layout-padding-y));
         z-index: 1000;
         max-width: none;
         box-sizing: border-box;
@@ -230,6 +224,6 @@ html[data-theme="dark"] .navbar-container {
     }
 
     .navbar {
-        bottom: calc(3 * var(--layout-padding-y));
+        bottom: calc(2 * var(--layout-padding-y));
     }
 }

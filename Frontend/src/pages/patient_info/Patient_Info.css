@@ -1,77 +1,60 @@
 @import '../../App.css';
 
-.patient-info-container {
-    height: calc(100vh - var(--layout-padding-y) - var(--layout-padding-y));
-    min-height: 0;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
+.patient-info-container,
 .patient-info-form {
-    display: flex;
-    flex: 1;
-    min-height: 0;
     width: 100%;
 }
 
 .patient-info-grid {
+    /* Adjust this value to change the vertical gap between the top and save rows. */
     --patient-info-row-gap: 12px;
 
     display: grid;
-    flex: 1;
-    min-height: 0;
     grid-template-areas:
-        "dynamic general"
-        "save save";
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: minmax(0, 1fr) auto;
+        "top"
+        "save";
+    grid-template-columns: minmax(0, 1fr);
     row-gap: var(--patient-info-row-gap);
-    column-gap: 12px;
 }
 
 .patient-info-top-row {
-    display: contents;
+    --patient-info-column-gap: 12px;
+
+    grid-area: top;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    column-gap: var(--patient-info-column-gap);
+    min-width: 0;
+    width: 100%;
 }
 
 .patient-info-dynamic-cell {
-    grid-area: dynamic;
     min-width: 0;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    width: 100%;
+    display: flex;
 }
 
 .patient-info-general-cell {
-    grid-area: general;
     min-width: 0;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    width: 100%;
+    display: flex;
 }
 
 .patient-info-save-row {
     grid-area: save;
-    box-sizing: border-box;
     min-width: 0;
     width: 100%;
-    justify-self: stretch;
+}
+
+.patient-info-dynamic-cell > .section-body,
+.patient-info-general-cell > .section-body {
+    width: 100%;
+    flex: 1;
 }
 
 .patient-info-save-row > .section-body {
-    box-sizing: border-box;
-    max-width: none;
     width: 100%;
-}
-
-.patient-info-general-cell > .section-body {
-    width: 100%;
-    min-height: 100%;
-}
-
-.patient-info-dynamic-cell > * {
-    width: 100%;
-    min-width: 0;
 }
 
 .patient-info-save-content {
@@ -95,50 +78,6 @@
     color: #15803d;
     font-weight: 600;
     text-align: center;
-}
-
-@media (max-width: 768px),
-       (min-width: 769px) and (max-width: 1024px) and (orientation: portrait) {
-    .patient-info-container {
-        height: auto;
-    }
-
-    .patient-info-form {
-        display: block;
-        padding-bottom: calc(
-            180px + var(--mobile-navbar-height) +
-            var(--layout-padding-y) + var(--layout-padding-y) + 8px
-        );
-    }
-
-    .patient-info-grid {
-        grid-template-areas:
-            "general"
-            "dynamic";
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto;
-    }
-
-    .patient-info-dynamic-cell,
-    .patient-info-general-cell {
-        min-height: 0;
-        overflow: visible;
-    }
-
-    .patient-info-general-cell > .section-body {
-        min-height: 0;
-    }
-
-    .patient-info-save-row {
-        position: fixed;
-        inset-inline: var(--layout-padding-x);
-        width: auto;
-        bottom: calc(
-            var(--mobile-navbar-height) +
-            var(--layout-padding-y) + var(--layout-padding-y) + 8px
-        );
-        z-index: 1001;
-    }
 }
 
 .input-fields-container {
@@ -197,4 +136,17 @@
     font-weight: 300;
     color: black;
     margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+    .patient-info-top-row {
+        flex-direction: column;
+        row-gap: var(--patient-info-column-gap);
+    }
+
+    .patient-info-dynamic-cell,
+    .patient-info-general-cell {
+        flex-basis: auto;
+        width: 100%;
+    }
 }

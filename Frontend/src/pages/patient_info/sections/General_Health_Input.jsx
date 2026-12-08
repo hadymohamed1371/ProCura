@@ -6,8 +6,8 @@ import './General_Health_Input.css';
 export default function General_Health_Input({formValues, onInputChange, className=''}) {
     const { units } = useSettings()
     return (
-<div className={`patient-info-general-cell ${className}`}>      
-        <Section 
+<div className={`patient-info-general-cell ${className}`}>
+        <Section
             title="General Health Data"
             >
 
@@ -20,21 +20,21 @@ export default function General_Health_Input({formValues, onInputChange, classNa
                                 <input type="number" id="blood-pressure-diastolic" name="blood-pressure-diastolic" placeholder='Diastolic' aria-label="Diastolic blood pressure" className='mini-input-field' value={formValues['blood-pressure-diastolic'] ?? ''} onChange={onInputChange} />
                             </div>
                         </div>
-                        
+
                     </div>
                     <div className="input-container">
                         <div className="label-input">
                             <label htmlFor="heart-rate-bpm" className='input-label'>Heart Rate &#40;{units.heartRateUnit}&#41;:</label>
                             <input type="number" id="heart-rate-bpm" name="heart-rate-bpm" min="20" max="250" step="1" placeholder='Enter your heart rate' className='input-field' value={formValues['heart-rate-bpm'] ?? ''} onChange={onInputChange} />
                         </div>
-                        
+
                     </div>
                     <div className="input-container">
                         <div className="label-input">
                             <label htmlFor="blood-glucose-mmg/dl" className='input-label'>Blood Glucose &#40;{units.bloodGlucoseUnit}&#41;:</label>
                             <input type="number" id="blood-glucose-mmg/dl" name="blood-glucose-mmg/dl" min="20" max="2000" step="any" placeholder='Enter your blood glucose' className='input-field' value={formValues['blood-glucose-mmg/dl'] ?? ''} onChange={onInputChange} />
                         </div>
-                        
+
                     </div>
                     <div className="input-container">
                         <div className="label-input">
@@ -44,7 +44,7 @@ export default function General_Health_Input({formValues, onInputChange, classNa
                                 <input type="time" id="time" name="time" placeholder='Time' className='mini-input-field' value={formValues.time ?? ''} onChange={onInputChange} />
                             </div>
                         </div>
-                        
+
                     </div>
                 </div>
 

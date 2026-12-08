@@ -20,16 +20,16 @@ export default function Blood_Glucose({ vitals }) {
     const isNormal = hasReading && bloodGlucose >= 80 && bloodGlucose <= 140
 
     return (
-        
+
         <Section
         title={t('dashboard.bloodGlucose')}
         logo={Blood_Glucose_icon}
-        positiveBadge={hasReading && isNormal}
-        negativeBadge={hasReading && !isNormal}
+        positiveBadgeContent={hasReading && isNormal ? t('dashboard.normal') : undefined}
+        negativeBadgeContent={hasReading && !isNormal ? t('dashboard.abnormal') : undefined}
         curve={Blood_Glucose_Card_Curve}
         highlight={hasReading && isNormal ? 'positive' : hasReading && !isNormal ? 'negative' : undefined}
         >
-            <Vital 
+            <Vital
             unit={units.bloodGlucoseUnit}
             value={hasReading ? glucose(bloodGlucose) : '—'}
             normalMin={glucose(80)}

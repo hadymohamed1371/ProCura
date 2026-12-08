@@ -30,16 +30,16 @@ export default function Blood_Pressure({ vitals, error }) {
         && diastolic >= 60 && diastolic <= 80
 
     return (
-        
+
         <Section
         title={t('dashboard.bloodPressure')}
         logo={Blood_Pressure_icon}
-        positiveBadge={hasCompleteReading && isNormal}
-        negativeBadge={hasCompleteReading && !isNormal}
+        positiveBadgeContent={hasCompleteReading && isNormal ? t('dashboard.normal') : undefined}
+        negativeBadgeContent={hasCompleteReading && !isNormal ? t('dashboard.abnormal') : undefined}
         curve={Blood_Pressure_Card_Curve}
         highlight={hasCompleteReading && isNormal ? 'positive' : hasCompleteReading && !isNormal ? 'negative' : undefined}
         >
-            <Vital 
+            <Vital
             value={value}
             unit={units.bloodPressureUnit}
             normalMin={`${pressure(90)}/${pressure(60)}`}

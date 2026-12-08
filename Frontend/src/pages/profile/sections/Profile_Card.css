@@ -60,7 +60,7 @@
 .patient-location {
     color: var(--color-head-subtitle);
     font-weight: 300;
-    margin: 0;  
+    margin: 0;
 }
 
 .profile-button {
@@ -92,7 +92,7 @@
         object-fit: contain;
         margin-left: 0;
     }
-    
+
     .profile-button .button-logo-right {
         object-fit: contain;
         margin-right: 0;
@@ -117,7 +117,7 @@
         flex-direction: column;
         gap: 7px;
     }
-    
+
     .profile-button .button {
         padding: 8px 12px;
         gap: 0;
@@ -128,7 +128,7 @@
         object-fit: contain;
         margin-left: 0;
     }
-    
+
     .profile-button .button-logo-right {
         object-fit: contain;
         margin-right: 0;
@@ -151,7 +151,7 @@
         padding: 6px 12px;
         min-height: 32px;
     }
-    
+
     .profile-button .button {
         padding: 8px 12px;
         gap: 0;
@@ -162,7 +162,7 @@
         object-fit: contain;
         margin-left: 0;
     }
-    
+
     .profile-button .button-logo-right {
         object-fit: contain;
         margin-right: 0;

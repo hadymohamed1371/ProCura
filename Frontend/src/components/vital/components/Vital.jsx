@@ -4,20 +4,18 @@ import '../stylesheets/Vital.css'
 import { useTranslation } from '../../../i18n'
 
 export default function Vital({value, unit, normalMin, normalMax, warning}) {
-    const { t } = useTranslation()
+  const { t } = useTranslation()
 
-    return (
+  return (
     <div className='vital-content'>
 
         <div className="vital-value">
-            <p 
+            <p
             className={`value ${warning}`}
             >
                 {value}
             </p>
-            {unit && <p className="unit">
-                    {unit}
-                </p>}
+            {unit && <p className="unit">{unit}</p>}
         </div>
 
         {normalMin && normalMax &&
@@ -52,5 +50,5 @@ export default function Vital({value, unit, normalMin, normalMax, warning}) {
         }
 
     </div>
-    )
+  )
 }

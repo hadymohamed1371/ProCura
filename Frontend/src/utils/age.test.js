@@ -10,4 +10,3 @@ test('age calculation treats the eighteenth birthday as the eligibility boundary
   assert.equal(getAgeFromDateOfBirth('2008-12-05', today), 18)
   assert.equal(getAgeFromDateOfBirth('2008-12-06', today), 17)
 })
-

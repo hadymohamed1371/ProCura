@@ -7,9 +7,9 @@ export default function Button({buttonContent, logoRight, logoLeft, appearance='
     <div>
         <button type={type} aria-label={ariaLabel} className={`button ${appearance === 'default' ? appearance : 'cancel-back'} ${disabled && 'disabled'}`} disabled={disabled} onClick={actionOnClick}>
             {logoLeft && <img src={logoLeft} className="button-logo-left" />}
-            
+
             {buttonContent}
-            
+
             {logoRight && <img src={logoRight} className="button-logo-right" />}
         </button>
     </div>

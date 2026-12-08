@@ -64,7 +64,7 @@ function App() {
                     <Route path='/patient-history' element={<Patient_History />} />
 
                     <Route path='/settings' element={<Settings />} />
-                    
+
                     <Route path='/profile' element={<Profile />} />
                     <Route path='/profile/edit' element={<Edit_Profile />} />
                     </Route>
