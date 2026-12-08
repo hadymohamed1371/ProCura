@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 
 import './Landing_Page.css'
 
-import ProCura_logo from '../../assets/logos/ProCura_logo.svg'
+import ProCura_logo from '../../assets/logos/Procura_Logo.svg'
 
 import Get_Started from './sections/components/Get_Started';
 import About from './sections/components/About';
