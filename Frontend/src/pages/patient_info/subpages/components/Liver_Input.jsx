@@ -2,7 +2,6 @@
 import React from 'react'
 import Section from '../../../../components/section/components/Section';
 import { useOutletContext } from 'react-router-dom';
-import General_Health_Input from '../../sections/components/General_Health_Input';
 import '../stylesheets/Liver_Input.css';
 
 export default function Liver_Input() {
@@ -74,7 +73,7 @@ export default function Liver_Input() {
                                 step="1"
                                 id="liver-alkaline-phosphotase"
                                 name="liver:alkaline_phosphotase"
-                                placeholder="Enter Alkaline Phosphotase"
+                                placeholder="Enter Alkaline Phosphatase"
                                 className="input-field"
                                 value={formValues['liver:alkaline_phosphotase'] ?? ''}
                                 onChange={handleInputChange}
@@ -209,11 +208,6 @@ export default function Liver_Input() {
                 </div>
             </Section>
 
-            <General_Health_Input
-                formValues={formValues}
-                onInputChange={handleInputChange}
-                className="liver-general-health"
-            />
         </div>
     )
 }

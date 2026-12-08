@@ -4,6 +4,7 @@ import './Patient_Info.css'
 import Disease_Navbar from '../../components/disease_navbar/components/Disease_Navbar'
 import Section from '../../components/section/components/Section'
 import Button from '../../components/button/components/Button'
+import General_Health_Input from './sections/components/General_Health_Input'
 import { Outlet, useLocation } from 'react-router-dom'
 import { apiRequest } from '../../lib/api'
 import { useSettings } from '../../context/SettingsContext'
@@ -167,6 +168,7 @@ export default function Patient_Info({ onSave }) {
             }
             localStorage.setItem('procuraPatientId', patientId)
             onSave?.(formValues)
+            setFormValues({})
             setSuccess(t('patientInfo.dataSavedSuccessfully'))
 
             try {
@@ -194,42 +196,44 @@ export default function Patient_Info({ onSave }) {
         setSaving(false)
     }
 
-  return (
-    <div className='patient-info-container'>
-        <Disease_Navbar
-        routeStart={'/patient-info'}
-        />
+    return (
+        <div className='patient-info-container'>
+            <Disease_Navbar
+                routeStart={'/patient-info'}
+            />
 
-        <form className="patient-info-form" method='POST' noValidate onSubmit={handleSubmit}>
-            <div className="patient-info-grid">
-                <div className="patient-info-top-row">
-                    <div className="patient-info-dynamic-cell">
-                        <Outlet context={{formValues, handleInputChange}} />
+            <form className="patient-info-form" method='POST' noValidate onSubmit={handleSubmit}>
+                <div className="patient-info-grid">
+                    <div className="patient-info-top-row">
+                        <div className="patient-info-dynamic-cell">
+                            <Outlet context={{formValues, handleInputChange}} />
+                        </div>
+                        <General_Health_Input
+                            formValues={formValues}
+                            onInputChange={handleInputChange}
+                        />
                     </div>
 
-                   
-                </div>
+                    <div className="patient-info-save-row">
+                        <Section
+                            title={'Save the new data:'}
+                            subtitle={'The new data will contribute to the predictions and your health tracking.'}
+                        >
+                            <div className="patient-info-save-content">
 
-                <div className="patient-info-save-row">
-                    <Section
-                    title={'Save the new data:'}
-                    subtitle={'The new data will contribute to the predictions and your health tracking.'}
-                    >
-                        <div className="patient-info-save-content">
-                            
-                            <Button
-                            type="submit"
-                            buttonContent={saving ? 'Saving...' : 'Save Data'}
-                            disabled={saving}
-                            />
-                            {error && <p className="patient-info-error" role='alert'>{error}</p>}
-                            {success && <p className="patient-info-success" role='status'>{success}</p>}
-                            
-                        </div>
-                    </Section>
+                                <Button
+                                    type="submit"
+                                    buttonContent={saving ? 'Saving...' : 'Save Data'}
+                                    disabled={saving}
+                                />
+                                {error && <p className="patient-info-error" role='alert'>{error}</p>}
+                                {success && <p className="patient-info-success" role='status'>{success}</p>}
+
+                            </div>
+                        </Section>
+                    </div>
                 </div>
-            </div>
-        </form>
-    </div>
-  )
+            </form>
+        </div>
+    )
 }

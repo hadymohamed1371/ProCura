@@ -1,7 +1,6 @@
 .patient-history-page {
     display: flex;
     flex-direction: column;
-    gap: 16px;
     min-width: 0;
 }
 
@@ -22,8 +21,13 @@
     align-items: start;
 }
 
-.patient-history-sections > .section-body {
+.patient-history-sections > .section-body,
+.patient-history-predictions > .section-body {
     width: 100%;
+    min-width: 0;
+}
+
+.patient-history-predictions {
     min-width: 0;
 }
 

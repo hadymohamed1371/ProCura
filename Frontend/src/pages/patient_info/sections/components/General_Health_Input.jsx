@@ -9,7 +9,7 @@ export default function General_Health_Input({formValues, onInputChange, classNa
 <div className={`patient-info-general-cell ${className}`}>      
         <Section 
             title="General Health Data"
-            >
+        >
 
                 <div className="input-fields-container">
                     <div className="input-container">

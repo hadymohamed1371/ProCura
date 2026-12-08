@@ -2,8 +2,8 @@
 import React from 'react'
 import { useOutletContext, useNavigate } from 'react-router-dom'
 import Section from '../../../../components/section/components/Section'
-import General_Health_Input from '../../sections/components/General_Health_Input'
 import '../stylesheets/Cardiovascular_Input.css'
+import Button from '../../../../components/button/components/Button'
 
 export default function Cardiovascular_Input() {
     const { formValues, handleInputChange } = useOutletContext()
@@ -44,13 +44,13 @@ export default function Cardiovascular_Input() {
                                 </div>
 
                                 <p className="description">
-    A fatty substance essential for cell function. High levels
-    may increase the risk of heart disease.
-    <br />
-    <span className="normal-range">
-        Desirable level: Below 200 mg/dL
-    </span>
-</p>
+                                    A fatty substance essential for cell function. High levels
+                                    may increase the risk of heart disease.
+                                    <br />
+                                    <span className="normal-range">
+                                        Desirable level: Below 200 mg/dL
+                                    </span>
+                                </p>
                             </div>
 
                             <div className="input-container">
@@ -76,13 +76,13 @@ export default function Cardiovascular_Input() {
                                     </select>
                                 </div>
                                     <p className="description">
-    Blood sugar provides energy to the body. High levels may
-    indicate diabetes.
-    <br />
-    <span className="normal-range">
-        Normal fasting range: 70–99 mg/dL
-    </span>
-</p>
+                                        Blood sugar provides energy to the body. High levels may
+                                        indicate diabetes.
+                                        <br />
+                                        <span className="normal-range">
+                                            Normal fasting range: 70–99 mg/dL
+                                        </span>
+                                    </p>
                                 
                             </div>
 
@@ -105,14 +105,10 @@ export default function Cardiovascular_Input() {
                                 Profile to view or update these details.
                             </p>
 
-                            <button
-                                type="button"
-                                className="cardiovascular-profile-button"
-                                onClick={() => navigate('/profile')}
-                            >
-                                <i className="fa-solid fa-user"></i>
-                                Go to Profile
-                            </button>
+                            <Button
+                                buttonContent={'Go to Profile'}
+                                actionOnClick={() => navigate('/profile')}
+                            />
                         </div>
 
                     </div>
@@ -120,13 +116,6 @@ export default function Cardiovascular_Input() {
                 </div>
 
             </Section>
-
-            {/* General Health Data */}
-            <General_Health_Input
-                formValues={formValues}
-                onInputChange={handleInputChange}
-                className="cardiovascular-general-health"
-            />
 
         </div>
     )

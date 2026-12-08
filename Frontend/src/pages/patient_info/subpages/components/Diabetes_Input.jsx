@@ -3,7 +3,6 @@ import React from 'react'
 import { useOutletContext } from 'react-router-dom'
 import Section from '../../../../components/section/components/Section'
 import '../stylesheets/Diabetes_Input.css'
-import General_Health_Input from '../../sections/components/General_Health_Input'
 
 export default function Diabetes_Input() {
     const { formValues, handleInputChange } = useOutletContext()
@@ -335,12 +334,6 @@ export default function Diabetes_Input() {
                 </Section>
 
                      </div>
-
-            <General_Health_Input
-                formValues={formValues}
-                onInputChange={handleInputChange}
-                className="diabetes-general-health"
-            />
 
         </div>
     )

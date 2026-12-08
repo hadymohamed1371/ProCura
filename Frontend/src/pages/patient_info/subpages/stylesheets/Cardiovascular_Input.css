@@ -1,4 +1,3 @@
-
 @import '../../../../App.css';
 @import '../../Patient_Info.css';
 
@@ -18,7 +17,7 @@
 
 .cardiovascular-section-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     width: 100%;
     align-items: stretch;
@@ -128,48 +127,7 @@
     color: #52677a;
 }
 
-.cardiovascular-profile-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 10px 14px;
-    background: #2878bd;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.cardiovascular-profile-button:hover {
-    background: #1c5f98;
-}
-
-
-.cardiovascular-general-health {
-    width: 100%;
-    min-width: 0;
-}
-
-.cardiovascular-general-health .input-fields-container {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(100%, 600px), 1fr)
-    );
-    gap: 20px;
-    width: 100%;
-}
-
-
 @media (max-width: 900px) {
-    .cardiovascular-section-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     .cardiovascular-profile-notice {
         padding: 12px;
     }
