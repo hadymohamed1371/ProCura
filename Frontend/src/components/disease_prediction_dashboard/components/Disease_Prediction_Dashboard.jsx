@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from 'react'
 
-// import '../stylesheets/Disease_Prediction_Dashboard.css'
-
 import Section from '../../section/components/Section'
 import Graph from '../../graph/components/Graph'
 import Vital from '../../vital/components/Vital'
-import { apiRequest } from '../../../lib/api'
+import { apiRequest, getAuthToken } from '../../../lib/api'
 import { useTranslation } from '../../../i18n'
 
 const riskWarnings = {
@@ -34,19 +32,25 @@ export default function Disease_Prediction_Dashboard({
     const dateLocale = isRtl ? 'ar-EG-u-nu-latn' : undefined
     const isLiverScore = diseaseType === 'liver'
     const isCopdRelativeScore = diseaseType === 'copd'
+    const isCardioModelScore = diseaseType === 'cardiovascular' || diseaseType === 'heart'
+    const isDiabetesModel = diseaseType === 'diabetes'
     const resolvedTrendTitle = trendTitle ?? (
         isLiverScore
             ? t('dashboard.liverScoreTrend')
             : isCopdRelativeScore
                 ? t('dashboard.copdRelativeTrend')
-                : t('dashboard.riskTrend', { title })
+                : isCardioModelScore
+                    ? t('dashboard.cardioModelScoreTrend', { title })
+                    : t('dashboard.riskTrend', { title })
     )
     const resolvedPredictionTitle = predictionTitle ?? (
         isLiverScore
             ? t('dashboard.liverScoreTitle')
             : isCopdRelativeScore
                 ? t('dashboard.copdRelativeTitle')
-                : t('dashboard.predictionScore', { title })
+                : isCardioModelScore
+                    ? t('dashboard.cardioModelScoreTitle', { title })
+                    : t('dashboard.predictionScore', { title })
     )
 
     useEffect(() => {
@@ -55,7 +59,7 @@ export default function Disease_Prediction_Dashboard({
         async function loadPredictionHistory() {
             setLoading(true)
             setError('')
-            const token = localStorage.getItem('authToken') ?? sessionStorage.getItem('authToken')
+            const token = getAuthToken()
             if (!token) {
                 if (isMounted) {
                     setError(t('dashboard.signInRequired'))
@@ -74,7 +78,17 @@ export default function Disease_Prediction_Dashboard({
                 const patient = patients.find((item) =>
                     (item._id ?? item.id) === savedPatientId
                 ) ?? patients[0]
-                const assessments = patient?.riskAssessments ?? []
+                let assessments = patient?.riskAssessments ?? []
+                const patientId = patient?._id ?? patient?.id
+                if (patientId) {
+                    const { predictions } = await apiRequest(
+                        `/patients/${patientId}/predictions/${diseaseType}`,
+                        { token },
+                    )
+                    if (Array.isArray(predictions) && predictions.length > 0) {
+                        assessments = predictions
+                    }
+                }
                 const predictionHistory = assessments
                     .filter((assessment) => assessment.type === diseaseType)
                     .map((assessment) => {
@@ -131,13 +145,20 @@ export default function Disease_Prediction_Dashboard({
         const formattedValue = Number(value).toFixed(1)
         if (isLiverScore) return t('dashboard.liverRelativeValue', { value: formattedValue })
         if (isCopdRelativeScore) return t('dashboard.copdRelativeValue', { value: formattedValue })
+        if (isCardioModelScore) return t('dashboard.cardioModelScoreValue', { value: formattedValue })
         return `${formattedValue}%`
     }
     const scoreNote = isLiverScore
         ? t('dashboard.liverScoreNote')
         : isCopdRelativeScore
             ? t('dashboard.copdRelativeNote')
-            : null
+            : isCardioModelScore
+                ? t('dashboard.cardioModelScoreNote')
+                : isDiabetesModel
+                    ? t('dashboard.diabetesTargetNote')
+                    : diseaseType === 'general'
+                        ? t('dashboard.generalRuleNote')
+                        : null
     const emptyMessage = loading
         ? t('dashboard.loadingHistory')
         : error || t('dashboard.noPrediction')
@@ -182,7 +203,9 @@ export default function Disease_Prediction_Dashboard({
                                 ? t('dashboard.modelTier', { category: categoryLabel })
                                 : isCopdRelativeScore
                                     ? t('dashboard.screeningCategory', { category: categoryLabel })
-                                    : t('dashboard.categoryRisk', { category: categoryLabel })}
+                                    : isCardioModelScore
+                                        ? t('dashboard.modelTier', { category: categoryLabel })
+                                        : t('dashboard.categoryRisk', { category: categoryLabel })}
                         </p>
                         {scoreNote && <p className="disease-prediction-note">{scoreNote}</p>}
                         {isCopdRelativeScore && latestPrediction.imputedFeatures.length > 0 && (

@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom'
 
 import '../stylesheets/Sign_Up.css'
 
-import ProCura_logo from '../../../assets/logos/Procura_Logo.svg'
-import ProCura_banner from "../../../assets/logos/Procura_Banner.svg"
+import Procura_Logo from '../../../assets/logos/Procura_Logo.svg'
+import Procura_Banner from "../../../assets/logos/Procura_Banner.svg"
 
 import { apiRequest, clearAuth } from '../../../lib/api'
 import { useTranslation } from '../../../i18n'
@@ -88,7 +88,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
 
                 <div className="banner-container">
                     <img
-                        src={ProCura_banner}
+                        src={Procura_Banner}
                         alt="ProCura"
                         className="banner"
                         onClick={() => navigate('/get-started')}
@@ -298,7 +298,7 @@ const [showConfirmPassword, setShowConfirmPassword] = React.useState(false)
                     {/* Branding (bottom-left) */}
                     <div className="signup-branding">
 
-                        <img src={ProCura_logo} alt="ProCura" />
+                        <img src={Procura_Logo} alt="ProCura" />
 
                         <p>
                             {t('nav.slogan1')}

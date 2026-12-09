@@ -3,9 +3,9 @@ import { useLocation, useNavigate } from 'react-router-dom'
 
 import '../stylesheets/Sign_In.css'
 
-import ProCura_logo from '../../../assets/logos/Procura_Logo.svg'
+import Procura_Logo from '../../../assets/logos/Procura_Logo.svg'
 
-import ProCura_banner from "../../../assets/logos/Procura_Banner.svg"
+import Procura_Banner from "../../../assets/logos/Procura_Banner.svg"
 import { apiRequest, clearAuth } from '../../../lib/api'
 import { useTranslation } from '../../../i18n'
 import Eye_Closed from "../../../assets/icons/eye-slash.svg"
@@ -67,7 +67,7 @@ export default function Sign_In() {
 
             <div className="banner-container">
                 <img
-                    src={ProCura_banner}
+                    src={Procura_Banner}
                     alt="ProCura"
                     className="banner"
                     onClick={() => navigate('/get-started')}
@@ -214,7 +214,7 @@ export default function Sign_In() {
         
                     {/* Branding (bottom-left) */}
                     <div className="signin-branding">
-                        <img src={ProCura_logo} alt="ProCura" />
+                        <img src={Procura_Logo} alt="ProCura" />
                         <p>
                             {t('nav.slogan1')}
                             <br />

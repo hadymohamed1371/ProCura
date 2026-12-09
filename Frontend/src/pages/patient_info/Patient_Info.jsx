@@ -6,7 +6,7 @@ import Section from '../../components/section/components/Section'
 import Button from '../../components/button/components/Button'
 import General_Health_Input from './sections/components/General_Health_Input'
 import { Outlet, useLocation } from 'react-router-dom'
-import { apiRequest } from '../../lib/api'
+import { apiRequest, getAuthToken } from '../../lib/api'
 import { useSettings } from '../../context/SettingsContext'
 import { useTranslation } from '../../i18n'
 import { convertMeasurement, unitForSystem } from '../../utils/measurements'
@@ -81,10 +81,10 @@ export default function Patient_Info({ onSave }) {
             if (
                 !Number.isFinite(systolic) ||
                 !Number.isFinite(diastolic) ||
-                systolic < 40 ||
-                systolic > 300 ||
-                diastolic < 20 ||
-                diastolic > 200
+                systolic < 80 ||
+                systolic > 220 ||
+                diastolic < 40 ||
+                diastolic > 140
             ) {
                 setError(t('patientInfo.invalidBloodPressureRange'))
                 return
@@ -94,9 +94,30 @@ export default function Patient_Info({ onSave }) {
                 return
             }
         }
+        
+        const hasDate = Boolean(formValues.date)
+        const hasTime = Boolean(formValues.time)
+        if (hasDate !== hasTime) {
+            setError(t('patientInfo.dateAndTimeRequired'))
+            return
+        }
+        let recordedAt
+        if (hasDate && hasTime) {
+            const recordedDate = new Date(`${formValues.date}T${formValues.time}`)
+            if (!Number.isFinite(recordedDate.getTime()) || recordedDate > new Date()) {
+                setError(t('patientInfo.recordedAtCannotBeFuture'))
+                return
+            }
+            recordedAt = recordedDate.toISOString()
+        }
 
         setSaving(true)
-        const token = localStorage.getItem('authToken')
+        const token = getAuthToken()
+        if (!token) {
+            setError(t('dashboard.signInRequired'))
+            setSaving(false)
+            return
+        }
         try {
             const { user } = await apiRequest('/auth/me', { token })
             const labValues = {}
@@ -142,9 +163,10 @@ export default function Patient_Info({ onSave }) {
                 clinical: {
                     diabetes: profile.medicalCondition === 'Diabetes',
                     hypertension: profile.medicalCondition === 'Hypertension',
-                    smokingStatus: profile.smokingStatus === 'Yes' ? 'current' : 'unknown',
+                    smokingStatus: profile.smokingStatus === 'Yes' ? 'current' : 'never',
                     labValues,
                 },
+                ...(recordedAt ? { recordedAt } : {}),
             }
 
             const cachedId = localStorage.getItem('procuraPatientId')
@@ -168,7 +190,6 @@ export default function Patient_Info({ onSave }) {
             }
             localStorage.setItem('procuraPatientId', patientId)
             onSave?.(formValues)
-            setFormValues({})
             setSuccess(t('patientInfo.dataSavedSuccessfully'))
 
             try {
@@ -216,24 +237,24 @@ export default function Patient_Info({ onSave }) {
 
                     <div className="patient-info-save-row">
                         <Section
-                            title={'Save the new data:'}
-                            subtitle={'The new data will contribute to the predictions and your health tracking.'}
+                            title={t('patientInfo.saveTitle')}
+                            subtitle={t('patientInfo.saveSubtitle')}
                         >
                             <div className="patient-info-save-content">
-
-                                <Button
-                                    type="submit"
-                                    buttonContent={saving ? 'Saving...' : 'Save Data'}
-                                    disabled={saving}
-                                />
-                                {error && <p className="patient-info-error" role='alert'>{error}</p>}
-                                {success && <p className="patient-info-success" role='status'>{success}</p>}
-
-                            </div>
-                        </Section>
-                    </div>
+                            
+                            <Button
+                            type="submit"
+                            buttonContent={saving ? t('patientInfo.saving') : t('patientInfo.save')}
+                            disabled={saving}
+                            />
+                            {error && <p className="patient-info-error" role='alert'>{error}</p>}
+                            {success && <p className="patient-info-success" role='status'>{success}</p>}
+                            
+                        </div>
+                    </Section>
                 </div>
-            </form>
-        </div>
+            </div>
+        </form>
+    </div>
     )
 }

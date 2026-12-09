@@ -2,8 +2,8 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import '../stylesheets/Sign_In.css'
-import ProCura_banner from '../../../assets/logos/Procura_Banner.svg'
-import ProCura_logo from '../../../assets/logos/Procura_Logo.svg'
+import Procura_Banner from '../../../assets/logos/Procura_Banner.svg'
+import Procura_Logo from '../../../assets/logos/Procura_Logo.svg'
 import { apiRequest } from '../../../lib/api'
 import { useTranslation } from '../../../i18n'
 
@@ -38,7 +38,7 @@ export default function Forgot_Password() {
         <div className='signin-content'>
             <div className='banner-container'>
                 <img
-                    src={ProCura_banner}
+                    src={Procura_Banner}
                     alt='ProCura'
                     className='banner'
                     onClick={() => navigate('/get-started')}
@@ -86,7 +86,7 @@ export default function Forgot_Password() {
                 </section>
             </div>
             <div className="signin-branding">
-                <img src={ProCura_logo} alt="ProCura" />
+                <img src={Procura_Logo} alt="ProCura" />
                 <p>
                     {t('nav.slogan1')}
                     <br />

@@ -9,7 +9,7 @@ import { useTranslation } from '../../../../i18n'
 import Arrow_Right from '../../../../assets/icons/Arrow_Right.svg'
 import Get_started_image from "../../../../assets/images/Get_started_image.png"
 
-import ProCura_banner from "../../../../assets/logos/Procura_Banner.svg"
+import Procura_Banner from "../../../../assets/logos/Procura_Banner.svg"
 
 export default function Get_Started() {
 
@@ -32,7 +32,7 @@ export default function Get_Started() {
                 <div className="landing-navbar">
                     <div className="banner-container">
                         <img
-                            src={ProCura_banner}
+                            src={Procura_Banner}
                             alt="ProCura"
                             className="banner"
                             onClick={() => navigate('/get-started')}

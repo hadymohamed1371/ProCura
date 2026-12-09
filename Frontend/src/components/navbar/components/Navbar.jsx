@@ -3,13 +3,13 @@ import React from 'react'
 import '../stylesheets/Navbar.css'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 
-import ProCura_logo_name from '../../../assets/logos/Procura_Logo_Name.svg'
+import Procura_Logo_Name from '../../../assets/logos/Procura_Logo_Name.svg'
 import Dashboard_Nav_logo from '../../../assets/icons/Dashboard_Nav_logo.svg'
 import Patient_Info_Nav_logo from '../../../assets/icons/Patient_Info_Nav_logo.svg'
 import Patient_History_Nav_logo from '../../../assets/icons/Patient_History_Nav_logo.svg'
 import Settings_Nav_logo from '../../../assets/icons/Settings_Nav_logo.svg'
 import Profile_Nav_logo from '../../../assets/icons/Profile_Nav_logo.svg'
-import ProCura_logo from '../../../assets/logos/Procura_Logo.svg'
+import Procura_Logo from '../../../assets/logos/Procura_Logo.svg'
 import { useTranslation } from '../../../i18n'
 
 export default function Navbar() {
@@ -24,7 +24,7 @@ export default function Navbar() {
         <nav className='navbar-container'>
 
             <Link to='/'>
-                <img src={ProCura_logo_name} alt={t('app.name')} className='logo' />
+                <img src={Procura_Logo_Name} alt={t('app.name')} className='logo' />
             </Link>
 
             <NavLink
@@ -62,7 +62,7 @@ export default function Navbar() {
             </NavLink>
 
             <div className="slogan-container">
-                <img src={ProCura_logo} className="slogan-logo" alt="" />
+                <img src={Procura_Logo} className="slogan-logo" alt="" />
                 <div className="slogan-text">
                     <p className="">{t('nav.slogan1')}</p>
                     <p className="">{t('nav.slogan2')}</p>
