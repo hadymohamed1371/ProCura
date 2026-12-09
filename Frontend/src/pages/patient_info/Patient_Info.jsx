@@ -196,6 +196,16 @@ export default function Patient_Info({ onSave }) {
                 await apiRequest(`/patients/${patientId}/evaluate`, {
                     method: 'POST',
                     token,
+                    body: JSON.stringify({ type: 'general' }),
+                })
+            } catch {
+                // General score is best-effort; disease score below still runs
+            }
+
+            try {
+                await apiRequest(`/patients/${patientId}/evaluate`, {
+                    method: 'POST',
+                    token,
                     body: JSON.stringify({
                         type: activeDiseaseType,
                     }),
