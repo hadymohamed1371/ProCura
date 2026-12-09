@@ -19,6 +19,10 @@ const diseaseLabelKeys = {
     general: 'dashboard.generalHealth',
 }
 
+// COPD is shown relative to the BRFSS self-reported COPD average (~8.1%). The API
+// does not send `relativeToAverage`, so the ratio is derived from the model score.
+const COPD_SURVEY_AVERAGE = 0.081
+
 function formatScore(prediction, t) {
     const score = Number(prediction.score)
     if (!Number.isFinite(score) || score < 0 || score > 1) {
@@ -27,9 +31,8 @@ function formatScore(prediction, t) {
 
     if (prediction.type === 'copd') {
         const relative = Number(prediction.relativeToAverage)
-        return Number.isFinite(relative)
-            ? t('patientHistory.relativeScore', { value: relative.toFixed(1) })
-            : t('patientHistory.unavailable')
+        const value = Number.isFinite(relative) ? relative : score / COPD_SURVEY_AVERAGE
+        return t('patientHistory.relativeScore', { value: value.toFixed(1) })
     }
 
     const value = (score * 100).toFixed(1)
