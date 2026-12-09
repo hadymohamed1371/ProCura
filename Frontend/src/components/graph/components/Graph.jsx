@@ -25,6 +25,7 @@ export default function Graph({
   color3,
   yDomain,
   valueFormatter,
+  axisTickFormatter,
   showLegend = true,
 }) {
     const { t } = useTranslation()
@@ -37,7 +38,7 @@ export default function Graph({
                     <XAxis dataKey={xKey} />
                     <YAxis
                         domain={yDomain}
-                        tickFormatter={valueFormatter}
+                        tickFormatter={axisTickFormatter ?? valueFormatter}
                     />
                     <Tooltip
                         formatter={valueFormatter
