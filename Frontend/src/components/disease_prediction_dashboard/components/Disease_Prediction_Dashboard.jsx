@@ -5,6 +5,7 @@ import Graph from '../../graph/components/Graph'
 import Vital from '../../vital/components/Vital'
 import { apiRequest, getAuthToken } from '../../../lib/api'
 import { useTranslation } from '../../../i18n'
+const COPD_SURVEY_AVERAGE = 0.081
 
 const riskWarnings = {
     low: 'safe',
@@ -94,12 +95,14 @@ export default function Disease_Prediction_Dashboard({
                         const relativeToAverage = Number(assessment.relativeToAverage)
                         const evaluatedAt = new Date(assessment.evaluatedAt)
                         const displayScore = isCopdRelativeScore
+                            ? (Number.isFinite(relativeToAverage)
                             ? relativeToAverage
+                            : score / COPD_SURVEY_AVERAGE)
                             : score * 100
                         if (
                             !Number.isFinite(displayScore) ||
                             displayScore < 0 ||
-                            (!isCopdRelativeScore && (score < 0 || score > 1)) ||
+                            !Number.isFinite(score) || score < 0 || score > 1 ||
                             !Number.isFinite(evaluatedAt.getTime())
                         ) {
                             return null
