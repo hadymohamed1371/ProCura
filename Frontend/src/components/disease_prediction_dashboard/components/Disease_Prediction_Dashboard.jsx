@@ -72,9 +72,7 @@ export default function Disease_Prediction_Dashboard({
                 const { patients } = await apiRequest('/patients', { token })
                 if (!Array.isArray(patients)) {
                     throw new Error(t('dashboard.noPatientRecords'))
-                }
-
-                const savedPatientId = localStorage.getItem('procuraPatientId')
+                }const savedPatientId = localStorage.getItem('procuraPatientId')
                 const patient = patients.find((item) =>
                     (item._id ?? item.id) === savedPatientId
                 ) ?? patients[0]
@@ -139,14 +137,18 @@ export default function Disease_Prediction_Dashboard({
             isMounted = false
         }
         }, [diseaseType, dateLocale, isCopdRelativeScore, t])
-
-    const latestPrediction = history.at(-1)
+        const latestPrediction = history.at(-1)
     const valueFormatter = (value) => {
         const formattedValue = Number(value).toFixed(1)
         if (isLiverScore) return t('dashboard.liverRelativeValue', { value: formattedValue })
         if (isCopdRelativeScore) return t('dashboard.copdRelativeValue', { value: formattedValue })
         if (isCardioModelScore) return t('dashboard.cardioModelScoreValue', { value: formattedValue })
         return `${formattedValue}%`
+    }
+    // Short tick labels for the Y axis (a long label per tick overlaps); the tooltip keeps the full wording
+    const axisValueFormatter = (value) => {
+        const numericValue = Number(value)
+        return Number.isFinite(numericValue) ? String(Number(numericValue.toFixed(1))) : value
     }
     const scoreNote = isLiverScore
         ? t('dashboard.liverScoreNote')
@@ -169,8 +171,7 @@ export default function Disease_Prediction_Dashboard({
     const categoryLabel = latestPrediction
         ? (categoryKey ? t(categoryKey) : latestPrediction.category)
         : ''
-
-    return (
+        return (
         <>
             <Section title={resolvedTrendTitle}>
                 {history.length > 0 ? (
@@ -181,6 +182,7 @@ export default function Disease_Prediction_Dashboard({
                         color1="#3478C9"
                         yDomain={isCopdRelativeScore ? [0, 'auto'] : [0, 100]}
                         valueFormatter={valueFormatter}
+                        axisTickFormatter={axisValueFormatter}
                         showLegend={false}
                     />
                 ) : (
