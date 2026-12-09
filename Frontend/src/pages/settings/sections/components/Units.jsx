@@ -59,6 +59,21 @@ function Units() {
             </div>
 
             {/* Vital Signs Units List */}
+            <div className="units-vital-row">
+                <label htmlFor="units-blood-pressure-select" className="units-label">
+                {t('settings.bloodPressureUnit')}
+                </label>
+                <select
+                id="units-blood-pressure-select"
+                className="units-select units-select-compact"
+                value={bloodPressureUnit}
+                onChange={(e) => updateUnit("bloodPressureUnit", e.target.value)}
+                >
+                <option value="mmHg">{unitLabel('mmHg')}</option>
+                <option value="kPa">{unitLabel('kPa')}</option>
+                </select>
+            </div>
+            
             <div className="units-vitals-list">
             <div className="units-vital-row">
                 <label htmlFor="units-heart-rate-select" className="units-label">
@@ -72,21 +87,6 @@ function Units() {
                 >
                 <option value="bpm">{unitLabel('bpm')}</option>
                 <option value="npm">npm</option>
-                </select>
-            </div>
-
-            <div className="units-vital-row">
-                <label htmlFor="units-blood-pressure-select" className="units-label">
-                {t('settings.bloodPressureUnit')}
-                </label>
-                <select
-                id="units-blood-pressure-select"
-                className="units-select units-select-compact"
-                value={bloodPressureUnit}
-                onChange={(e) => updateUnit("bloodPressureUnit", e.target.value)}
-                >
-                <option value="mmHg">{unitLabel('mmHg')}</option>
-                <option value="kPa">{unitLabel('kPa')}</option>
                 </select>
             </div>
 

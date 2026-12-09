@@ -1,13 +1,11 @@
 
-
-
-
 import React from 'react'
 import Section from '../../../../components/section/components/Section'
 import { useOutletContext, useNavigate } from 'react-router-dom'
 import '../stylesheets/Heart_Input.css'
 import { useTranslation } from '../../../../i18n'
 import Button from '../../../../components/button/components/Button'
+import Profile_Button_logo from '../../../../assets/icons/Profile_Button_logo.svg'
 
 export default function Heart_Input() {
     const { formValues, handleInputChange } = useOutletContext()
@@ -112,12 +110,7 @@ export default function Heart_Input() {
                             <Button
                                 buttonContent={t('patientInfo.goToProfile')}
                                 actionOnClick={() => navigate('/profile')}
-                                logoLeft={
-                                    <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true">
-                                        <circle cx="12" cy="7" r="4" />
-                                        <path d="M4 21a8 8 0 0 1 16 0z" />
-                                    </svg>
-                                }
+                                logoLeft={Profile_Button_logo}
                             />
                         </div>
 
